@@ -1,0 +1,1477 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Continuous multi-verse chapter page. This is a SEPARATE template from
+verse.html.jinja (the single-verse atomic-unit page, which keeps the Greek
+line) -- see ../PLAN.md's "Page architecture": a chapter page reads like an
+ordinary printed Bible chapter, continuous English paragraphs with small
+superscript verse numbers, no Greek, assembled at build time from every
+verse's own content.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and
+supplies:
+  chapter_ref -- display string, e.g. "Matthew 1"
+  paragraphs  -- list of paragraphs, each a list of per-verse context dicts
+                 (verse_num, anchor, translation_segments -- shaped like
+                 verse.html.jinja's own, minus greek_segments). Paragraph
+                 grouping is a manual editorial call (PARAGRAPH_BREAKS in
+                 render.py) -- no source text carries this data.
+  endnotes    -- ALL verses' endnotes flattened into one continuously-
+                 numbered list (per PLAN.md's Endnotes section)
+  apparatus   -- {books, chapters, verses, verse_range}: the masthead's
+                 Book/Chapter/Verse dropdowns. The verse select is headed by
+                 `verse_range` ("1-25", the whole chapter), which here is the
+                 CURRENT entry -- a chapter page has no verse to be at, so the
+                 select opens on the range instead of on a value. From a verse
+                 page the same option is the way back out to the chapter.
+                 See render.py's build_apparatus
+  nav         -- {prev, next, up}: the dock's chapter-to-chapter arrows.
+                 `up` is always None here (there is no book-level page),
+                 so this dock is two buttons where the verse page's is
+                 three -- see render.py's buildChapterNavContext
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 20</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <p class="ref">
+    <span class="apparatus">
+      <span class="apparatus-select-wrap">
+        <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+          <option value="" selected>Matthew</option>
+          <option value="../../Mark/1/index.html" disabled>Mark</option>
+          <option value="../../Luke/1/index.html" disabled>Luke</option>
+          <option value="../../John/1/index.html" disabled>John</option>
+          <option value="../../Acts/1/index.html" disabled>Acts</option>
+          <option value="../../Romans/1/index.html" disabled>Romans</option>
+          <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+          <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+          <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+          <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+          <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+          <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+          <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+          <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+          <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+          <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+          <option value="../../Titus/1/index.html" disabled>Titus</option>
+          <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+          <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+          <option value="../../James/1/index.html" disabled>James</option>
+          <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+          <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+          <option value="../../1 John/1/index.html" disabled>1 John</option>
+          <option value="../../2 John/1/index.html" disabled>2 John</option>
+          <option value="../../3 John/1/index.html" disabled>3 John</option>
+          <option value="../../Jude/1/index.html" disabled>Jude</option>
+          <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+        </select>
+      </span>
+      <span class="apparatus-select-wrap">
+        <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+          <option value="../1/index.html">1</option>
+          <option value="../2/index.html">2</option>
+          <option value="../3/index.html">3</option>
+          <option value="../4/index.html">4</option>
+          <option value="../5/index.html">5</option>
+          <option value="../6/index.html">6</option>
+          <option value="../7/index.html">7</option>
+          <option value="../8/index.html">8</option>
+          <option value="../9/index.html">9</option>
+          <option value="../10/index.html">10</option>
+          <option value="../11/index.html">11</option>
+          <option value="../12/index.html">12</option>
+          <option value="../13/index.html">13</option>
+          <option value="../14/index.html">14</option>
+          <option value="../15/index.html">15</option>
+          <option value="../16/index.html">16</option>
+          <option value="../17/index.html">17</option>
+          <option value="../18/index.html">18</option>
+          <option value="../19/index.html">19</option>
+          <option value="" selected>20</option>
+          <option value="../21/index.html">21</option>
+          <option value="../22/index.html">22</option>
+          <option value="../23/index.html">23</option>
+          <option value="../24/index.html">24</option>
+          <option value="../25/index.html">25</option>
+          <option value="../26/index.html">26</option>
+          <option value="../27/index.html">27</option>
+          <option value="../28/index.html">28</option>
+        </select>
+      </span>
+      <span class="apparatus-colon">:</span>
+      <span class="apparatus-select-wrap">
+        <select class="apparatus-select is-unset" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+          <option value="" selected>1–34</option>
+          <option value="1.html">1</option>
+          <option value="2.html">2</option>
+          <option value="3.html">3</option>
+          <option value="4.html">4</option>
+          <option value="5.html">5</option>
+          <option value="6.html">6</option>
+          <option value="7.html">7</option>
+          <option value="8.html">8</option>
+          <option value="9.html">9</option>
+          <option value="10.html">10</option>
+          <option value="11.html">11</option>
+          <option value="12.html">12</option>
+          <option value="13.html">13</option>
+          <option value="14.html">14</option>
+          <option value="15.html">15</option>
+          <option value="16.html">16</option>
+          <option value="17.html">17</option>
+          <option value="18.html">18</option>
+          <option value="19.html">19</option>
+          <option value="20.html">20</option>
+          <option value="21.html">21</option>
+          <option value="22.html">22</option>
+          <option value="23.html">23</option>
+          <option value="24.html">24</option>
+          <option value="25.html">25</option>
+          <option value="26.html">26</option>
+          <option value="27.html">27</option>
+          <option value="28.html">28</option>
+          <option value="29.html">29</option>
+          <option value="30.html">30</option>
+          <option value="31.html">31</option>
+          <option value="32.html">32</option>
+          <option value="33.html">33</option>
+          <option value="34.html">34</option>
+        </select>
+      </span>
+    </span>
+  </p>
+
+  
+  <p class="translation"><span class="vspan" data-href="1.html"><sup class="vnum" id="Matthew-20-1">1</sup>For the <a id="ref-1" class="flagword always" href="#note-1" data-greek="βασιλεία" data-translit="basileia" data-gloss="reign" data-senses="kingdom, kingship">reign</a><a class="note-ref" href="#note-1">a</a> of the heavens is like to man <a id="ref-2" class="flagword always" href="#note-2" data-greek="οἰκοδεσπότῃ" data-translit="oikodespotēi" data-gloss="master of the house" data-senses="master of the house, landowner, master of a house">master of the house</a><a class="note-ref" href="#note-2">b</a>, who went out early in the morning to <a id="ref-3" class="flagword always" href="#note-3" data-greek="μισθώσασθαι" data-translit="misthōsasthai" data-gloss="meed" data-senses="hired">meed</a><a class="note-ref" href="#note-3">c</a> workers into his vineyard.</span><span class="vspan" data-href="2.html"><sup class="vnum" id="Matthew-20-2">2</sup>And having agreed with the workers from a <a id="ref-4" class="flagword crux" href="#note-4" data-greek="δηναρίου" data-translit="dēnariou" data-gloss="denarius" data-senses="denarius, denarii, silver coins">denarius</a><a class="note-ref" href="#note-4">d</a> the day, he sent them off into his vineyard.</span><span class="vspan" data-href="3.html"><sup class="vnum" id="Matthew-20-3">3</sup>And having gone out about third hour he saw others standing in the marketplace <a id="ref-5" class="flagword crux" href="#note-5" data-greek="ἀργούς" data-translit="argous" data-gloss="idle" data-senses="idle, lazy, without work">idle</a><a class="note-ref" href="#note-5">e</a>;</span><span class="vspan" data-href="4.html"><sup class="vnum" id="Matthew-20-4">4</sup>and to those he said, &quot;Go, you also, into the vineyard, and what ever may be <a id="ref-6" class="flagword always" href="#note-6" data-greek="δίκαιον" data-translit="dikaion" data-gloss="rightwise" data-senses="righteous, right, righteous one">rightwise</a><a class="note-ref" href="#note-6">f</a> I will give to you&quot;;</span><span class="vspan" data-href="5.html"><sup class="vnum" id="Matthew-20-5">5</sup>And they <a id="ref-7" class="flagword crux" href="#note-7" data-greek="ἀπῆλθον" data-translit="apēlthon" data-gloss="went away" data-senses="went, went away, departed">went away</a><a class="note-ref" href="#note-7">g</a>. Again having gone out about sixth and ninth hour he did likewise.</span><span class="vspan" data-href="6.html"><sup class="vnum" id="Matthew-20-6">6</sup>And about the eleventh, having gone out, he found others standing, and says to them, &quot;Why do you stand here the whole day <a id="ref-8" class="flagword crux" href="#note-8" data-greek="ἀργοί" data-translit="argoi" data-gloss="idle" data-senses="idle, lazy, without work">idle</a><a class="note-ref" href="#note-8">h</a>?&quot;</span><span class="vspan" data-href="7.html"><sup class="vnum" id="Matthew-20-7">7</sup>They say to him, &quot;Because no one <a id="ref-9" class="flagword always" href="#note-9" data-greek="ἐμισθώσατο" data-translit="emisthōsato" data-gloss="meeded" data-senses="hired">meeded</a><a class="note-ref" href="#note-9">i</a> us.&quot; He says to them, &quot;Go, you also, into the vineyard.&quot;</span><span class="vspan" data-href="8.html"><sup class="vnum" id="Matthew-20-8">8</sup>And evening having come to be, the <a id="ref-10" class="flagword always" href="#note-10" data-greek="κύριος" data-translit="kurios" data-gloss="lord" data-senses="lord, master, sir">lord</a><a class="note-ref" href="#note-10">j</a> of the vineyard says to his <a id="ref-11" class="flagword crux" href="#note-11" data-greek="ἐπιτρόπῳ" data-translit="epitropōi" data-gloss="steward" data-senses="steward, guardians">steward</a><a class="note-ref" href="#note-11">k</a>, &quot;Call the workers and give back to <a id="ref-12" class="flagword variant" href="#note-12" data-greek="αὐτοῖς" data-translit="autois" data-gloss="them" data-senses="">them</a><a class="note-ref" href="#note-12">l</a> the <a id="ref-13" class="flagword always" href="#note-13" data-greek="μισθὸν" data-translit="misthon" data-gloss="meed" data-senses="reward, wage, pay">meed</a><a class="note-ref" href="#note-13">m</a>, <a id="ref-14" class="flagword crux" href="#note-14" data-greek="ἀρξάμενος" data-translit="arxamenos" data-gloss="beginning" data-senses="began, begin, begun">beginning</a><a class="note-ref" href="#note-14">n</a> from the last until the first.&quot;</span><span class="vspan" data-href="9.html"><sup class="vnum" id="Matthew-20-9">9</sup>And having come, the ones about the eleventh hour took a denarius apiece.</span><span class="vspan" data-href="10.html"><sup class="vnum" id="Matthew-20-10">10</sup>And having come, the first thought that they will take more; and they took <a id="ref-15" class="flagword variant" href="#note-15" data-greek="τὸ" data-translit="to" data-gloss="the" data-senses="">the</a><a class="note-ref" href="#note-15">o</a> denarius apiece, they also.</span><span class="vspan" data-href="11.html"><sup class="vnum" id="Matthew-20-11">11</sup>And having received, they were grumbling against the <a id="ref-16" class="flagword always" href="#note-16" data-greek="οἰκοδεσπότου" data-translit="oikodespotou" data-gloss="master of the house" data-senses="master of the house, landowner, master of a house">master of the house</a><a class="note-ref" href="#note-16">p</a>.</span><span class="vspan" data-href="12.html"><sup class="vnum" id="Matthew-20-12">12</sup>saying, &quot;These last did one hour, and you made them equal to us, to those having borne the weight of the day and the <a id="ref-17" class="flagword crux" href="#note-17" data-greek="καύσωνα" data-translit="kausōna" data-gloss="burning heat" data-senses="heat, burning heat, scorching heat">burning heat</a><a class="note-ref" href="#note-17">q</a>.&quot;</span><span class="vspan" data-href="13.html"><sup class="vnum" id="Matthew-20-13">13</sup>But he having answered said to one of them, &quot;<a id="ref-18" class="flagword crux" href="#note-18" data-greek="Ἑταῖρε" data-translit="Hetaire" data-gloss="Companion" data-senses="friend">Companion</a><a class="note-ref" href="#note-18">r</a>, I do not <a id="ref-19" class="flagword always" href="#note-19" data-greek="ἀδικῶ" data-translit="adikō" data-gloss="unright" data-senses="wrong, injure, harm">unright</a><a class="note-ref" href="#note-19">s</a> you; did you not agree with me for a denarius?</span><span class="vspan" data-href="14.html"><sup class="vnum" id="Matthew-20-14">14</sup>Take yours and go; but I will to give to this last as also to you.</span><span class="vspan" data-href="15.html"><sup class="vnum" id="Matthew-20-15">15</sup>Not <a id="ref-20" class="flagword always" href="#note-20" data-greek="ἔξεστίν" data-translit="exestin" data-gloss="is allowed" data-senses="permitted, law, right">is allowed</a><a class="note-ref" href="#note-20">t</a> to me what I will to do in mine? <a id="ref-21" class="flagword variant" href="#note-21" data-greek="ἢ" data-translit="ē" data-gloss="Or" data-senses="">Or</a><a class="note-ref" href="#note-21">u</a> is your eye <a id="ref-22" class="flagword crux" href="#note-22" data-greek="πονηρός" data-translit="ponēros" data-gloss="evil" data-senses="evil, wicked, evil one">evil</a><a class="note-ref" href="#note-22">v</a> because I am <a id="ref-23" class="flagword crux" href="#note-23" data-greek="ἀγαθός" data-translit="agathos" data-gloss="good" data-senses="good, good thing, call">good</a><a class="note-ref" href="#note-23">w</a>?&quot;</span><span class="vspan" data-href="16.html"><sup class="vnum" id="Matthew-20-16">16</sup>Thus the last will be first, and the first last.&quot;</span><span class="vspan" data-href="17.html"><sup class="vnum" id="Matthew-20-17">17</sup>And <a id="ref-24" class="flagword variant" href="#note-24" data-greek="ἀναβαίνων" data-translit="anabainōn" data-gloss="going up" data-senses="">going up</a><a class="note-ref" href="#note-24">x</a> the Jesus into Jerusalem took along the twelve <a id="ref-25" class="flagword variant" href="#note-25" data-greek="μαθητὰς" data-translit="mathētas" data-gloss="learners" data-senses="">learners</a><a class="note-ref" href="#note-25">y</a> privately, and in the way said to them,</span><span class="vspan" data-href="18.html"><sup class="vnum" id="Matthew-20-18">18</sup>&quot;Behold, we go up into Jerusalem, and the son of the man will be <a id="ref-26" class="flagword crux" href="#note-26" data-greek="παραδοθήσεται" data-translit="paradothēsetai" data-gloss="given over" data-senses="betray, delivered, delivered up">given over</a><a class="note-ref" href="#note-26">z</a> to the archpriests and scribes, and they will <a id="ref-27" class="flagword always" href="#note-27" data-greek="κατακρινοῦσιν" data-translit="katakrinousin" data-gloss="doom" data-senses="condemned, damned">doom</a><a class="note-ref" href="#note-27">aa</a> him to death,</span><span class="vspan" data-href="19.html"><sup class="vnum" id="Matthew-20-19">19</sup>and they will <a id="ref-28" class="flagword always" href="#note-28" data-greek="παραδώσουσιν" data-translit="paradōsousin" data-gloss="give over" data-senses="betray, delivered, delivered up">give over</a><a class="note-ref" href="#note-28">ab</a> him to the <a id="ref-29" class="flagword always" href="#note-29" data-greek="ἔθνεσιν" data-translit="ethnesin" data-gloss="ethnics" data-senses="nation, gentile, people">ethnics</a><a class="note-ref" href="#note-29">ac</a>, into the to mock and to whip and to crucify, and on the third day he <a id="ref-30" class="flagword variant" href="#note-30" data-greek="ἐγερθήσεται" data-translit="egerthēsetai" data-gloss="will rise" data-senses="">will rise</a><a class="note-ref" href="#note-30">ad</a>.&quot;</span><span class="vspan" data-href="20.html"><sup class="vnum" id="Matthew-20-20">20</sup>Then the mother of the sons of Zebedee approached to him with her sons, <a id="ref-31" class="flagword crux" href="#note-31" data-greek="προσκυνοῦσα" data-translit="proskunousa" data-gloss="prostrating" data-senses="worship, homage, kneeling down">prostrating</a><a class="note-ref" href="#note-31">ae</a> and asking something from him.</span><span class="vspan" data-href="21.html"><sup class="vnum" id="Matthew-20-21">21</sup>And he said to her, &quot;What do you will?&quot; She says to him, &quot;Say that these my two sons may sit, one from right <a id="ref-32" class="flagword variant" href="#note-32" data-greek="σου" data-translit="sou" data-gloss="of you" data-senses="">of you</a><a class="note-ref" href="#note-32">af</a> and one from left of you, in your <a id="ref-33" class="flagword crux" href="#note-33" data-greek="βασιλείᾳ" data-translit="basileiai" data-gloss="reign" data-senses="kingdom, kingship">reign</a><a class="note-ref" href="#note-33">ag</a>.&quot;</span><span class="vspan" data-href="22.html"><sup class="vnum" id="Matthew-20-22">22</sup>But, having answered, Jesus said, &quot;You do not know what you ask. Are you able to drink the cup that I am about to drink?&quot; They say to him, &quot;We are able.&quot;</span><span class="vspan" data-href="23.html"><sup class="vnum" id="Matthew-20-23">23</sup>He says to them, &quot;My cup indeed you will drink, but to sit from my right and from left is not mine to give, but to whom has been prepared by my father.&quot;</span><span class="vspan" data-href="24.html"><sup class="vnum" id="Matthew-20-24">24</sup>And, having heard, the ten were indignant about the two <a id="ref-34" class="flagword always" href="#note-34" data-greek="ἀδελφῶν" data-translit="adelphōn" data-gloss="adelphoi" data-senses="brother, brothers and sisters, fellow christian">adelphoi</a><a class="note-ref" href="#note-34">ah</a>.</span><span class="vspan" data-href="25.html"><sup class="vnum" id="Matthew-20-25">25</sup>But Jesus, having called them to himself, said, &quot;You know that the <a id="ref-35" class="flagword always" href="#note-35" data-greek="ἄρχοντες" data-translit="archontes" data-gloss="archons" data-senses="ruler, prince, leader">archons</a><a class="note-ref" href="#note-35">ai</a> of the <a id="ref-36" class="flagword always" href="#note-36" data-greek="ἐθνῶν" data-translit="ethnōn" data-gloss="ethnics" data-senses="nation, gentile, people">ethnics</a><a class="note-ref" href="#note-36">aj</a> <a id="ref-37" class="flagword crux" href="#note-37" data-greek="κατακυριεύουσιν" data-translit="katakurieuousin" data-gloss="overlord" data-senses="exercise lordship over, lord it over">overlord</a><a class="note-ref" href="#note-37">ak</a> of them, and the great <a id="ref-38" class="flagword crux" href="#note-38" data-greek="κατεξουσιάζουσιν" data-translit="katexousiazousin" data-gloss="overallowhold" data-senses="exercise authority over, exercise authority">overallowhold</a><a class="note-ref" href="#note-38">al</a> of them.&quot;</span><span class="vspan" data-href="26.html"><sup class="vnum" id="Matthew-20-26">26</sup>It <a id="ref-39" class="flagword variant" href="#note-39" data-greek="ἔσται" data-translit="estai" data-gloss="will be" data-senses="">will be</a><a class="note-ref" href="#note-39">am</a> not so among you, but whoever may will to come to be great among you, <a id="ref-40" class="flagword variant" href="#note-40" data-greek="ἔσται" data-translit="estai" data-gloss="will be" data-senses="">will be</a><a class="note-ref" href="#note-40">an</a> your <a id="ref-41" class="flagword crux" href="#note-41" data-greek="διάκονος" data-translit="diakonos" data-gloss="attendant" data-senses="servant, minister, deacons">attendant</a><a class="note-ref" href="#note-41">ao</a>,</span><span class="vspan" data-href="27.html"><sup class="vnum" id="Matthew-20-27">27</sup>and whoever may will to be first among you, <a id="ref-42" class="flagword variant" href="#note-42" data-greek="ἔσται" data-translit="estai" data-gloss="will be" data-senses="">will be</a><a class="note-ref" href="#note-42">ap</a> your <a id="ref-43" class="flagword always" href="#note-43" data-greek="δοῦλος" data-translit="doulos" data-gloss="slave" data-senses="slave, servant, bondman">slave</a><a class="note-ref" href="#note-43">aq</a>:</span><span class="vspan" data-href="28.html"><sup class="vnum" id="Matthew-20-28">28</sup>just as the son of the man did not come to be <a id="ref-44" class="flagword always" href="#note-44" data-greek="διακονηθῆναι" data-translit="diakonēthēnai" data-gloss="tended" data-senses="serve, ministered, administered">tended</a><a class="note-ref" href="#note-44">ar</a>, but to <a id="ref-45" class="flagword always" href="#note-45" data-greek="διακονῆσαι" data-translit="diakonēsai" data-gloss="tend" data-senses="serve, ministered, administered">tend</a><a class="note-ref" href="#note-45">as</a> and to give his <a id="ref-46" class="flagword always" href="#note-46" data-greek="ψυχὴν" data-translit="psuchēn" data-gloss="anima" data-senses="soul, life, mind">anima</a><a class="note-ref" href="#note-46">at</a> a <a id="ref-47" class="flagword crux" href="#note-47" data-greek="λύτρον" data-translit="lutron" data-gloss="loosegeld" data-senses="ransom">loosegeld</a><a class="note-ref" href="#note-47">au</a> <a id="ref-48" class="flagword crux" href="#note-48" data-greek="ἀντὶ" data-translit="anti" data-gloss="in place of" data-senses="instead, because, place">in place of</a><a class="note-ref" href="#note-48">av</a> <a id="ref-49" class="flagword crux" href="#note-49" data-greek="πολλῶν" data-translit="pollōn" data-gloss="many" data-senses="many, much, great">many</a><a class="note-ref" href="#note-49">aw</a>.</span><span class="vspan" data-href="29.html"><sup class="vnum" id="Matthew-20-29">29</sup>And, they going out from Jericho, a large crowd followed him.</span><span class="vspan" data-href="30.html"><sup class="vnum" id="Matthew-20-30">30</sup>And behold, two blind, sitting beside the way, having heard that Jesus passes by, cried out, saying, &quot;<a id="ref-50" class="flagword always" href="#note-50" data-greek="Κύριε" data-translit="Kurie" data-gloss="Lord" data-senses="lord, master, sir">Lord</a><a class="note-ref" href="#note-50">ax</a>, mercy us, <a id="ref-51" class="flagword crux" href="#note-51" data-greek="υἱὸς" data-translit="huios" data-gloss="son" data-senses="son, child, people">son</a><a class="note-ref" href="#note-51">ay</a> of David.&quot;</span><span class="vspan" data-href="31.html"><sup class="vnum" id="Matthew-20-31">31</sup>But the crowd <a id="ref-52" class="flagword crux" href="#note-52" data-greek="ἐπετίμησεν" data-translit="epetimēsen" data-gloss="rebuked" data-senses="rebuked, charged, scolded">rebuked</a><a class="note-ref" href="#note-52">az</a> them that they might be silent; but they cried out more greatly, saying, &quot;<a id="ref-53" class="flagword always" href="#note-53" data-greek="Κύριε" data-translit="Kurie" data-gloss="Lord" data-senses="lord, master, sir">Lord</a><a class="note-ref" href="#note-53">ba</a>, mercy us, <a id="ref-54" class="flagword crux" href="#note-54" data-greek="υἱὸς" data-translit="huios" data-gloss="son" data-senses="son, child, people">son</a><a class="note-ref" href="#note-54">bb</a> of David.&quot;</span><span class="vspan" data-href="32.html"><sup class="vnum" id="Matthew-20-32">32</sup>And, having stood, Jesus called out to them and said, &quot;What do you will that I may do to you?&quot;</span><span class="vspan" data-href="33.html"><sup class="vnum" id="Matthew-20-33">33</sup>They say to him, &quot;<a id="ref-55" class="flagword always" href="#note-55" data-greek="Κύριε" data-translit="Kurie" data-gloss="Lord" data-senses="lord, master, sir">Lord</a><a class="note-ref" href="#note-55">bc</a>, that our eyes may be opened.&quot;</span><span class="vspan" data-href="34.html"><sup class="vnum" id="Matthew-20-34">34</sup>And Jesus, having had <a id="ref-56" class="flagword crux" href="#note-56" data-greek="σπλαγχνισθεὶς" data-translit="splanchnistheis" data-gloss="compassion" data-senses="moved with compassion, compassion">compassion</a><a class="note-ref" href="#note-56">bd</a>, touched their <a id="ref-57" class="flagword variant" href="#note-57" data-greek="ὀμμάτων" data-translit="ommatōn" data-gloss="eyes" data-senses="">eyes</a><a class="note-ref" href="#note-57">be</a>, and immediately saw again and <a id="ref-58" class="flagword crux" href="#note-58" data-greek="ἠκολούθησαν" data-translit="ēkolouthēsan" data-gloss="followed" data-senses="followed, him follow, those who followed">followed</a><a class="note-ref" href="#note-58">bf</a> him.</span></p>
+  
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-1" href="#ref-1" title="Back to text">basileia</a>
+        The Greek word is basileia, king-ness: it can mean the realm a king rules or the reign he exercises, a place or an act, and the New Testament&#x27;s kingdom of God lives in that gap -- which is where the modern argument (reign, not realm; God becoming king) lives too. Every English Bible prints kingdom, which answers realm. The one ancient translator with two words, Wulfila, chose reign at Matthew 6:10 (thy kingship come) and Luke 1:33 and realm elsewhere, verse by verse. CNT prints reign, which is the lexicon&#x27;s first sense (kingship, royal rule) and the one Jerome&#x27;s regnum led with; the realm reading is the second sense, and the reader should hold it beside the first. Beside it the king is rex, the verb reign, the adjective royal, so the reader sees the one Greek root the versions cut into king and kingdom.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> kingdom, kingship</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — files the word under the act of ruling, and warns that &quot;kingdom of God&quot; is often understood as a royal realm with the reigning activity diluted out of it</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — makes &quot;sovereignty, royal power, dominion&quot; the proper sense and the territory ruled a metonymy from it</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — leads with &quot;kingdom, dominion&quot; and gives the kingly office as a separate sense</li>
+            <li>France (NICNT) — &quot;This dynamic sense is now better conveyed by an abstract noun such as &#x27;kingship&#x27; or &#x27;sovereignty&#x27; rather than by &#x27;kingdom,&#x27; which has become in general usage a concrete noun&quot;</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — &quot;&#x27;kingdom&#x27; is a verbal noun whose primary connotation is not territory but ruling power, &#x27;reign&#x27; or &#x27;rule&#x27; often being the best translation&quot;</li>
+            <li>Marcus (Anchor), Stein (BECNT), Turner (BECNT) and Guelich (<i>The Sermon on the Mount</i>) — the ruling rather than the realm, Marcus printing &quot;the dominion of God has come near&quot; in his own translation</li>
+            <li>Marshall (NIGTC), on Luke, and Carter (<i>Matthew and the Margins</i>) — gloss the word as &quot;kingly rule&quot; and &quot;empire/reign&quot;</li>
+            <li>Sanders (<i>Jesus and Judaism</i>) — keeps &quot;kingdom&quot;, and faults readings, Bultmann&#x27;s among them, for &quot;evading the obvious by the semantic device of denying that by &#x27;kingdom&#x27; Jesus meant &#x27;kingdom&#x27;&quot;</li>
+            <li>Dodd (<i>The Parables of the Kingdom</i>) and Meier (<i>A Marginal Jew</i>) — with Sanders, retain the word, on the understanding that it means God&#x27;s rule</li>
+            <li>Aalen (&quot;&#x27;Reign&#x27; and &#x27;House&#x27; in the Kingdom of God in the Gospels,&quot; NTS) and Ladd (JBL), cited in Danker — for the senses &quot;house&quot; or &quot;community&quot; of God and &quot;realm&quot;</li>
+            <li>Dalman (<i>The Words of Jesus</i>), cited in Dodd — the Semitic noun behind it, &quot;as related to God always means &#x27;kingly rule&#x27; and never &#x27;kingdom&#x27;&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">oikodespotēi</a>
+        δεσπότης is the master of a household in respect of his slaves, a stronger word than κύριος, lord, which a wife or son might use. Every New Testament use stands beside slaves. The household codes address the slaves of masters, and when believers call God or Christ δεσπότης they call themselves his slaves or the ones he bought. The English despot comes from it but now means a tyrant, so master is used here.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> master of the house, landowner, master of a house</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Carter (<i>Matthew and the Margins</i>) — &quot;master of the house&quot; marks Jesus as head of a new and different household</li>
+            <li>France (NICNT) — the household probably means the wider group of household slaves and clients under the owner&#x27;s control, which takes up the slave and master imagery of verse 24</li>
+            <li>Hagner (WBC) — the housemaster and household members stand for the one who heads and those who belong to the kingdom</li>
+            <li>Davies and Allison (ICC) — the word may carry a wordplay with the name Beelzebul</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — servants were part of the household in antiquity, so the charge against the head extends to those of lower status</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-3" href="#ref-3" title="Back to text">misthōsasthai</a>
+        Misthos is what is due for work — wages, pay — and also a reward. One English version alone renders it &quot;reward,&quot; &quot;pay,&quot; and &quot;wages&quot; in different verses. Whether what is promised is earned or given is the difference between the two English words, and the Greek uses one.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> hired</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists the wording of Matthew 5:12 with Luke 6:23 and 35</li>
+            <li>Preisker (<i>Theological Dictionary of the New Testament</i>) — in this saying μισθός &quot;belongs wholly to God&#x27;s world&quot;</li>
+            <li>Spicq (<i>Theological Lexicon of the New Testament</i>) — the reward is not a just wage but &quot;a free and lavish gift&quot;</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — reads Matthew&#x27;s reward language against Genesis 15:1 and the restoration of Abraham&#x27;s descendants</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">dēnariou</a>
+        The denarius was a Roman silver coin. Some versions keep its name, some print &quot;penny,&quot; and some replace it with a phrase such as &quot;the usual daily wage.&quot; Commentators commonly take it as a day&#x27;s pay for a laborer but weigh its worth in different ways. It is called fair, or neither generous nor miserly, or enough for bare subsistence.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> denarius, denarii, silver coins</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — &quot;a worker&#x27;s average daily wage&quot;</li>
+            <li>Hagner (WBC) and Meier (<i>Matthew</i>) — the average or usual daily wage of a laborer</li>
+            <li>Davies and Allison (ICC) — a common wage for a day of manual work, &quot;neither generous nor miserly&quot;</li>
+            <li>France (NICNT) — the story depends on hearers agreeing that it is &quot;a fair wage for one day&#x27;s work&quot;</li>
+            <li>Blomberg (NAC) — &quot;a standard minimum day&#x27;s wage,&quot; which makes the owner&#x27;s promise fair</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — &quot;not generous&quot; and about normal for cheap labor</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — a normal day&#x27;s pay that was &quot;barely enough to maintain a family at the subsistence level&quot;</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — &quot;a bare subsistence wage&quot;</li>
+            <li><i>The Jewish Annotated New Testament</i>, NLT and NET — print a usual, normal or standard wage in place of the coin</li>
+            <li>KJV, Tyndale and Douay-Rheims — print a penny</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">argous</a>
+        The adjective can describe men without work or men unwilling to work. The marketplace setting and the later answer that no one has hired them favor the first sense. That answer has been heard as an excuse. The men have also been read as victims of the labor market. The traditional English &quot;idle&quot; can carry the second sense.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> idle, lazy, without work</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists a sense for workless men and a separate sense &quot;unwilling to work, idle, lazy&quot;</li>
+            <li>France (NICNT) — avoids the traditional &quot;idle&quot; for its pejorative note, and calls the men &quot;victims rather than culprits&quot;</li>
+            <li>Davies and Allison (ICC) — the word probably means &quot;idle&quot; and not &quot;useless&quot; or &quot;lazy&quot;</li>
+            <li>Blomberg (NAC) — the men are not avoiding work and may go hungry that evening</li>
+            <li>Luz (Hermeneia) — the word can mean unemployed or lazy, and the narrative does not say whether their answer is a weak excuse</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — calls their answer a &quot;poor excuse&quot; that covers indifference</li>
+            <li>Weatherhead (<i>In Quest of a Kingdom</i>) — &quot;does not mean lazy&quot;, and means literally workless</li>
+            <li>Chrysostom (<i>Homilies on Matthew</i>) — notes that the claim that no one hired them is the workers&#x27; own, and that the owner &quot;does not convict them&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-6" href="#ref-6" title="Back to text">dikaion</a>
+        δικαιοσύνη, δίκαιος, and δικαιόω range in sense from personal moral righteousness to covenantal or forensic justice. Translators and commentators divide over which sense a given occurrence carries. No single English word covers that full range.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> righteous, right, righteous one</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — glosses δίκαιος &quot;equitable (in character or act),&quot; δικαιοσύνη &quot;equity... specially (Christian) justification,&quot; spanning both senses</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a two-tier entry, a broad sense &quot;conformity to the Divine will in purpose, thought and action&quot; and a narrower sense &quot;justice&quot;</li>
+            <li>Przybylski (<i>Righteousness in Matthew and His World of Thought</i>) — argues Matthew&#x27;s usage is uniformly ethical, &quot;proper conduct before God,&quot; against reading it as God&#x27;s gift</li>
+            <li>Hagner (WBC) — an opposing view, that some occurrences (5:6, possibly 6:33) concern eschatological &quot;justice&quot; or God&#x27;s saving activity rather than ethical performance, explicitly against Przybylski</li>
+            <li>Davies and Allison (ICC) — favors the &quot;conduct&quot; reading at 5:10, listing allied scholars (Barth, Fenton, Gundry, Luz, Przybylski, Strecker, Reumann, Ziesler) against dissenter Giesen</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-7" title="Back to text">g</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-7" href="#ref-7" title="Back to text">apēlthon</a>
+        The clause can mean departure to the vineyard or departure from the landowner&#x27;s offer. The adversative sense of δέ and the absence of these workers from the rest of the story have been cited for the second reading. Most commentators take the first, as agreement to work, and judge the second hard to fit the parable. It is also granted that &quot;But they went away&quot; may be the more natural translation.<a class="endnote-back" href="#ref-7" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> went, went away, departed</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — the phrase is &quot;ambiguous,&quot; since it can mean refusal or acceptance, and he reports Glover&#x27;s reading</li>
+            <li>Glover (&quot;Workers for the Vineyard,&quot; ExpTim), cited in Charette — the adversative δέ makes departure from the offer more probable</li>
+            <li>Nolland (NIGTC) — the refusal reading adds a feature that &quot;cannot be well integrated into an interpretation, except in a rather arbitrary allegorical manner,&quot; and the departure marks agreement to the arrangement</li>
+            <li>Hagner (WBC) and Davies and Allison (ICC) — the workers went to work in the vineyard, which Davies and Allison call the probable meaning, while Hagner rejects Glover</li>
+            <li>France (NICNT) — &quot;But they went away&quot; might be the more natural translation, but it would leave a strange element when every other group accepts</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-8" title="Back to text">h</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-8" href="#ref-8" title="Back to text">argoi</a>
+        The adjective describes men standing in the marketplace with no work. Commentators divide on whether it means unemployed and available, or leaves open that the men are evading work. The owner&#x27;s question is read as a plain inquiry or as a reproach. Commentators also differ on whether the answer in the next verse is an excuse.<a class="endnote-back" href="#ref-8" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> idle, lazy, without work</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — gives the sense of being without work, and places Matthew 20:3 and 20:6 under unemployed men in the marketplace</li>
+            <li>Davies and Allison (ICC) — the word probably means &quot;idle&quot; and not &quot;useless&quot; or &quot;lazy,&quot; and the question is &quot;not obviously a remark of reproach&quot;</li>
+            <li>Nolland (NIGTC) — the question is &quot;not critical, only clarificatory,&quot; and &quot;there is no reason here to suspect a camouflage for lack of desire to work&quot;</li>
+            <li>Blomberg (NAC) — the men &quot;are not deliberately avoiding labor&quot;</li>
+            <li>Hagner (WBC) — the answer of the last group is &quot;hardly to be considered a lame excuse for laziness&quot;</li>
+            <li>Luz (Hermeneia) — the word can mean unemployed or lazy, and the narrative does not say whether the question is an indirect reproach</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — the question is a reproach and the reply a &quot;poor excuse,&quot; though the men still touch the owner&#x27;s heart</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — reports Jeremias&#x27;s reading of the reply as a cover for laziness</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-9" title="Back to text">i</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-9" href="#ref-9" title="Back to text">emisthōsato</a>
+        Misthos is what is due for work — wages, pay — and also a reward. One English version alone renders it &quot;reward,&quot; &quot;pay,&quot; and &quot;wages&quot; in different verses. Whether what is promised is earned or given is the difference between the two English words, and the Greek uses one.<a class="endnote-back" href="#ref-9" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> hired</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists the wording of Matthew 5:12 with Luke 6:23 and 35</li>
+            <li>Preisker (<i>Theological Dictionary of the New Testament</i>) — in this saying μισθός &quot;belongs wholly to God&#x27;s world&quot;</li>
+            <li>Spicq (<i>Theological Lexicon of the New Testament</i>) — the reward is not a just wage but &quot;a free and lavish gift&quot;</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — reads Matthew&#x27;s reward language against Genesis 15:1 and the restoration of Abraham&#x27;s descendants</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-10" title="Back to text">j</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-10" href="#ref-10" title="Back to text">kurios</a>
+        κύριος ranges from an ordinary term of respectful address (&quot;sir,&quot; &quot;master&quot;) through the owner of a slave or a vineyard and a disciple&#x27;s title for a living teacher to the full divine name. In the Septuagint it is the standard reverential substitute for the unpronounced Hebrew Tetragrammaton, and when the New Testament quotes an Old Testament passage that names it, the Greek carries the same word, κύριος, with no orthographic marker distinguishing it from the word&#x27;s ordinary human sense. English translations mark that distinction with a capital letter, and switch to another word entirely wherever the person addressed is not divine -- which is a decision the Greek does not make. Three places show what is at stake. At Matthew 15:27 the Canaanite woman uses the word twice in one sentence, once of Jesus and once of the owners of dogs, and every English version prints two different words, so her argument -- that she will take the place under the table -- disappears. At Acts 25:26 Festus writes about Paul to &quot;the κύριος,&quot; meaning the emperor Nero: it is Caesar&#x27;s own title, which is what makes &quot;Jesus is κύριος&quot; a competing claim rather than a compliment. And at Luke 6:46 Jesus asks, &quot;Why do you call me κύριε, κύριε, and do not do what I say?&quot; -- a question about what the word commits the speaker to, which &quot;Lord, Lord&quot; answers before it can be asked. One further curiosity belongs to this word: the English noun CHURCH, with Scots kirk, German Kirche and Swedish kyrka, is a borrowing of κυριακόν, the neuter of the adjective κυριακός, &quot;belonging to the Lord&quot; -- the same adjective that stands at Revelation 1:10 and 1 Corinthians 11:20. The commonest word in English Christianity is this word&#x27;s own adjective.<a class="endnote-back" href="#ref-10" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> lord, master, sir</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — states κύριος is used &quot;in LXX (subst.) chiefly for [the divine name], also for [Baal, Adon],&quot; cataloguing a range from possession with a genitive through vocative address as a title of respect to the divine title</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;supreme in authority, i.e. (as noun) controller; by implication, Master (as a respectful title)&quot;</li>
+            <li>Nolland (NIGTC) — at 22:44 takes &quot;my lord&quot; in the quotation of Psalm 110:1 as address to or about a king, not the absolute &quot;the Lord&quot; that points to deity</li>
+            <li>France (NICNT) — on Matthew&#x27;s citation of Isaiah 40:3, applying to Jesus a text whose κύριος names God himself constitutes &quot;a remarkable christological claim&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-11" title="Back to text">k</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-11" href="#ref-11" title="Back to text">epitropōi</a>
+        ἐπίτροπος names a person set over others&#x27; affairs, and in Matthew it occurs only here. It can mean manager, foreman or steward, and elsewhere it means the guardian of a minor, as in Galatians 4:2. Commentators also divide on whether the figure stands for anyone, with Christ the usual proposal.<a class="endnote-back" href="#ref-11" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> steward, guardians</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists manager, foreman and steward, with guardian as a second sense</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — a person in charge of supervising workers, glossed &quot;foreman&quot;</li>
+            <li>Davies and Allison (ICC) and Turner (BECNT) — &quot;manager,&quot; the first adding &quot;There is no need to equate him with Jesus&quot;</li>
+            <li>Hagner (WBC) — &quot;foreman&quot;</li>
+            <li>Beare (<i>The Gospel according to Matthew</i>) — &quot;steward,&quot; with the owner pictured &quot;as standing by, while his overseer pays off the workers&quot;</li>
+            <li>Trench (<i>Notes on the Parables of Our Lord</i>) and Alford (<i>The Greek Testament</i>) — Christ as the steward, or overseer, set over God&#x27;s house, though Alford does not press a spiritual sense</li>
+            <li>Harrington (Sacra Pagina) — &quot;Efforts to identify the steward (20:8) as Jesus go too far in the direction of allegory&quot;</li>
+            <li>Luz (Hermeneia) — the steward appears for the sake of the order of payment</li>
+            <li>Nolland (NIGTC) — the steward may be there so that the action being answered is complete once the order given to him is carried out</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-12" title="Back to text">l</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-12" href="#ref-12" title="Back to text">autois</a>
+        Αὐτοῖς after ἀπόδος is omitted by Sinaiticus, C, L, Z, 085 and an early Greek Father. Vaticanus, Bezae, Washington, Theta, the family 1 and 13 groups, the Majority text, the Latin and the Syriac read it. The pronoun may be a clarifying addition supplying the indirect object.<a class="endnote-back" href="#ref-12" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — lists the witnesses on each side, rates the variant indecisive and finds the support for omission very good</li>
+            <li><i>NET Bible</i> — the pronoun may be a motivated reading, and the Nestle-Aland text includes it on the greater external attestation</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — takes the pronoun as an easing addition</li>
+            <li>Alford (<i>The Greek Testament</i>) — prints the pronoun in brackets, noting that C, L and Z omit it</li>
+            <li>Bruce (<i>The Expositor&#x27;s Greek Testament</i>) — his apparatus records omission by C, L and Z and presence in B and D</li>
+            <li><i>SBL Greek New Testament</i> — its apparatus lists the pronoun as present in Treg, the NIV and the Majority text and absent in Westcott and Hort</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-13" title="Back to text">m</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-13" href="#ref-13" title="Back to text">misthon</a>
+        Misthos is what is due for work — wages, pay — and also a reward. One English version alone renders it &quot;reward,&quot; &quot;pay,&quot; and &quot;wages&quot; in different verses. Whether what is promised is earned or given is the difference between the two English words, and the Greek uses one.<a class="endnote-back" href="#ref-13" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> reward, wage, pay</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists the wording of Matthew 5:12 with Luke 6:23 and 35</li>
+            <li>Preisker (<i>Theological Dictionary of the New Testament</i>) — in this saying μισθός &quot;belongs wholly to God&#x27;s world&quot;</li>
+            <li>Spicq (<i>Theological Lexicon of the New Testament</i>) — the reward is not a just wage but &quot;a free and lavish gift&quot;</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — reads Matthew&#x27;s reward language against Genesis 15:1 and the restoration of Abraham&#x27;s descendants</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-14" title="Back to text">n</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-14" href="#ref-14" title="Back to text">arxamenos</a>
+        ἀρξάμενος ἀπὸ … ἕως is a construction whose closing &quot;until&quot; phrase has been classed as unclassical. Commentators divide on whether it fixes the order of payment, &quot;beginning with the last,&quot; or only means &quot;including the last&quot; with no order implied. The order itself is explained either as what the story needs for the first workers to see the last paid, or as a prelude to the reversal saying of 19:30 and 20:16.<a class="endnote-back" href="#ref-14" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> began, begin, begun</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — cites the verse beside a phrase of the same shape whose added &quot;until&quot; clause it calls unclassical</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — reads &quot;including the last,&quot; with no concern for the order of payment</li>
+            <li>Luz (Hermeneia) — the emphasis on ἀρξάμενος at the start of the clause &quot;speaks against such a reading&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the Greek is &quot;more naturally translated&quot; as beginning from the last, and the reversal serves the grumbling of the early workers</li>
+            <li>Bruce (<i>The Expositor&#x27;s Greek Testament</i>) — &quot;a pregnant word,&quot; covering both the start and the progress of the paying</li>
+            <li>Davies and Allison (ICC) and Beare (<i>The Gospel according to Matthew</i>) — the last are paid first so that the first workers can see what was paid</li>
+            <li>Carson (EBC) — &quot;Who gets paid first is crucial,&quot; since the first hired expect more only because the last receive a full day&#x27;s wage</li>
+            <li>Nolland (NIGTC) and Hagner (WBC) — the order corresponds to the language of 19:30 and 20:16</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-15" title="Back to text">o</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-15" href="#ref-15" title="Back to text">to</a>
+        Some critical editions bracket the article before ἀνὰ δηνάριον. Scribes moved καὶ αὐτοί to stand after ἔλαβον in many manuscripts, and the article is absent in B and in many of those. Where it stands, it points back to the denarius the earlier workers received. The meaning is judged to be the same either way.<a class="endnote-back" href="#ref-15" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — &quot;[i]n the interest of heightening the emphasis, scribes moved καὶ αὐτοί to follow ἔλαβον,&quot; and the Committee kept the article in brackets on the weight of B and D together</li>
+            <li>Turner (BECNT) — &quot;A decision is difficult, and in any event, the meaning is not changed&quot;</li>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — classes the article as anaphoric, &quot;a denarius to each man as to the others who preceded&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses τὸ ἀνὰ δηνάριον as &quot;a denarius each, like the others before them&quot;</li>
+            <li>Nolland (NIGTC) — &quot;That the payment is precisely the same is emphasised by καὶ αὐτοί (&#x27;they also&#x27;) and by the definite article&quot;</li>
+            <li>Schlatter (<i>Der Evangelist Matthäus</i>) — brackets the article and notes that if it is genuine, Matthew has used the adverb attributively</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>) — the article before ἀνά takes up an expression already used</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-16" title="Back to text">p</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-16" href="#ref-16" title="Back to text">oikodespotou</a>
+        δεσπότης is the master of a household in respect of his slaves, a stronger word than κύριος, lord, which a wife or son might use. Every New Testament use stands beside slaves. The household codes address the slaves of masters, and when believers call God or Christ δεσπότης they call themselves his slaves or the ones he bought. The English despot comes from it but now means a tyrant, so master is used here.<a class="endnote-back" href="#ref-16" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> master of the house, landowner, master of a house</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Carter (<i>Matthew and the Margins</i>) — &quot;master of the house&quot; marks Jesus as head of a new and different household</li>
+            <li>France (NICNT) — the household probably means the wider group of household slaves and clients under the owner&#x27;s control, which takes up the slave and master imagery of verse 24</li>
+            <li>Hagner (WBC) — the housemaster and household members stand for the one who heads and those who belong to the kingdom</li>
+            <li>Davies and Allison (ICC) — the word may carry a wordplay with the name Beelzebul</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — servants were part of the household in antiquity, so the charge against the head extends to those of lower status</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-17" title="Back to text">q</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-17" href="#ref-17" title="Back to text">kausōna</a>
+        Outside the New Testament the noun can mean the sun&#x27;s heat, and Matthew&#x27;s context allows it. In the Septuagint it more often means the scorching east wind of the desert. Commentators divide on which sense stands here. The wind reading has the workers enduring a hot blast through the day, while the heat reading has them under the sun.<a class="endnote-back" href="#ref-17" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> heat, burning heat, scorching heat</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses the word as &quot;heat, burning (sun)&quot; and cites Matthew 20:12 under that sense</li>
+            <li>Moulton and Milligan (<i>The Vocabulary of the Greek Testament</i>) — the sense in Matthew is burning heat, though &quot;In the LXX it is more frequent of a&quot; scorching wind</li>
+            <li>Kittel (<i>Theological Dictionary of the New Testament</i>) — a hot wind is the predominant use in the Septuagint</li>
+            <li>Davies and Allison (ICC) — the word &quot;may mean not simply &#x27;heat (of the sun)&#x27; but &#x27;scorching east wind,&#x27;&quot; and either way the late-hired workers were not long in the day&#x27;s heat</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the Septuagint usage and the separate mention after the burden of the day &quot;favor that meaning rather than heat in general&quot;</li>
+            <li>Meier (<i>Matthew</i>) — the first workers &quot;had endured the hot scirocco wind during the whole day&quot;</li>
+            <li>Luz (Hermeneia) and Lagrange (<i>Évangile selon Saint Matthieu</i>) — note the Septuagintal sense of a hot wind, from the east for Luz and ordinarily from the south-east for Lagrange</li>
+            <li>Allen (ICC) — in the Septuagint the word is &quot;generally of a hot blasting wind,&quot; though Athenaeus uses it of heat as here</li>
+            <li>Plumptre (<i>A New Testament Commentary for English Readers</i>) — the burning wind that often follows sunrise, as in Jonah 4:8 and James 1:11</li>
+            <li>Carson (EBC) — either direct sunlight or a hot wind</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-18" title="Back to text">r</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-18" href="#ref-18" title="Back to text">Hetaire</a>
+        The owner addresses the grumbling worker as ἑταῖρε. The vocative occurs only here, at 22:12 and at 26:50. Commentators divide on its tone. Some hear a gentle or friendly address, some a distant or reproving one, and some a conventional form for a man whose name one does not know. All seventeen versions checked print &quot;friend&quot; in some form.<a class="endnote-back" href="#ref-18" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> friend</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Hagner (WBC), Morris (Pillar) and Luz (Hermeneia) — a friendly address, which Hagner calls gentle, Morris &quot;friendly remonstrance&quot; and Luz &quot;in a friendly, condescending tone&quot;</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — the word &quot;implies an attitude that is both friendly and reproachful&quot;</li>
+            <li>Meier (<i>Matthew</i>) and Blomberg (NAC) — a distant address, which Meier calls &quot;cooly distant&quot; and Blomberg &quot;a distancing form of address&quot; with a mild reproach</li>
+            <li>Turner (BECNT) — the term names an associate without necessarily conveying warmth, and the owner &quot;rather coldly insists&quot; on fair treatment</li>
+            <li>Plumptre (<i>A New Testament Commentary for English Readers</i>) and Albright and Mann (Anchor) — a rebuke, with Plumptre finding a &quot;tone of reproof&quot; in all three uses</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — &quot;a polite title,&quot; which Matthew &quot;always uses to shame one who has presumed&quot; on another&#x27;s grace</li>
+            <li>Rengstorf (<i>Theological Dictionary of the New Testament</i>) — the term marks a binding relation the hearer has disregarded, though one &quot;should not read too much into the term&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — a general form of address to someone &quot;whose name one does not know&quot;</li>
+            <li>Nolland (NIGTC) — &quot;need be no more than a conventional way of addressing someone in a friendly manner whose name is not known,&quot; though the word may mark the common investment in the vineyard</li>
+            <li>Davies and Allison (ICC) — the word &quot;underlines the civility of the speaker&quot; or perhaps only shows that the householder does not know the man&#x27;s name</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — the word &quot;does not mean &#x27;friend&#x27;&quot; in the personal sense, and is more like &quot;mister&quot; used pointedly</li>
+            <li>Spicq (<i>Theological Lexicon of the New Testament</i>) — &quot;comrade&quot; is the better translation, since the word was common for agricultural workers</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-19" title="Back to text">s</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-19" href="#ref-19" title="Back to text">adikō</a>
+        <a class="endnote-back" href="#ref-19" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> wrong, injure, harm</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — gives &quot;treat someone unjustly&quot; for the verb and cites Matthew 20:13 for &quot;cheating&quot;</li>
+            <li>Davies and Allison (ICC) — takes the verb in the sense of the Hebrew for cheat or defraud, &quot;I am not cheating you&quot;</li>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — renders the clause &quot;I am not cheating you&quot;</li>
+            <li>Carson (EBC) — reads &quot;I am not being unfair&quot; as meaning the owner is not cheating or defrauding the worker</li>
+            <li>Blomberg (NAC) — &quot;I am not being unfair&quot; echoes the &quot;whatever is right&quot; of verse 4</li>
+            <li>Mitch and Sri (CCSS) — &quot;I am not cheating you,&quot; the worker being reminded of his contract</li>
+            <li>Nolland (NIGTC) — the owner&#x27;s commitment to &quot;doing what is just&quot; from verse 4 is confirmed here</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-20" title="Back to text">t</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-20" href="#ref-20" title="Back to text">exestin</a>
+        ἐξουσία is the right or entitlement to act, permission, jurisdiction, and in the plural the powers that hold it, human or otherwise. Its verb ἔξεστι means it is allowed. Greek keeps it apart from δύναμις, power as capacity, and pairs the two (Luke 4:36, 9:1, Ephesians 1:21). English versions print authority, which covers it but makes it invisible, and power, which merges it with δύναμις. Here it is allowance throughout, so Jesus&#x27; allowance, Pilate&#x27;s, Herod&#x27;s realm and the cosmic powers can be seen as one word.<a class="endnote-back" href="#ref-20" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> permitted, law, right</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — the first sense is &quot;liberty or power to act&quot;, and the entry cites the word before an infinitive</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists Matthew 9:6 among the uses with a present infinitive</li>
+            <li>Foerster (<i>Theological Dictionary of the New Testament</i>) — the people often refer to the authority of Jesus, above all at Matthew 9:8</li>
+            <li>Davies and Allison (ICC) — the word involves both right and power</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-21" title="Back to text">u</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-21" href="#ref-21" title="Back to text">ē</a>
+        The Byzantine text and the Textus Receptus read &quot;if&quot; where the critical text reads &quot;or&quot; before the second question. A separate variant concerns a first &quot;or&quot; at the start of the verse, which the critical text omits. Manuscripts of several text types stand on both sides of that one. Explanations include scribal sound confusion, style and the influence of 18:9.<a class="endnote-back" href="#ref-21" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — the evidence for the first particle is &quot;rather evenly divided&quot;, so the Committee kept it in square brackets</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — the &quot;if&quot; is &quot;probably an accidental error inspired from 18:9&quot;</li>
+            <li>Turner (BECNT) — the bracketing reflects the particle&#x27;s absence in some early manuscripts and transcriptional considerations</li>
+            <li>Davies and Allison (ICC) — list the manuscripts and versions that omit the first particle</li>
+            <li>France (NICNT) — the first &quot;or&quot; dropped out as unnecessary and awkward beside the next &quot;or&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — omission &quot;would not damage the parallelism&quot;</li>
+            <li>Carson (EBC) — notes that the first &quot;or&quot; is omitted by some manuscripts and the evidence is evenly divided</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-22" title="Back to text">v</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-22" href="#ref-22" title="Back to text">ponēros</a>
+        Literally the question asks whether the eye is evil. The idiom is read as envy, stinginess or resentment, and the magical evil look is said to lie behind it. Versions print envious, jealous, begrudging, baleful or evil. Deuteronomy 15:9 and Matthew 6:23 are the usual parallels.<a class="endnote-back" href="#ref-22" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> evil, wicked, evil one</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — the evil eye looks with &quot;envy or jealousy upon other people&quot;</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — list the clause under stinginess and also under envy and jealousy</li>
+            <li>Hagner (WBC) and Turner (BECNT) — envy, with Turner citing Matthew 6:23 and Deuteronomy 15:9</li>
+            <li>Davies and Allison (ICC) — &quot;lack of generosity&quot;</li>
+            <li>Luz (Hermeneia) — the magical sense lies behind the metaphor, but in Jewish tradition it is &quot;a standing metaphor for greed or envy&quot;</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) and Morris (Pillar) — stinginess, with the evil eye &quot;sometimes thought of in terms of miserliness&quot; for Morris</li>
+            <li>Nolland (NIGTC) — resentment is the sentiment, and envy is not</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — the evil eye &quot;has nothing to do with generosity&quot; and &quot;consists of jealousy or envy&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-23" title="Back to text">w</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-23" href="#ref-23" title="Back to text">agathos</a>
+        The adjective is the ordinary word for good. Lexicons list a sense of kind or generous for this verse, and most versions print generous. Commentators also hear the word as the same one used at 19:17, where only God is called good. Whether the owner stands for God is itself disputed.<a class="endnote-back" href="#ref-23" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> good, good thing, call</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists the verse under &quot;kind, generous&quot;</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — allow the plain sense &quot;good&quot; as well</li>
+            <li>Hagner (WBC) — an emphatic statement that ties the parable to the goodness of God</li>
+            <li>Davies and Allison (ICC) and Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the word recalls 19:17, and Gundry says it &quot;echoes 19:17&quot;</li>
+            <li>France (NICNT) — literally good, though &quot;the context suggests the more specific meaning&quot;</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — the householder should not be assumed to be God, and is a figure of &quot;exaggerated and ironic characteristics&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-24" title="Back to text">x</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-24" href="#ref-24" title="Back to text">anabainōn</a>
+        A small group of witnesses has the participle μέλλων with the infinitive ἀναβαίνειν, &quot;about to go up.&quot; The reading removes the implication that the ascent has begun. Copyists may have introduced it to fit the geography, or Matthew may have written it and copyists may have assimilated it toward Mark. Matthew uses μέλλω often.<a class="endnote-back" href="#ref-24" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Luz (Hermeneia) — the reading &quot;sounds Matthean&quot; but is &quot;not well enough attested by B and a few translations to be regarded as original&quot;</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>) — rejects it as a correction made from the topography, since Jesus had not yet begun to climb before Jericho</li>
+            <li>Allen (ICC) — the verb is in Matthew&#x27;s style &quot;but is weakly attested here&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the reading is Matthew&#x27;s own topographical correction, which copyists assimilated toward Mark</li>
+            <li>Davies and Allison (ICC) — record the reading as favored by Gundry</li>
+            <li>Bruce (<i>The Expositor&#x27;s Greek Testament</i>) — citing Weiss and Meyer, the reading may mean the party is on the west side of the Jordan, about to begin the ascent</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — lists the Greek and versional witnesses and rates the question indecisive</li>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>), cited in Willker — the opening wording &quot;appears to be a topographical correction&quot; by copyists</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-25" title="Back to text">y</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-25" href="#ref-25" title="Back to text">mathētas</a>
+        Copyists often added μαθητάς to the older title &quot;the twelve,&quot; and a majority of the Committee judged this verse assimilated to Mark 10:32 or Luke 18:31, which omit it. Matthew writes &quot;the twelve disciples&quot; elsewhere. A few witnesses read &quot;his disciples,&quot; as at 10:1 and 11:1. Some editions print the word in brackets.<a class="endnote-back" href="#ref-25" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Turner (BECNT) — the phrase with μαθητάς is well supported, but &quot;the shortest text is probably to be preferred here&quot;</li>
+            <li>France (NICNT) — Matthew does not generally use &quot;the Twelve&quot; alone as Mark and Luke more commonly do, so the shorter reading is &quot;likely to be a later assimilation to the title familiar from the other gospels&quot;</li>
+            <li>Nolland (NIGTC) — the absence of αὐτοῦ, found at 10:1 and 11:1, counts against μαθητάς being original here</li>
+            <li>Hagner (WBC) — keeps the word in brackets, since the omission may come from assimilation to the parallels and scribes also often add the word</li>
+            <li>Davies and Allison (ICC) — count μαθητάς among the additions to Mark, and note its omission in several manuscripts and the brackets in the Nestle-Aland text</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — takes μαθητάς as a characteristic Matthean addition</li>
+            <li>Luz (Hermeneia) — the shorter reading is better attested and copyists inserted μαθηταί</li>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — a majority of the Committee judged the passage assimilated to Mark or Luke and printed the word in square brackets</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — rates the Nestle-Aland text here &quot;probably wrong or indecisive&quot; and finds brackets reasonable</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-26" title="Back to text">z</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-26" href="#ref-26" title="Back to text">paradothēsetai</a>
+        The passive names no agent, and the same verb returns in the active at verse 19 with the Jewish authorities as subject. Some commentators read a divine passive, with God as the one who hands Jesus over. Of seventeen versions, five print &quot;betrayed&quot;, four &quot;delivered&quot; and six &quot;handed over&quot;. One Greek verb covers handing something over, delivering a person up to the authorities, betraying, entrusting, risking, and handing on a teaching to those who come after. It is the ordinary verb give with a prefix on it, and English cannot say it without choosing a particle -- hand over, hand on, give up, deliver up -- where each choice decides the sense. CNT prints it as give over, keeping the plain give visible inside it, since over says only that the thing changed hands; the noun is giving-over. The cost of doing otherwise is visible at 1 Corinthians 11:23, where Paul uses the word twice in one sentence -- what he gave over to the Corinthians, and the night on which the kurios was given over -- and where every English translation splits it into two unrelated words, so that a reader cannot see that the word used of Judas is the word used of passing on what was received. And at Matthew 26:15 the price of the betrayal is set with the two verbs side by side: what will you give me, and I will give him over.<a class="endnote-back" href="#ref-26" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> betray, delivered, delivered up</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Luz (Hermeneia) — the stages of Jesus&#x27; suffering are &quot;framed by two passiva divina&quot;, &quot;will be delivered&quot; and &quot;will be raised&quot;</li>
+            <li>Hagner (WBC) — at 17:22 notes that the verb occurs &quot;no less than fifteen times&quot; in chapters 26 and 27, and that a divine handing over of Jesus recalls the &quot;it is necessary&quot; of 16:21</li>
+            <li>France (NICNT) — prints &quot;betrayed&quot; here and &quot;hand over&quot; for the same verb at verse 19, and refers the choice back to 17:22</li>
+            <li>Nolland (NIGTC) — the mention of the Gentiles in verse 19 leads to &quot;a second use of the &#x27;handing over&#x27; language&quot;</li>
+            <li>Zumstein (<i>La condition du croyant dans l&#x27;évangile selon Matthieu</i>) — lists verses 18 and 19 among the uses of the verb for Christ&#x27;s passion</li>
+            <li><i>MacArthur Study Bible</i> — prints &quot;delivered&quot; and footnotes &quot;Or betrayed&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-27" title="Back to text">aa</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-27" href="#ref-27" title="Back to text">katakrinousin</a>
+        <a class="endnote-back" href="#ref-27" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> condemned, damned</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — one person&#x27;s conduct sets a standard and so can result in the condemnation of another before God, with Matthew 12:41-42 among the examples</li>
+            <li><i>Theological Dictionary of the New Testament</i> — the verb is used &quot;of the divine and human judge&quot; and also of the witness</li>
+            <li>Luz (Hermeneia) — many exegetes read &quot;accuse&quot; for the verb, contrary to its meaning, and he reads the Gentiles as taking the place of the righteous</li>
+            <li>Davies and Allison (ICC) — the verb here &quot;means, in effect&quot; that the Gentiles are the standard by which the generation is condemned</li>
+            <li>France (NICNT) — the Gentiles &quot;can therefore appear for the prosecution&quot;</li>
+            <li>Morris (Pillar) — the conduct of the Ninevites &quot;had set a standard&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-28" title="Back to text">ab</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-28" href="#ref-28" title="Back to text">paradōsousin</a>
+        One Greek verb covers handing something over, delivering a person up to the authorities, betraying, entrusting, risking, and handing on a teaching to those who come after. It is the ordinary verb give with a prefix on it, and English cannot say it without choosing a particle -- hand over, hand on, give up, deliver up -- where each choice decides the sense. CNT prints it as give over, keeping the plain give visible inside it, since over says only that the thing changed hands; the noun is giving-over. The cost of doing otherwise is visible at 1 Corinthians 11:23, where Paul uses the word twice in one sentence -- what he gave over to the Corinthians, and the night on which the kurios was given over -- and where every English translation splits it into two unrelated words, so that a reader cannot see that the word used of Judas is the word used of passing on what was received. And at Matthew 26:15 the price of the betrayal is set with the two verbs side by side: what will you give me, and I will give him over.<a class="endnote-back" href="#ref-28" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> betray, delivered, delivered up</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — files five senses under a single entry, running from &quot;to give or hand over to another&quot; through committing, delivering up to prison or judgment, &quot;to hand down, hand on or deliver verbally&quot;, and permitting</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — the classical entry has the same reach, and treats betrayal as a shading of surrender rather than a sense of its own, &quot;with collat. notion of treachery, betray&quot;</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — defines the verb neutrally as &quot;to surrender, i.e yield up, intrust, transmit&quot;, and gives the King James renderings as &quot;betray, bring forth, cast, commit, deliver (up), give (over, up), hazard, put in prison, recommend&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — numbers handing over, entrusting for care, passing on tradition and permitting as separate senses, and calls it &quot;not certain&quot; that Paul at 1 Corinthians 11:23 is &quot;even thinking of the action taken against Jesus by Judas much less interpreting it as betrayal&quot;</li>
+            <li>Marcus (Anchor) — &quot;The basic meaning of paradidonai is to transfer something or someone into the possession of another, usually without any nuance of treachery&quot;, and the negative colouring in the Gospels follows from the association with Judas and with the handing over of Christians to the authorities</li>
+            <li>Marcus (Anchor) — at Mark 1:14 no agent is named, so the verb may carry both a human arrest and God&#x27;s own delivering up of his servant, as at Isaiah 53:6 and 12</li>
+            <li>Brown (<i>The Death of the Messiah</i>) — reports the tendency to render the verb as betray, and holds that such a rendering obscures the parallel between Judas&#x27;s act and the agency of others in the passion narrative</li>
+            <li>Popkes (<i>Christus Traditus</i>), cited in Brown (<i>The Death of the Messiah</i>) — sorts the passion uses by whether Jesus is given over by God, by human beings, or by himself</li>
+            <li>Fitzmyer (<i>Romans</i>) — distinguishes Paul&#x27;s uses, the vicarious handing over of Romans 4:25 and 8:32, handing over to degradation at 1:24, 26 and 28, handing over to another master at 6:17, and passing on a tradition at 1 Corinthians 11:2, 11:23 and 15:3</li>
+            <li>Fitzmyer (<i>First Corinthians</i>) — holds Paul &quot;scarcely referring&quot; to Judas at 11:23, and says the passive could instead be divine or middle</li>
+            <li>Thiselton (NIGTC) — sets four renderings of the one clause against each other, betrayed, arrested, delivered up and handed over, adopts the last, and reports Hays&#x27;s insistence that God&#x27;s handing over &quot;eclipses the proposed allusion to betrayal by Judas&quot;</li>
+            <li>Fee (NICNT) — grants that the verb &quot;is just ambiguous enough so that it could mean &#x27;handed over&#x27;&quot;, but judges that more likely its first reference is the treachery of Judas</li>
+            <li>Bauckham (<i>Jesus and the Eyewitnesses</i>) — reads the verb at 1 Corinthians 11:2 and 11:23 as a technical term for formal transmission, used in the Hellenistic schools and also found in Jewish Greek</li>
+            <li>Field (<i>Notes on the Translation of the New Testament</i>) — on Acts 15:26 objects that &quot;hazarded&quot; seems to refer to past dangers only, while the Greek word &quot;implies a general determination and readiness to die for the cause&quot;</li>
+            <li>NRSVue, Hart, KJV, Tyndale, ESV and NIV — every one splits the two occurrences in the single sentence of 1 Corinthians 11:23 into unrelated English words, handed on, delivered or passed on for the first and betrayed for the second</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-29" title="Back to text">ac</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-29" href="#ref-29" title="Back to text">ethnesin</a>
+        Ethnos is a nation or people. In the plural it usually means the nations other than Israel, which English renders &quot;Gentiles&quot; — a word with no existence outside this usage — or sometimes &quot;pagans,&quot; which adds a judgement. The same word means simply &quot;nations&quot; elsewhere, and a translation has to choose each time.<a class="endnote-back" href="#ref-29" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> nation, gentile, people</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a nation or people, the plural used of the nations other than Israel</li>
+            <li>Keener (<i>The IVP Bible Background Commentary</i>) — Galilee&#x27;s inhabitants were &quot;primarily ethnically as well as religiously Jewish&quot;, citing 1 Maccabees</li>
+            <li>Blomberg (NAC) — flatly opposed, that &quot;in the first century more than half the population was Gentile&quot;</li>
+            <li>Davies and Allison (ICC) — marshal ancient evidence for a mixed population while citing Luz&#x27;s verdict that the phrase had a fictive character by Matthew&#x27;s day</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — sidesteps the demography, since Matthew treats Galilee as Gentile on the basis of this text rather than on demography</li>
+            <li>Nolland (NIGTC) — the outlier on the theological question, declining to load the phrase with Gentile-mission weight</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-30" title="Back to text">ad</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-30" href="#ref-30" title="Back to text">egerthēsetai</a>
+        The critical text reads the passive ἐγερθήσεται, &quot;will be raised&quot;. The Byzantine tradition and Textus Receptus read the active ἀναστήσεται, &quot;will rise&quot;, which is also the reading of Mark 10:34 and Luke 18:33. In the parallel passages that carry variants, the minority reading always replaces ἐγείρω with ἀνίστημι. Commentators read the passive as God&#x27;s act. Six of seventeen versions print an active or intransitive form.<a class="endnote-back" href="#ref-30" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — lists the witnesses on each side, rates the question indecisive, and reports that the change in the parallels &quot;is always from ἐγείρω to ἀνίστημι&quot;</li>
+            <li>Weiss, cited in Willker (<i>A Textual Commentary on the Greek Gospels</i>) — takes ἐγερθήσεται as a conformation to 16:21</li>
+            <li>Hagner (WBC) — Matthew replaces Mark&#x27;s &quot;rise&quot; with the passive &quot;be raised&quot; in all three predictions, &quot;probably through the influence of the kerygma of the early church&quot;</li>
+            <li>Colpe (<i>Theological Dictionary of the New Testament</i>) — judges ἀναστῆναι older than ἐγερθῆναι in the tradition of the passion predictions</li>
+            <li>Luz (Hermeneia) — &quot;will be raised&quot; is the second of two passiva divina that frame the stages of Jesus&#x27; suffering</li>
+            <li>Morris (Pillar) — the resurrection &quot;is attributed to the activity of the Father&quot; in the passive</li>
+            <li><i>HCSB</i> — prints &quot;resurrected&quot; and footnotes &quot;Other mss read will rise again&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-31" title="Back to text">ae</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-31" href="#ref-31" title="Back to text">proskunousa</a>
+        The participle names a gesture of prostration, and the dispute is over what it says about the mother. Some read homage to a messianic king, as a suppliant approaches a monarch. Others read worship of Jesus. The same verb accompanies the approach of the leper at 8:2. Nine of seventeen versions print &quot;kneeling&quot; or &quot;knelt&quot; and three print &quot;worship.&quot; προσκυνέω denotes full prostration before a superior, a gesture Greek usage associated with subjects bowing before Persian kings. The same verb covers ordinary court homage to a human ruler and the cultic worship of a god. Koine grammar supplies no separate construction that reliably marks which sense is meant. Context alone decides between the two.<a class="endnote-back" href="#ref-31" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> worship, homage, kneeling down</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Carson (EBC) — the &quot;kneeling down&quot; is not &quot;worship&quot; of deity but may imply homage to &quot;the one increasingly recognized as King Messiah&quot;</li>
+            <li>France (NICNT) — she approaches Jesus as a suppliant might approach an oriental monarch</li>
+            <li>Hagner (WBC) — the participle probably means &quot;falling down before&quot; Jesus</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — &quot;Worshipping&quot; replaces Mark&#x27;s &quot;saying to him&quot; for emphasis on Jesus&#x27; deity</li>
+            <li>Turner (BECNT) — her prostration may imply worship</li>
+            <li>Nolland (NIGTC) — the verb is added to the approach to echo the leper&#x27;s coming at 8:2</li>
+            <li>Davies and Allison (ICC) — the scene may draw on Bathsheba before David in 1 Kings 1, and they compare the appeal of the Canaanite mother at 15:21-28, where the verb also appears</li>
+            <li>Frankemölle (<i>Jahwebund und Kirche Christi</i>) — for Matthew the verb is a &quot;religiöser Begriff,&quot; and he lists 20:20 among the instances</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-32" title="Back to text">af</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-32" href="#ref-32" title="Back to text">sou</a>
+        Codex Sinaiticus and Codex Vaticanus lack the pronoun after &quot;right.&quot; Most editions print it with the Byzantine tradition and the Textus Receptus. A few older critical editions omit it. Scribes may have dropped it as redundant beside the two other pronouns in the verse, or added it for symmetry with the second.<a class="endnote-back" href="#ref-32" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — judges the printed text probably original, though the pronoun may &quot;have been added to make the sentence more symmetrical&quot;</li>
+            <li><i>NET Bible</i> — weighs a clarifying addition against loss by haplography or for redundancy, and judges the pronoun most likely authentic</li>
+            <li><i>SBL Greek New Testament</i> — prints the pronoun and records its omission by Westcott and Hort</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — the twenty-seventh and twenty-eighth Nestle-Aland editions, Tregelles, the Textus Receptus and the Byzantine text print it, and Westcott and Hort omit it</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-33" title="Back to text">ag</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-33" href="#ref-33" title="Back to text">basileiai</a>
+        Mark&#x27;s parallel has the request &quot;in your glory&quot; (Mark 10:37). Here the word is the kingdom, with the possessive making it the Messiah&#x27;s own rather than God&#x27;s. Readings divide between his future rule as king and the church as the place where the rank dispute is played out. The Greek word is basileia, king-ness: it can mean the realm a king rules or the reign he exercises, a place or an act, and the New Testament&#x27;s kingdom of God lives in that gap -- which is where the modern argument (reign, not realm; God becoming king) lives too. Every English Bible prints kingdom, which answers realm. The one ancient translator with two words, Wulfila, chose reign at Matthew 6:10 (thy kingship come) and Luke 1:33 and realm elsewhere, verse by verse. CNT prints reign, which is the lexicon&#x27;s first sense (kingship, royal rule) and the one Jerome&#x27;s regnum led with; the realm reading is the second sense, and the reader should hold it beside the first. Beside it the king is rex, the verb reign, the adjective royal, so the reader sees the one Greek root the versions cut into king and kingdom.<a class="endnote-back" href="#ref-33" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> kingdom, kingship</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — the kingdom takes the place of glory in Mark and belongs to the Messiah rather than to God, as at 16:28</li>
+            <li>Weiss (<i>Die Schriften des Neuen Testaments</i>) — the phrase can be rendered as royal rule, meaning when Jesus is king, with 19:28, 25:31 and Luke 23:42</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — the kingdom &quot;may be that of Christ&quot; and so the church, which would apply the episode to rivalry over leadership in the early community</li>
+            <li>Frankemölle (<i>Jahwebund und Kirche Christi</i>) — the phrase, against Mark&#x27;s wording, turns the question of rank among the disciples into a theological one</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-34" title="Back to text">ah</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-34" href="#ref-34" title="Back to text">adelphōn</a>
+        ἀδελφός is a brother by birth. It also covers wider kin, a compatriot, and a member of a religious association. The Greek Septuagint calls Abraham and his nephew Lot adelphoi. Whether that range reaches cousin in the New Testament is disputed, and the men named as Jesus&#x27;s adelphoi are the case in question. Greek had a separate word for cousin and the New Testament uses it once. The masculine plural can take in women, and the versions divide over printing sisters.<a class="endnote-back" href="#ref-34" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> brother, brothers and sisters, fellow christian</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — holds the Septuagint passages &quot;do not establish the mng. &#x27;cousin&#x27; for&quot; the word, showing only that it renders the Hebrew loosely for male relatives of various degrees</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — &quot;the view of Jerome, which makes ἀ. equivalent to ἀνεψιός, is inconsistent with Greek usage&quot;</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — enters kinsman as its own sense citing Genesis 13:8, and enters the word for a first cousin separately</li>
+            <li>Meier (<i>A Marginal Jew</i>) — the siblings reading on philological grounds, since the Pauline tradition &quot;knew perfectly well the word for &#x27;cousin&#x27;&quot; and used it at Colossians 4:10, so &quot;the most probable opinion is that the brothers and sisters of Jesus were his siblings&quot;</li>
+            <li>France (NICNT) and Carson (EBC) — with Meier, France holding that &quot;It is dogma, not exegesis, which suggests that they were either cousins or Joseph&#x27;s children by a previous marriage&quot;</li>
+            <li>Mitch and Sri (CCSS), the <i>Ignatius Bible</i> and the <i>Orthodox Study Bible</i> — the wider reading, that &quot;The Hebrew language had no word for cousin, and it was common to use the word brother to describe cousins or other males in the extended family&quot;</li>
+            <li>Hooker (<i>The Gospel According to Saint Mark</i>) — asserts the wide range while declining the conclusion drawn from it, the word usable &quot;of any male relative&quot; though Mark &quot;knows nothing&quot; of the belief it is made to serve</li>
+            <li><i>Glossa Ordinaria</i> — the traditional identification stated outright, &quot;Fratres Domini sunt consobrini ejus, filii Mariæ materteræ ejus&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>), France (NICNT) and Fee (NICNT) — on the inclusive plural, the lexicon&#x27;s own introductory essay, signed by Bauer, saying &quot;There is no longer any doubt in my mind that ἀδελφοί can mean &#x27;brothers and sisters&#x27; in any number&quot;</li>
+            <li>Thiselton (NIGTC) — grants that sense and holds it &quot;escapes precise translation by any single English word or phrase&quot;</li>
+            <li><i>Septuagint</i> — Genesis 13:8 and 14:14 call Abraham and Lot adelphoi where 11:27 makes Lot his brother&#x27;s son, and Leviticus 10:4 names men as sons of Aaron&#x27;s father&#x27;s brother and then calls the dead &quot;your adelphoi&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-35" title="Back to text">ai</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-35" href="#ref-35" title="Back to text">archontes</a>
+        ἀρχή means both beginning and rule: the first thing, and the one who comes first. English has no single word for both, so the Greek stands. Latin had one in principium, beside princeps, and Old English had fruma, which lasted as Middle English frume until about 1400. The same root gives archon, a ruler, and archaic, belonging to the beginning. Where ἀρχή has no article in the Greek, as in John 1:1, the translation prints none.<a class="endnote-back" href="#ref-35" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> ruler, prince, leader</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — defines the word as one in a position of leadership, &quot;ruler, lord, prince,&quot; and lists the devil as ruler of the demons under evil spirits</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — &quot;a ruler, chief,&quot; for rulers of nations, magistrates, judges and Jesus at Revelation 1:5</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — &quot;ruler, commander&quot; in the classical entry, and &quot;of Satan&quot; for the ruler of this world</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;a first (in rank or power),&quot; with the King James renderings chief, magistrate, prince and ruler</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-36" title="Back to text">aj</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-36" href="#ref-36" title="Back to text">ethnōn</a>
+        Ethnos is a nation or people. In the plural it usually means the nations other than Israel, which English renders &quot;Gentiles&quot; — a word with no existence outside this usage — or sometimes &quot;pagans,&quot; which adds a judgement. The same word means simply &quot;nations&quot; elsewhere, and a translation has to choose each time.<a class="endnote-back" href="#ref-36" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> nation, gentile, people</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a nation or people, the plural used of the nations other than Israel</li>
+            <li>Keener (<i>The IVP Bible Background Commentary</i>) — Galilee&#x27;s inhabitants were &quot;primarily ethnically as well as religiously Jewish&quot;, citing 1 Maccabees</li>
+            <li>Blomberg (NAC) — flatly opposed, that &quot;in the first century more than half the population was Gentile&quot;</li>
+            <li>Davies and Allison (ICC) — marshal ancient evidence for a mixed population while citing Luz&#x27;s verdict that the phrase had a fictive character by Matthew&#x27;s day</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — sidesteps the demography, since Matthew treats Galilee as Gentile on the basis of this text rather than on demography</li>
+            <li>Nolland (NIGTC) — the outlier on the theological question, declining to load the phrase with Gentile-mission weight</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-37" title="Back to text">ak</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-37" href="#ref-37" title="Back to text">katakurieuousin</a>
+        The verb is the simple verb for ruling with a prefix meaning &quot;down.&quot; Whether the prefix adds an oppressive or abusive sense is disputed. A study of the verb&#x27;s usage found the prefix nearly empty, and several commentators follow it. Others hold that the prefix and the later New Testament uses point to domination. Some leave the question open.<a class="endnote-back" href="#ref-37" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> exercise lordship over, lord it over</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) and Carson (EBC) — follow Clark&#x27;s study of the verb against finding abuse in the prefix, Davies and Allison as the probable view, and for Carson &quot;lord it over&quot; &quot;gives a false impression&quot;</li>
+            <li>Luz (Hermeneia) — leaves open whether the two verbs have &quot;a neutral or a negative meaning,&quot; while noting that Clark&#x27;s study &quot;clearly speaks against a negative interpretation&quot; of this one</li>
+            <li>Nolland (NIGTC) — the prefix usually intensifies, and the neutral result &quot;may be an overcorrection,&quot; since pressure and control are in the range even if abuse is not</li>
+            <li>France (NICNT) — the other uses in 1 Peter 5:3 and Acts 19:16 are pejorative, and the compounds in this verse together suggest rulers who &quot;bear down on&quot; those below them</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — against Clark, holding that &quot;rule is never neutral in an imperial situation&quot;</li>
+            <li>Hagner (WBC) — compares 1 Peter 5:3, where the RSV has &quot;domineering&quot;</li>
+            <li>Harrington (Sacra Pagina) — the verbs are put in &quot;very strong terms,&quot; and the prefix implies domination</li>
+            <li>Morris (Pillar) — Jesus objects to the misuse of power, not to constituted authority itself</li>
+            <li>Plumptre (<i>A New Testament Commentary for English Readers</i>) and Alford (<i>The Greek Testament</i>) — both verbs imply wrong or oppressive rule, which Alford draws from the prefix</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — the second verb of the pair is scarcely found elsewhere and gives the sense &quot;tyrannize&quot; as a possibility</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-38" title="Back to text">al</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-38" href="#ref-38" title="Back to text">katexousiazousin</a>
+        The verb is rare and is paired with the verb for ruling in the previous clause. It combines the same prefix with the word for authority. Renderings run from &quot;exercise authority&quot; to &quot;tyrannize.&quot; The pair is also read as a parallel of two clauses about the Gentile rulers and the great ones, and commentators differ on whom the great ones rule.<a class="endnote-back" href="#ref-38" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> exercise authority over, exercise authority</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — a verb &quot;scarcely to be found&quot; elsewhere in Greek, glossed as to exercise authority, perhaps to tyrannize</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — to exercise authority over, citing this verse and Mark 10:42</li>
+            <li>Davies and Allison (ICC) — the prefix probably does not imply exploitation of those ruled, citing Clark</li>
+            <li>Nolland (NIGTC) — the great ones are probably a lesser category than the rulers, which allows a minor chiasm with the next verses</li>
+            <li>France (NICNT) — the verb is a coinage whose compound force, with the first verb, bears down on those below</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — both verbs derive from words used of God and Jesus, and the great ones are tyrants</li>
+            <li>Alford (<i>The Greek Testament</i>) and Plummer (<i>An Exegetical Commentary on the Gospel According to S. Matthew</i>) — the second &quot;them&quot; is the Gentiles, which Plummer calls the more probable reading</li>
+            <li>Bruce (<i>The Expositor&#x27;s Greek Testament</i>) — notes Grotius&#x27;s reading, on which the great ones rule the rulers in turn, and reads the verb as playing the tyrant</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-39" title="Back to text">am</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-39" href="#ref-39" title="Back to text">estai</a>
+        Manuscripts divide between the future ἔσται and the present ἐστίν, and the Byzantine tradition and Textus Receptus add δέ before it. Mark 10:43 shows the same variation. Most who rule on the reading take the present as assimilation to Mark. One scholar reverses the direction and takes the future as conformed to the two futures that follow.<a class="endnote-back" href="#ref-39" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — rates the future {B}, since &quot;the preponderant weight of the external evidence supports the future tense&quot;</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — the present is &quot;either a harmonization to Mk or Lk, or an accidental or stylistic variation&quot;</li>
+            <li>Davies and Allison (ICC) — read the present as assimilation to Mark</li>
+            <li>France (NICNT) — the present is probably due to assimilation to Mark 10:43, and the repeated future in the next two clauses supports the same tense here</li>
+            <li>Weiss, cited in Willker (<i>A Textual Commentary on the Greek Gospels</i>) — takes the future as conformation to the two following futures</li>
+            <li>Hagner (WBC) — treats the future as Matthew&#x27;s own form, which &quot;really amounts to an imperative&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-40" title="Back to text">an</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-40" href="#ref-40" title="Back to text">estai</a>
+        The future ἔσται stands where Mark has the present, and the Textus Receptus reads the imperative ἔστω. Grammarians and commentators take the future as a command, in the manner of the legal &quot;you shall&quot; of the Old Testament. English versions render it &quot;must be,&quot; &quot;let him be,&quot; &quot;shall be&quot; or &quot;will be.&quot; Whether the clause states a requirement or an ideal is a further question.<a class="endnote-back" href="#ref-40" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — list the verse among the futures with imperative force, which Matthew uses more often than the other Evangelists</li>
+            <li>Wallace (<i>Greek Grammar Beyond the Basics</i>) — lists the verse among the imperatival futures</li>
+            <li>France (NICNT) — the future is simple, but &quot;the context suggests an imperative force,&quot; and some manuscripts make it explicit with the imperative</li>
+            <li>Morris (Pillar) — the future &quot;lays down what is to happen&quot; and has &quot;the force of a command&quot;</li>
+            <li>Nolland (NIGTC) — a &quot;quasi-imperatival use of the future,&quot; as Matthew uses directive language from the start</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the future &quot;transforms a statement into a command&quot;</li>
+            <li>Hagner (WBC) — the future &quot;really amounts to an imperative&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-41" title="Back to text">ao</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-41" href="#ref-41" title="Back to text">diakonos</a>
+        The word takes a genitive of the person served. It names one who does tasks for another, and it does not yet carry the later church senses of &quot;deacon&quot; or &quot;minister.&quot; Older versions print &quot;minister.&quot; Commentators divide on how it relates to the stronger δοῦλος in the next verse, as a synonym or as a step toward the lowest rank.<a class="endnote-back" href="#ref-41" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> servant, minister, deacons</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — defines the word as an assistant to a superior, and lists Matthew 20:26 with 23:11 and Mark 10:43</li>
+            <li>Carson (EBC) — &quot;Here diakonos does not mean &#x27;deacon&#x27; or &#x27;minister&#x27; (KJV) in the modern church use&quot;</li>
+            <li>Harrington (Sacra Pagina) — pairs diakonos, &quot;one who waits on tables,&quot; with doulos as humble words set against the power words of verse 25</li>
+            <li>France (NICNT) — doulos lies &quot;at the bottom of the pecking order,&quot; below the diakonos</li>
+            <li>Abbott (<i>Johannine Vocabulary</i>) — the sequence gives &quot;the impression that they are synonymous terms&quot;</li>
+            <li>Meier (<i>Matthew</i>) — the servant is one who freely puts himself at others&#x27; disposal, and the slave is &quot;the non-person&quot;</li>
+            <li>Davies and Allison (ICC) — cite Cranfield that to Greek ears the word had &quot;an ignoble ring&quot; and that the Christian idea of service is a &quot;transvaluation of values&quot;</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — &quot;The call to enslavement was offensive&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-42" title="Back to text">ap</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-42" href="#ref-42" title="Back to text">estai</a>
+        The critical editions read the future ἔσται. The Byzantine tradition and Textus Receptus read the imperative ἔστω. The future can carry the force of a command, and the imperative states it outright. Three of seventeen versions print &quot;let him be,&quot; and most of the rest print &quot;must be&quot; or &quot;shall be&quot; for the future.<a class="endnote-back" href="#ref-42" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — his entry on 20:26 gives ἔστω at 20:27 for B, 28, 579, 1071, 1424 and part of the Byzantine text, against ἔσται for P45, Sinaiticus, C, D, L, W, Theta, the Family 1 and Family 13 groups, 33, 700 and another part of the Byzantine text</li>
+            <li>Wettstein (<i>Novum Testamentum Graecum</i>) — prints ἔστω at 20:27 and lists ἔσται as a variant in his apparatus</li>
+            <li>Hagner (WBC) — the future ἔσται at verse 26 &quot;really amounts to an imperative as in its next two occurrences&quot;</li>
+            <li><i>SBL Greek New Testament</i> — reads ἔσται, with ἔστω as the Byzantine reading</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — ἔσται for the modern critical editions and Tyndale&#x27;s text, ἔστω for the Textus Receptus and Byzantine text</li>
+            <li>KJV, Tyndale and <i>Orthodox Study Bible</i> — &quot;let him be&quot;</li>
+            <li>NRSVue, HCSB, ESV, NIV and NET — &quot;must be&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-43" title="Back to text">aq</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-43" href="#ref-43" title="Back to text">doulos</a>
+        A doulos is a slave — a person owned, not an employee. Most English versions print &quot;servant,&quot; which describes a role rather than a legal status and softens what the word reports; the standard lexicon (BDAG) notes that &quot;servant&quot; for &quot;slave&quot; is &quot;largely confined to Biblical transl. and early American times.&quot; The metaphorical uses, of being a slave of God or of sin, depend on the harder sense to mean anything.<a class="endnote-back" href="#ref-43" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> slave, servant, bondman</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — says &quot;servant&quot; for &quot;slave&quot; is &quot;largely confined to Biblical transl. and early American times&quot;</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — suggests that δουλεύω may be understood as to be a slave</li>
+            <li>Betz (Hermeneia) — the verb at Matthew 6:24 vacillates between being a slave and being a servant</li>
+            <li>France (NICNT) — a slave was normally wholly owned by one person, which is the point of the saying about two lords</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — &quot;serve&quot; means &quot;be a slave to&quot;, since no slave can be the property of two owners</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-44" title="Back to text">ar</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-44" href="#ref-44" title="Back to text">diakonēthēnai</a>
+        <a class="endnote-back" href="#ref-44" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> serve, ministered, administered</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — defines the word as an assistant to a superior</li>
+            <li>Carson (EBC) — the word is not the modern church &quot;deacon&quot; or &quot;minister&quot; at Matthew 20:26</li>
+            <li>Harrington (Sacra Pagina) — the sense of one who waits on tables</li>
+            <li>Davies and Allison (ICC) — cite Cranfield that the term had an ignoble ring to Greek ears</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-45" title="Back to text">as</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-45" href="#ref-45" title="Back to text">diakonēsai</a>
+        <a class="endnote-back" href="#ref-45" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> serve, ministered, administered</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — defines the word as an assistant to a superior</li>
+            <li>Carson (EBC) — the word is not the modern church &quot;deacon&quot; or &quot;minister&quot; at Matthew 20:26</li>
+            <li>Harrington (Sacra Pagina) — the sense of one who waits on tables</li>
+            <li>Davies and Allison (ICC) — cite Cranfield that the term had an ignoble ring to Greek ears</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-46" title="Back to text">at</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-46" href="#ref-46" title="Back to text">psuchēn</a>
+        The Greek word is psuche, Hebrew nephesh: not breath (that is pneuma), and not the mind, but the living self -- the life that can be laid down, lost, saved or ransomed; the person, counted by head; the seat of appetite and feeling. It is shared with the animals (Genesis 1:20-24 uses it of fish and cattle before it uses it of Adam; Revelation 16:3 of every living thing in the sea). English Bibles split it between soul and life verse by verse, so that the KJV prints soul at Matthew 16:26 and life at 16:25, one verse apart, for one word. CNT prints anima, Jerome&#x27;s word for it in every verse and the tradition&#x27;s word since Aristotle&#x27;s De Anima; its English family (animate, inanimate) means life, not mind. What kind of thing it is stays open: Matthew 10:28 says those who kill the body cannot kill the anima, and that God can destroy both -- neither the animal&#x27;s expendable life nor an immortal soul by nature, and the doctrine of where it sits between those is disputed. The adjective is animal, Jerome&#x27;s animalis: the merely living, as against pneumic, of the pneuma.<a class="endnote-back" href="#ref-46" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> soul, life, mind</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — an entry running from breath and life through the seat of will and affections to a periphrasis for the person, and notes that ψυχή renders Hebrew נֶפֶשׁ very frequently in the Septuagint</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;the animal sentient principle,&quot; distinguished from πνεῦμα (&quot;the rational and immortal soul&quot;) and ζωή (&quot;mere vitality&quot;)</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — holds that, &quot;[d]espite much current opinion to the contrary, Jews as well as Greeks regarded physical death as separation of the soul from the body&quot;</li>
+            <li>Nolland (NIGTC) — warns against a division into mortal body and immortal soul, taking ψυχή as the essential person more than a separable component</li>
+            <li>Davies and Allison (ICC) — read ψυχή at Matthew 10:28 as a disembodied soul capable of surviving bodily death, against Cullmann&#x27;s thesis that resurrection-hope and Greek soul-immortality are incompatible</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-47" title="Back to text">au</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-47" href="#ref-47" title="Back to text">lutron</a>
+        λύτρον names the price paid to free a captive or a slave. In the New Testament it occurs only here and at Mark 10:45. Commentators divide on whether the image points to a payment or to the release it secures. Ancient writers disputed who receives it, God, the devil, or no one. Older versions print &quot;redemption,&quot; and one modern version prints &quot;the price of liberation.&quot;<a class="endnote-back" href="#ref-47" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> ransom</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>France (NICNT) — the stress falls on the freedom that results rather than on a price, so that Jesus&#x27; death brings deliverance to many</li>
+            <li>Nolland (NIGTC) — leans toward Jesus bearing the wrath due to others, while holding that &quot;we are given an image rather than precise content&quot;</li>
+            <li>Moo (<i>The Old Testament in the Gospel Passion Narratives</i>) — the word probably keeps its basic sense of a price paid for release, against Hill&#x27;s view that the word group can mean deliverance without a price</li>
+            <li>Büchsel (<i>Theological Dictionary of the New Testament</i>) — the saying names no recipient, but God is the one who receives the ransom and Satan is ruled out</li>
+            <li>Beare (<i>The Gospel According to Matthew</i>) — &quot;it is wrong to ask to whom Christ pays his life as a ransom&quot;</li>
+            <li>Gregory of Nyssa (<i>The Great Catechism</i>) — the ransom is accepted by the devil, who swallows the hook of the Deity hidden in the bait of flesh</li>
+            <li>Gregory of Nazianzus (<i>Oration 45</i>) — rejects a ransom paid to the Evil One as an outrage</li>
+            <li>Davies and Allison (ICC) — set out the answers to whom it is paid, God for John of Damascus and Calvin, the devil for Origen and Gregory of Nyssa, and no one for Gregory of Nazianzus and Abelard</li>
+            <li><i>MacArthur Study Bible</i> — the ransom is offered to God, to satisfy his justice and wrath against sin</li>
+            <li>Hart — &quot;the price of liberation&quot;</li>
+            <li>Tyndale (<i>The New Testament</i>), <i>Vulgate</i>, <i>Douay-Rheims Bible</i> and Luther (<i>Die Bibel</i>) — &quot;redempcion,&quot; &quot;redemptionem,&quot; &quot;redemption,&quot; &quot;Erlösung&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-48" title="Back to text">av</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-48" href="#ref-48" title="Back to text">anti</a>
+        ἀντί ordinarily means &quot;in place of&quot; or &quot;in exchange for.&quot; A minority, one standard lexicon among them, reads only &quot;on behalf of,&quot; the sense of ὑπέρ. Others accept substitution but hold that it follows from the context rather than from the preposition alone.<a class="endnote-back" href="#ref-48" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> instead, because, place</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Wallace (<i>Greek Grammar Beyond the Basics</i>) — reads &quot;in place of,&quot; with &quot;in exchange for&quot; as a possible secondary sense, and finds that a mere sense of representation has &quot;a surprisingly slim basis&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>), cited in Wallace — accepts the vaguer &quot;on behalf of&quot;</li>
+            <li>Büchsel (<i>Theological Dictionary of the New Testament</i>) — &quot;for&quot; in the sense of &quot;in place of&quot; rather than to the advantage of</li>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — leaves open strict substitution against exchange, and takes the preposition here as passing into the sense of ὑπέρ, for the benefit of</li>
+            <li>Morris (Pillar) — the normal preposition for substitution, with Robertson that the context rather than the preposition itself excludes any other sense</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) and Moo (<i>The Old Testament in the Gospel Passion Narratives</i>) — the phrase carries a substitutionary sense</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-49" title="Back to text">aw</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-49" href="#ref-49" title="Back to text">pollōn</a>
+        The plural without the article may name an indefinite multitude, or by Semitic idiom the whole. Readings run from all humanity to the church or the covenant community. Many link the word to the Servant of Isaiah 53:11-12, where it recurs. Others deny that background.<a class="endnote-back" href="#ref-49" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> many, much, great</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Büchsel (<i>Theological Dictionary of the New Testament</i>) — without the article an indefinite multitude is the likelier sense, though a universal stress fits the context</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — the word &quot;was often used in the inclusive sense&quot; in contrast to the few rather than to all</li>
+            <li>France (NICNT) and Mitch and Sri (CCSS) — comprehensive, and France rejects a theology of limited atonement as far from the passage&#x27;s intention</li>
+            <li>Alford (<i>The Greek Testament</i>) — no stress falls on the word as against &quot;all,&quot; since it sets the many against the one life given</li>
+            <li>Morris (Pillar) — the missing article is perhaps against the view of many commentators that &quot;many&quot; here equals &quot;all&quot;</li>
+            <li>Luz (Hermeneia) — rejects the inclusive reading taken since Jeremias, and holds that &quot;the thought here is of the church&quot;</li>
+            <li>Albright and Mann (Anchor) — translate &quot;a ransom for the community,&quot; the covenant people</li>
+            <li>Carson (EBC) — draws on &quot;the many&quot; as the elect community in the Scrolls and the rabbis, and reads the eschatological people of God</li>
+            <li>Jeremias (<i>Theological Dictionary of the New Testament</i>) — the word is a catchword of Isaiah 53</li>
+            <li>Barrett, cited in Moo (<i>The Old Testament in the Gospel Passion Narratives</i>) — no direct link between the saying and Isaiah 53 can be sustained in its language, and &quot;many&quot; is too common a word to show dependence</li>
+            <li>Luz (Hermeneia) — a single biblical text is unlikely to lie behind the saying, &quot;certainly not&quot; Isaiah 53:10-12</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-50" title="Back to text">ax</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-50" href="#ref-50" title="Back to text">Kurie</a>
+        The manuscripts vary in both the position and the presence of κύριε. It stands before ἐλέησον, after ἡμᾶς, or not at all, and some witnesses add Ἰησοῦ. The Byzantine text places it after ἡμᾶς. Scholars disagree on whether the word is original, and one critical edition prints it in brackets. κύριος ranges from an ordinary term of respectful address (&quot;sir,&quot; &quot;master&quot;) through the owner of a slave or a vineyard and a disciple&#x27;s title for a living teacher to the full divine name. In the Septuagint it is the standard reverential substitute for the unpronounced Hebrew Tetragrammaton, and when the New Testament quotes an Old Testament passage that names it, the Greek carries the same word, κύριος, with no orthographic marker distinguishing it from the word&#x27;s ordinary human sense. English translations mark that distinction with a capital letter, and switch to another word entirely wherever the person addressed is not divine -- which is a decision the Greek does not make. Three places show what is at stake. At Matthew 15:27 the Canaanite woman uses the word twice in one sentence, once of Jesus and once of the owners of dogs, and every English version prints two different words, so her argument -- that she will take the place under the table -- disappears. At Acts 25:26 Festus writes about Paul to &quot;the κύριος,&quot; meaning the emperor Nero: it is Caesar&#x27;s own title, which is what makes &quot;Jesus is κύριος&quot; a competing claim rather than a compliment. And at Luke 6:46 Jesus asks, &quot;Why do you call me κύριε, κύριε, and do not do what I say?&quot; -- a question about what the word commits the speaker to, which &quot;Lord, Lord&quot; answers before it can be asked. One further curiosity belongs to this word: the English noun CHURCH, with Scots kirk, German Kirche and Swedish kyrka, is a borrowing of κυριακόν, the neuter of the adjective κυριακός, &quot;belonging to the Lord&quot; -- the same adjective that stands at Revelation 1:10 and 1 Corinthians 11:20. The commonest word in English Christianity is this word&#x27;s own adjective.<a class="endnote-back" href="#ref-50" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> lord, master, sir</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — a majority of the committee adopted the reading with κύριε after ἡμᾶς, &quot;[a]s the least unsatisfactory resolution of all the diverse problems,&quot; and bracketed the word because its position varies</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — lists the readings witness by witness and concludes that &quot;there is no decisive evidence&quot; for the verse</li>
+            <li>Davies and Allison (ICC) — hold the separation of the two titles by the verb to be original</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — takes κύριε as a Matthean word that replaces Mark&#x27;s Ἰησοῦ, and thinks copyists moved the second title to remove an awkward separation</li>
+            <li>Hagner (WBC) — reads omission as perhaps influenced by 9:27, and reports that the editorial committee treats the order with κύριε first as assimilation to liturgical usage</li>
+            <li>France (NICNT) — Matthew&#x27;s frequent use of κύριε &quot;suggests that it may be the original reading&quot;</li>
+            <li>Nolland (NIGTC) — thinks the loss of κύριε more likely came from the parallel in Mark 10:47</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-51" title="Back to text">ay</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-51" href="#ref-51" title="Back to text">huios</a>
+        υἱὸς Δαυίδ is the title the two men use for Jesus, and manuscripts differ on its case, the nominative υἱός or the vocative υἱέ. Commentators divide on its background. Some take it as a plain messianic claim. Others hear a Solomonic tradition of the healer.<a class="endnote-back" href="#ref-51" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> son, child, people</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Hagner (WBC) — finds problems in the Solomonic healer background that others propose, and holds the messianic reference far more likely</li>
+            <li>Harrington (Sacra Pagina) — finds it possible that a Solomon tradition lies behind Matthew&#x27;s portrait of Jesus as the &quot;therapeutic Son of David&quot;</li>
+            <li>Meier (<i>Matthew</i>) — the title &quot;appeals to Jesus as the helper and healer of the humble and despised&quot;</li>
+            <li>Hays (<i>Echoes of Scripture in the Gospels</i>) — notes that the scriptural stories of David do not show him as a healer</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — &quot;The choice between υἱέ and υἱός matters little&quot;</li>
+            <li>Mitch and Sri (CCSS) — take the address as a confession of Jesus as the Davidic Messiah</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — reads υἱέ as possibly a harmonization to the parallels, and notes that the nomina sacra υς and υε look alike</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-52" title="Back to text">az</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-52" href="#ref-52" title="Back to text">epetimēsen</a>
+        ἐπετίμησεν is the verb Matthew uses of Jesus quieting the sea, of Jesus commanding a demon, and of Peter rebuking Jesus. Versions render it from &quot;rebuked&quot; to &quot;told,&quot; &quot;warned,&quot; &quot;scolded&quot; and &quot;yelled at.&quot; Commentators differ on the crowd&#x27;s part, from annoyance at a disturbance to a foil for Jesus&#x27; welcome of the needy.<a class="endnote-back" href="#ref-52" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> rebuked, charged, scolded</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Nolland (NIGTC) — sets the silencing beside the disciples&#x27; parallel roles at 19:13 and 15:23, and notes that &quot;[t]he crowd which in v. 31 was eager to silence the two blind voices&quot; later echoes their assessment at 21:9</li>
+            <li>France (NICNT) — the crowd, rather than the disciples of 19:13-15, acts as &quot;a foil to the welcoming attitude of Jesus&quot; toward the little ones</li>
+            <li>Turner (BECNT) — the crowd silences them &quot;perhaps because they do not want Jesus to be delayed&quot; on his way to Jerusalem</li>
+            <li>Alford (<i>The Greek Testament</i>) — the crowd appears to have silenced the men &quot;lest they should be wearisome and annoying to our Lord&quot;</li>
+            <li>Mitch and Sri (CCSS) — the people crowded around Jesus were annoyed by the shouting</li>
+            <li>Blomberg (NAC) — links the crowd&#x27;s attitude to the preceding pericope on power</li>
+            <li><i>Orthodox Study Bible</i> — reports a spiritual reading of the Fathers in which those who silenced the blind men are persecutors who in every generation try to silence the Church</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-53" title="Back to text">ba</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-53" href="#ref-53" title="Back to text">Kurie</a>
+        κύριε stands before the petition here, &quot;Lord, have mercy on us.&quot; The Byzantine tradition and Textus Receptus put it after, as in verse 30. The committee behind a standard critical text preferred the later position, because it is the non-liturgical order and would have been altered to the familiar one. A few witnesses omit the word. The textual critics divide on the order. κύριος ranges from an ordinary term of respectful address (&quot;sir,&quot; &quot;master&quot;) through the owner of a slave or a vineyard and a disciple&#x27;s title for a living teacher to the full divine name. In the Septuagint it is the standard reverential substitute for the unpronounced Hebrew Tetragrammaton, and when the New Testament quotes an Old Testament passage that names it, the Greek carries the same word, κύριος, with no orthographic marker distinguishing it from the word&#x27;s ordinary human sense. English translations mark that distinction with a capital letter, and switch to another word entirely wherever the person addressed is not divine -- which is a decision the Greek does not make. Three places show what is at stake. At Matthew 15:27 the Canaanite woman uses the word twice in one sentence, once of Jesus and once of the owners of dogs, and every English version prints two different words, so her argument -- that she will take the place under the table -- disappears. At Acts 25:26 Festus writes about Paul to &quot;the κύριος,&quot; meaning the emperor Nero: it is Caesar&#x27;s own title, which is what makes &quot;Jesus is κύριος&quot; a competing claim rather than a compliment. And at Luke 6:46 Jesus asks, &quot;Why do you call me κύριε, κύριε, and do not do what I say?&quot; -- a question about what the word commits the speaker to, which &quot;Lord, Lord&quot; answers before it can be asked. One further curiosity belongs to this word: the English noun CHURCH, with Scots kirk, German Kirche and Swedish kyrka, is a borrowing of κυριακόν, the neuter of the adjective κυριακός, &quot;belonging to the Lord&quot; -- the same adjective that stands at Revelation 1:10 and 1 Corinthians 11:20. The commonest word in English Christianity is this word&#x27;s own adjective.<a class="endnote-back" href="#ref-53" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> lord, master, sir</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — the committee preferred the later position as &quot;the non-liturgical order of words,&quot; and bracketed the word at verse 30</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — rates the committee&#x27;s text at verse 31 &quot;NA probably wrong&quot; and favors κύριε first</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — holds at verse 30 that &quot;[c]opyists probably advanced&quot; υἱὸς Δαυίδ to remove its awkward separation from κύριε, and that omissions of κύριε come from parallel influence</li>
+            <li>Morris (Pillar) — finds the text at verse 30 uncertain, writing that &quot;[i]t is impossible to be sure of the true text here,&quot; and judges that on the whole κύριε should be read</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-54" title="Back to text">bb</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-54" href="#ref-54" title="Back to text">huios</a>
+        υἱὸς is nominative where Greek expects the vocative υἱέ. Some manuscripts read υἱέ, as do the parallels in Mark and Luke. The nominative is the more Semitic usage. The title itself is read as messianic by most commentators. A minority hears a Solomonic tradition of healing and exorcism, and others reject it.<a class="endnote-back" href="#ref-54" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> son, child, people</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — treats the nominative as &quot;the more Semitic usage of the nominative&quot; against the more elegant υἱέ</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — &quot;υἱέ could be a harmonization to the parallels&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the choice between the two forms &quot;matters little&quot;</li>
+            <li>Hagner (WBC) — cites objections to the Solomon background and takes the title as pointing to Jesus&#x27; messiahship</li>
+            <li><i>Ignatius Bible</i> — the title may reflect an early belief that the Messiah would have powers of healing and exorcism like King Solomon</li>
+            <li>Harrington (Sacra Pagina) — allows that a Solomon tradition may lie behind Matthew&#x27;s healing Son of David, and refers to Duling</li>
+            <li>Dalman (<i>The Words of Jesus</i>) — in the cry the men &quot;virtually appealed to Him as &#x27;Messiah&#x27;&quot;</li>
+            <li>Lohse (<i>Theological Dictionary of the New Testament</i>) — Matthew stresses Davidic sonship to show that Jesus is the Messiah of Israel</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-55" title="Back to text">bc</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-55" href="#ref-55" title="Back to text">Kurie</a>
+        κύριος ranges from an ordinary term of respectful address (&quot;sir,&quot; &quot;master&quot;) through the owner of a slave or a vineyard and a disciple&#x27;s title for a living teacher to the full divine name. In the Septuagint it is the standard reverential substitute for the unpronounced Hebrew Tetragrammaton, and when the New Testament quotes an Old Testament passage that names it, the Greek carries the same word, κύριος, with no orthographic marker distinguishing it from the word&#x27;s ordinary human sense. English translations mark that distinction with a capital letter, and switch to another word entirely wherever the person addressed is not divine -- which is a decision the Greek does not make. Three places show what is at stake. At Matthew 15:27 the Canaanite woman uses the word twice in one sentence, once of Jesus and once of the owners of dogs, and every English version prints two different words, so her argument -- that she will take the place under the table -- disappears. At Acts 25:26 Festus writes about Paul to &quot;the κύριος,&quot; meaning the emperor Nero: it is Caesar&#x27;s own title, which is what makes &quot;Jesus is κύριος&quot; a competing claim rather than a compliment. And at Luke 6:46 Jesus asks, &quot;Why do you call me κύριε, κύριε, and do not do what I say?&quot; -- a question about what the word commits the speaker to, which &quot;Lord, Lord&quot; answers before it can be asked. One further curiosity belongs to this word: the English noun CHURCH, with Scots kirk, German Kirche and Swedish kyrka, is a borrowing of κυριακόν, the neuter of the adjective κυριακός, &quot;belonging to the Lord&quot; -- the same adjective that stands at Revelation 1:10 and 1 Corinthians 11:20. The commonest word in English Christianity is this word&#x27;s own adjective.<a class="endnote-back" href="#ref-55" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> lord, master, sir</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — states κύριος is used &quot;in LXX (subst.) chiefly for [the divine name], also for [Baal, Adon],&quot; cataloguing a range from possession with a genitive through vocative address as a title of respect to the divine title</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;supreme in authority, i.e. (as noun) controller; by implication, Master (as a respectful title)&quot;</li>
+            <li>Nolland (NIGTC) — at 22:44 takes &quot;my lord&quot; in the quotation of Psalm 110:1 as address to or about a king, not the absolute &quot;the Lord&quot; that points to deity</li>
+            <li>France (NICNT) — on Matthew&#x27;s citation of Isaiah 40:3, applying to Jesus a text whose κύριος names God himself constitutes &quot;a remarkable christological claim&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-56" title="Back to text">bd</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-56" href="#ref-56" title="Back to text">splanchnistheis</a>
+        The participle names the compassion that moves Jesus to act, and the Markan account has no such note. Commentators divide on its function. Some read it as Matthew&#x27;s answer to the blind men&#x27;s cry for mercy. Others tie it to the service of 20:28 or to the compassion shown the crowds elsewhere in the Gospel. In this Gospel it is the one use of the verb of Jesus with no crowd as its object.<a class="endnote-back" href="#ref-56" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> moved with compassion, compassion</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Hagner (WBC) and Davies and Allison (ICC) — the verb is Matthew&#x27;s own addition, and elsewhere in the Gospel Jesus has compassion on crowds</li>
+            <li>Held (&quot;Matthew as Interpreter of the Miracle Stories,&quot; in <i>Tradition and Interpretation in Matthew</i>) — a merciful reply to the repeated cry for mercy, &quot;scarcely intended to express a stirring of the feelings of Jesus&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the addition makes the healing an act of service in line with 20:20-28</li>
+            <li>Loader (&quot;Son of David, Blindness, Possession, and Duality in Matthew,&quot; CBQ) — Matthew normally removes strong emotion from his sources, and may have the weeping over Jerusalem in view</li>
+            <li>Beare (<i>The Gospel according to Matthew</i>) — it is exceptional for Matthew to add a note of the emotional response of Jesus</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — &quot;Jesus&#x27; active compassion,&quot; listed with 9:36, 14:14, 15:32 and 18:27</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — compassion is &quot;a synonym for mercy&quot; and the motivation for Jesus&#x27; ministry</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — lists 20:34 among the absolute uses of the verb</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-57" title="Back to text">be</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-57" href="#ref-57" title="Back to text">ommatōn</a>
+        The Greek reads ὀμμάτων, a rare and poetic word for &quot;eyes&quot; that appears in the New Testament only here and at Mark 8:23. Many manuscripts, including the Byzantine tradition and the Textus Receptus, read the common ὀφθαλμῶν. Commentators who accept the rare word divide on its purpose. Some find stylistic variation after &quot;eyes&quot; in verse 33. Others find an allusion to Mark 8:22-26 or a means of keeping the story apart from 9:27-31.<a class="endnote-back" href="#ref-57" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — &quot;There is no reason to introduce this rare word here,&quot; so the common word is a probable change</li>
+            <li>Alford (<i>The Greek Testament</i>) — calls ὀφθαλμῶν the more usual word and cites B, D, L, Z and Origen among the witnesses for ὀμμάτων</li>
+            <li>Bruce (<i>The Expositor&#x27;s Greek Testament</i>) — ὀμμάτων is a synonym, &quot;as if with some regard to style&quot; that the scribes did not appreciate</li>
+            <li>France (NICNT) — a rarer term that seems to be used only for variety, with no discernible difference in connotation</li>
+            <li>Davies and Allison (ICC) — the switch is &quot;purely stylistic&quot;, though &quot;one suspects influence from Mk 8&quot;</li>
+            <li>Luz (Hermeneia) — there &quot;may be&quot; an allusion to the omitted story of Mark 8:22-26</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the touching of the eyes is &quot;a conflating allusion&quot; to the healing in Mark 8:22-23</li>
+            <li>Allen (ICC) — the clause is probably a reminiscence of the healing in Mark 8:22-26, which Matthew omits</li>
+            <li>Hagner (WBC) — the difference in vocabulary serves &quot;to keep the pericope separate from its doublet&quot;</li>
+            <li>Loader (&quot;Son of David, Blindness, Possession, and Duality in Matthew,&quot; CBQ) — prefers a link with Mark 8:22-26 to Gibbs&#x27;s reading of the word as a sign of inner as well as outer healing</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — the word is &quot;more common in poetry than in prose&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-58" title="Back to text">bf</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-58" href="#ref-58" title="Back to text">ēkolouthēsan</a>
+        The healed men follow Jesus, and Mark&#x27;s phrase &quot;on the way&quot; is absent. Commentators divide on how much the verb carries. Some read a call to discipleship, with the way of the cross in view. Others hold that the men join the crowd that has followed since 20:29. One commentary reads the following as proof of the cure and declares itself undecided on a symbolic reading of the story.<a class="endnote-back" href="#ref-58" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> followed, him follow, those who followed</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Hagner (WBC) — the men &quot;followed Jesus as new disciples&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — dropping &quot;on the way&quot; makes the statement a general description of discipleship</li>
+            <li>Meier (<i>Matthew</i>) — the men become disciples, and Matthew &quot;[p]erhaps&quot; drops &quot;on the way&quot; to make the symbolism clearer and more universal</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) — following as a disciple, which in this context means following to the cross</li>
+            <li>Mitch and Sri (CCSS) — &quot;Matthew&#x27;s way of saying they became disciples of Jesus from that day forward&quot;</li>
+            <li>Carter (<i>Matthew and the Margins</i>) — a scene as much a call story as a miracle story</li>
+            <li>France (NICNT) and Nolland (NIGTC) — the verb does not necessarily carry full discipleship, though it may point toward it</li>
+            <li>Luz (Hermeneia) and Turner (BECNT) — the men join the crowd that is following Jesus</li>
+            <li>Davies and Allison (ICC) — the ability to follow is proof of the healing, and they are undecided on a symbolic reading of the story</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="../19/index.html" aria-label="Previous chapter" title="Previous chapter (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="../21/index.html" aria-label="Next chapter" title="Next chapter (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

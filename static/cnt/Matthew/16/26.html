@@ -1,0 +1,374 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 16:26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="" selected>16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–28</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="" selected>26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">τί γὰρ <a class="greek-word variant" href="#note-1" data-greek="ὠφεληθήσεται" data-translit="ōphelēthēsetai" data-gloss="benefited" data-senses="">ὠφεληθήσεται</a> ἄνθρωπος ἐὰν τὸν <a class="greek-word always" href="#note-2" data-greek="κόσμον" data-translit="kosmon" data-gloss="kosmos" data-senses="world, adorning, reason the world">κόσμον</a> ὅλον κερδήσῃ τὴν δὲ <a class="greek-word always" href="#note-3" data-greek="ψυχὴν" data-translit="psuchēn" data-gloss="anima" data-senses="soul, life, mind">ψυχὴν</a> αὐτοῦ ζημιωθῇ; ἢ τί δώσει ἄνθρωπος <a class="greek-word crux" href="#note-4" data-greek="ἀντάλλαγμα" data-translit="antallagma" data-gloss="exchange" data-senses="exchange">ἀντάλλαγμα</a> τῆς <a class="greek-word always" href="#note-5" data-greek="ψυχῆς" data-translit="psuchēs" data-gloss="anima" data-senses="soul, life, mind">ψυχῆς</a> αὐτοῦ;</p>
+    <p class="translation">For what will be <a id="ref-1" class="flagword variant" href="#note-1" data-greek="ὠφεληθήσεται" data-translit="ōphelēthēsetai" data-gloss="benefited" data-senses="">benefited</a><a class="note-ref" href="#note-1">a</a> a man, if he wins the whole <a id="ref-2" class="flagword always" href="#note-2" data-greek="κόσμον" data-translit="kosmon" data-gloss="kosmos" data-senses="world, adorning, reason the world">kosmos</a><a class="note-ref" href="#note-2">b</a> but forfeits his <a id="ref-3" class="flagword always" href="#note-3" data-greek="ψυχὴν" data-translit="psuchēn" data-gloss="anima" data-senses="soul, life, mind">anima</a><a class="note-ref" href="#note-3">c</a>? Or what will a man give, an <a id="ref-4" class="flagword crux" href="#note-4" data-greek="ἀντάλλαγμα" data-translit="antallagma" data-gloss="exchange" data-senses="exchange">exchange</a><a class="note-ref" href="#note-4">d</a> of his <a id="ref-5" class="flagword always" href="#note-5" data-greek="ψυχῆς" data-translit="psuchēs" data-gloss="anima" data-senses="soul, life, mind">anima</a><a class="note-ref" href="#note-5">e</a>?</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-1" href="#ref-1" title="Back to text">ōphelēthēsetai</a>
+        The critical editions print the future passive ὠφεληθήσεται. The Textus Receptus and the Byzantine tradition read the present ὠφελεῖται, as do Codex Ephraemi, Codex Bezae, Codex Washingtonianus and the Latin. The present form matches Luke 9:25. Commentators note that the future turns a saying about this life into a warning about the last judgment.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Hagner (WBC) — lists the Textus Receptus, the Latin and the manuscripts C D W for the present form ὠφελεῖται</li>
+            <li>Nolland (NIGTC) — ascribes the present form in C D W to influence from Luke 9:25</li>
+            <li>Davies and Allison (ICC) — Matthew&#x27;s nominative &quot;makes for a better parallel with v. 26b and improves the Greek,&quot; which is why Luke makes the same change</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the future passive &quot;transforms a proverb about this present life into a warning about the last judgment&quot;</li>
+            <li>Luz (Hermeneia) — &quot;The future tenses are real and refer to the coming judgment&quot;</li>
+            <li>Wettstein (<i>Novum Testamentum Graecum</i>) — prints the present and reports Origen and Cyril for the future ὠφεληθήσεται</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">kosmon</a>
+        κόσμος means an ordered arrangement, and everything it names in the New Testament follows from that: the ordered universe, the inhabited earth, humanity, the present world-system set against God, and, at 1 Peter 3:3, a woman&#x27;s outward adornment. The senses are not neutral. God so loved the kosmos (John 3:16), and do not love the kosmos (1 John 2:15), are the same word under contrary commands, and a translator who writes &quot;world&quot; in both places has already decided that one of them means something else.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> world, adorning, reason the world</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — begins with &quot;that which serves to beautify through decoration&quot; and runs through order and the universe to &quot;the system of human existence in its many aspects&quot;</li>
+            <li>Sasse (<i>Theological Dictionary of the New Testament</i>) — takes the world at Matthew 4:8 as the &quot;inhabited world,&quot; the earth</li>
+            <li>Trench (<i>Synonyms of the New Testament</i>) — κόσμος is the world seen &quot;under aspects of space&quot; and αἰών the same world seen under aspects of time, and regrets that the English translators did not mark the difference</li>
+            <li>Spicq (<i>Theological Lexicon of the New Testament</i>) — the verb κοσμέω &quot;always retains the fundamental meaning &#x27;to put in order&#x27;&quot;</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — separate the universe as an ordered structure from the earth and from &quot;the system of practices and standards associated with secular society&quot;</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;orderly arrangement, i.e. decoration; by implication, the world&quot;</li>
+            <li>Hart — &quot;world&quot; at Matthew 4:8, &quot;cosmos&quot; at John 3:16 and &quot;adornment&quot; at 1 Peter 3:3</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-3" href="#ref-3" title="Back to text">psuchēn</a>
+        The Greek word is psuche, Hebrew nephesh: not breath (that is pneuma), and not the mind, but the living self -- the life that can be laid down, lost, saved or ransomed; the person, counted by head; the seat of appetite and feeling. It is shared with the animals (Genesis 1:20-24 uses it of fish and cattle before it uses it of Adam; Revelation 16:3 of every living thing in the sea). English Bibles split it between soul and life verse by verse, so that the KJV prints soul at Matthew 16:26 and life at 16:25, one verse apart, for one word. CNT prints anima, Jerome&#x27;s word for it in every verse and the tradition&#x27;s word since Aristotle&#x27;s De Anima; its English family (animate, inanimate) means life, not mind. What kind of thing it is stays open: Matthew 10:28 says those who kill the body cannot kill the anima, and that God can destroy both -- neither the animal&#x27;s expendable life nor an immortal soul by nature, and the doctrine of where it sits between those is disputed. The adjective is animal, Jerome&#x27;s animalis: the merely living, as against pneumic, of the pneuma.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> soul, life, mind</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — an entry running from breath and life through the seat of will and affections to a periphrasis for the person, and notes that ψυχή renders Hebrew נֶפֶשׁ very frequently in the Septuagint</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;the animal sentient principle,&quot; distinguished from πνεῦμα (&quot;the rational and immortal soul&quot;) and ζωή (&quot;mere vitality&quot;)</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — holds that, &quot;[d]espite much current opinion to the contrary, Jews as well as Greeks regarded physical death as separation of the soul from the body&quot;</li>
+            <li>Nolland (NIGTC) — warns against a division into mortal body and immortal soul, taking ψυχή as the essential person more than a separable component</li>
+            <li>Davies and Allison (ICC) — read ψυχή at Matthew 10:28 as a disembodied soul capable of surviving bodily death, against Cullmann&#x27;s thesis that resurrection-hope and Greek soul-immortality are incompatible</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">antallagma</a>
+        The noun names something given in exchange, and the New Testament has it only here and at Mark 8:37. Commentators divide on its background. Some hear Psalm 49:7-8, where no one can ransom a life from God. Others read a Greek proverb about what can be exchanged. Some also link the word to the ransom of Matthew 20:28, and others deny the link.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> exchange</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses the word as something given in exchange and places Matthew 16:26 and Mark 8:37 under it</li>
+            <li>Büchsel (<i>Theological Dictionary of the New Testament</i>) — &quot;The saying is drawn from Ps. 49:7&quot;</li>
+            <li>Davies and Allison (ICC) — the saying was perhaps first formulated with the Hebrew of Psalm 49 in view, and &quot;There is no dependence upon the LXX&quot;</li>
+            <li>Nolland (NIGTC) and France (NICNT) — an echo of Psalm 49, which France calls &quot;perhaps modeled on Ps 49:7-9&quot;</li>
+            <li>Luz (Hermeneia) — the line sounds like the psalm, but the point is the Greek proverbial one, &quot;there is nothing that can be exchanged&quot;</li>
+            <li>Beare (<i>The Gospel According to Matthew</i>) — calls the first half of the verse &quot;a proverb of profane wisdom&quot;</li>
+            <li>Plummer (<i>An Exegetical Commentary on the Gospel According to S. Matthew</i>) — the meaning may be what a man would pay to get his life back after forfeiting it by sinning for gain</li>
+            <li>Meier (<i>Matthew</i>) — ties the saying to Jesus going to the cross to give the ransom of 20:28</li>
+            <li>Gurtner (<i>The Torn Veil</i>) — &quot;it is not apparent that Jesus&#x27; death is in view&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-5" href="#ref-5" title="Back to text">psuchēs</a>
+        The Greek word is psuche, Hebrew nephesh: not breath (that is pneuma), and not the mind, but the living self -- the life that can be laid down, lost, saved or ransomed; the person, counted by head; the seat of appetite and feeling. It is shared with the animals (Genesis 1:20-24 uses it of fish and cattle before it uses it of Adam; Revelation 16:3 of every living thing in the sea). English Bibles split it between soul and life verse by verse, so that the KJV prints soul at Matthew 16:26 and life at 16:25, one verse apart, for one word. CNT prints anima, Jerome&#x27;s word for it in every verse and the tradition&#x27;s word since Aristotle&#x27;s De Anima; its English family (animate, inanimate) means life, not mind. What kind of thing it is stays open: Matthew 10:28 says those who kill the body cannot kill the anima, and that God can destroy both -- neither the animal&#x27;s expendable life nor an immortal soul by nature, and the doctrine of where it sits between those is disputed. The adjective is animal, Jerome&#x27;s animalis: the merely living, as against pneumic, of the pneuma.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> soul, life, mind</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — an entry running from breath and life through the seat of will and affections to a periphrasis for the person, and notes that ψυχή renders Hebrew נֶפֶשׁ very frequently in the Septuagint</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;the animal sentient principle,&quot; distinguished from πνεῦμα (&quot;the rational and immortal soul&quot;) and ζωή (&quot;mere vitality&quot;)</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — holds that, &quot;[d]espite much current opinion to the contrary, Jews as well as Greeks regarded physical death as separation of the soul from the body&quot;</li>
+            <li>Nolland (NIGTC) — warns against a division into mortal body and immortal soul, taking ψυχή as the essential person more than a separable component</li>
+            <li>Davies and Allison (ICC) — read ψυχή at Matthew 10:28 as a disembodied soul capable of surviving bodily death, against Cullmann&#x27;s thesis that resurrection-hope and Greek soul-immortality are incompatible</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="25.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="27.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

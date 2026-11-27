@@ -194,11 +194,31 @@
   // toggle -- .greek-word (in the Greek block) always shows Greek, by design;
   // it's colored only to visually link it to its English counterpart.
   var words = document.querySelectorAll('.flagword');
+  // A separable gloss renders its pronoun object INSIDE the span, muted:
+  // `chose <span class="obj">you</span> out`. Gloss mode restores that markup
+  // whole; greek/translit mode replaces the gloss with the Greek word but keeps
+  // the object appended, muted, so toggling never deletes a pronoun from the
+  // sentence. Captured once, before the saved mode is applied.
+  var glossHtml = [], objText = [];
+  words.forEach(function (w, i) {
+    glossHtml[i] = w.innerHTML;
+    var o = w.querySelector('.obj');
+    objText[i] = o ? o.textContent : '';
+  });
 
   function applyMode(mode) {
-    words.forEach(function (w) {
+    words.forEach(function (w, i) {
+      if (mode === 'gloss') { w.innerHTML = glossHtml[i]; return; }
       var text = w.getAttribute('data-' + mode);
-      if (text) { w.textContent = text; }
+      if (!text) { return; }
+      w.textContent = text;
+      if (objText[i]) {
+        w.appendChild(document.createTextNode(' '));
+        var s = document.createElement('span');
+        s.className = 'obj';
+        s.textContent = objText[i];
+        w.appendChild(s);
+      }
     });
     buttons.forEach(function (b) {
       b.classList.toggle('active', b.getAttribute('data-mode') === mode);
@@ -218,7 +238,7 @@
 
 /* Sense tip. One shared element, moved to whichever flagged word is hovered.
    It is created here rather than emitted per word so the reading-mode toggle,
-   which rewrites flagged words via textContent, cannot destroy it. */
+   which rewrites flagged words' contents, cannot destroy it. */
 (function () {
   var words = document.querySelectorAll('[data-senses]');
   if (!words.length) { return; }

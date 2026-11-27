@@ -1,0 +1,388 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 23:35</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="" selected>23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–39</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="" selected>35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line"><a class="greek-word crux" href="#note-1" data-greek="ὅπως" data-translit="hopōs" data-gloss="In order that" data-senses="because">ὅπως</a> ἔλθῃ ἐφ’ ὑμᾶς πᾶν αἷμα <a class="greek-word always" href="#note-2" data-greek="δίκαιον" data-translit="dikaion" data-gloss="rightwise" data-senses="righteous, right, righteous one">δίκαιον</a> ἐκχυννόμενον ἐπὶ τῆς γῆς ἀπὸ τοῦ αἵματος Ἅβελ τοῦ <a class="greek-word always" href="#note-3" data-greek="δικαίου" data-translit="dikaiou" data-gloss="rightwise" data-senses="righteous, right, righteous one">δικαίου</a> ἕως τοῦ αἵματος Ζαχαρίου υἱοῦ <a class="greek-word crux" href="#note-4" data-greek="Βαραχίου" data-translit="Barachiou" data-gloss="Barachiah" data-senses="barachiah">Βαραχίου</a> ὃν ἐφονεύσατε μεταξὺ τοῦ <a class="greek-word crux" href="#note-5" data-greek="ναοῦ" data-translit="naou" data-gloss="shrine" data-senses="temple, holy place, shrines">ναοῦ</a> καὶ τοῦ θυσιαστηρίου.</p>
+    <p class="translation"><a id="ref-1" class="flagword crux" href="#note-1" data-greek="ὅπως" data-translit="hopōs" data-gloss="In order that" data-senses="because">In order that</a><a class="note-ref" href="#note-1">a</a> may come on you all <a id="ref-2" class="flagword always" href="#note-2" data-greek="δίκαιον" data-translit="dikaion" data-gloss="rightwise" data-senses="righteous, right, righteous one">rightwise</a><a class="note-ref" href="#note-2">b</a> blood being poured out on the earth, from the blood of Abel the <a id="ref-3" class="flagword always" href="#note-3" data-greek="δικαίου" data-translit="dikaiou" data-gloss="rightwise" data-senses="righteous, right, righteous one">rightwise</a><a class="note-ref" href="#note-3">c</a> until the blood of Zechariah son of <a id="ref-4" class="flagword crux" href="#note-4" data-greek="Βαραχίου" data-translit="Barachiou" data-gloss="Barachiah" data-senses="barachiah">Barachiah</a><a class="note-ref" href="#note-4">d</a>, whom you murdered between the <a id="ref-5" class="flagword crux" href="#note-5" data-greek="ναοῦ" data-translit="naou" data-gloss="shrine" data-senses="temple, holy place, shrines">shrine</a><a class="note-ref" href="#note-5">e</a> and the altar.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">hopōs</a>
+        Versions divide between a purpose clause, that the blood may come on the hearers, and a statement of result, as the consequence of what they do. Commentators who read purpose place it in the plan of God. On that reading the sending of messengers gives the hearers occasion to fill up the measure of verse 32, and the judgment falls on those who fill it.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> because</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>NRSVue, ESV and KJV — a purpose clause, &quot;so that&quot; or &quot;that&quot;</li>
+            <li>NIV, NLT and HCSB — a result, &quot;And so,&quot; &quot;As a result&quot; or &quot;So&quot;</li>
+            <li>Morris (Pillar) — the clause shows &quot;that the divine purpose will be worked out in and through this human rejection of God&#x27;s messengers&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — the sending gives occasion &quot;to complete the measure of their crimes&quot;</li>
+            <li>Garland (<i>The Intention of Matthew 23</i>), following Hare — the messengers are sent so that the hearers complete the measure of sins and do not escape judgment</li>
+            <li>Davies and Allison (ICC) — the guilt falls on these hearers because those who overflow the measure are those on whom the wrath falls</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">dikaion</a>
+        δικαιοσύνη, δίκαιος, and δικαιόω range in sense from personal moral righteousness to covenantal or forensic justice. Translators and commentators divide over which sense a given occurrence carries. No single English word covers that full range.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> righteous, right, righteous one</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — glosses δίκαιος &quot;equitable (in character or act),&quot; δικαιοσύνη &quot;equity... specially (Christian) justification,&quot; spanning both senses</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a two-tier entry, a broad sense &quot;conformity to the Divine will in purpose, thought and action&quot; and a narrower sense &quot;justice&quot;</li>
+            <li>Przybylski (<i>Righteousness in Matthew and His World of Thought</i>) — argues Matthew&#x27;s usage is uniformly ethical, &quot;proper conduct before God,&quot; against reading it as God&#x27;s gift</li>
+            <li>Hagner (WBC) — an opposing view, that some occurrences (5:6, possibly 6:33) concern eschatological &quot;justice&quot; or God&#x27;s saving activity rather than ethical performance, explicitly against Przybylski</li>
+            <li>Davies and Allison (ICC) — favors the &quot;conduct&quot; reading at 5:10, listing allied scholars (Barth, Fenton, Gundry, Luz, Przybylski, Strecker, Reumann, Ziesler) against dissenter Giesen</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-3" href="#ref-3" title="Back to text">dikaiou</a>
+        δικαιοσύνη, δίκαιος, and δικαιόω range in sense from personal moral righteousness to covenantal or forensic justice. Translators and commentators divide over which sense a given occurrence carries. No single English word covers that full range.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> righteous, right, righteous one</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — glosses δίκαιος &quot;equitable (in character or act),&quot; δικαιοσύνη &quot;equity... specially (Christian) justification,&quot; spanning both senses</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a two-tier entry, a broad sense &quot;conformity to the Divine will in purpose, thought and action&quot; and a narrower sense &quot;justice&quot;</li>
+            <li>Przybylski (<i>Righteousness in Matthew and His World of Thought</i>) — argues Matthew&#x27;s usage is uniformly ethical, &quot;proper conduct before God,&quot; against reading it as God&#x27;s gift</li>
+            <li>Hagner (WBC) — an opposing view, that some occurrences (5:6, possibly 6:33) concern eschatological &quot;justice&quot; or God&#x27;s saving activity rather than ethical performance, explicitly against Przybylski</li>
+            <li>Davies and Allison (ICC) — favors the &quot;conduct&quot; reading at 5:10, listing allied scholars (Barth, Fenton, Gundry, Luz, Przybylski, Strecker, Reumann, Ziesler) against dissenter Giesen</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">Barachiou</a>
+        The Zechariah killed in the temple court at 2 Chronicles 24:20-22 is the son of Jehoiada. Barachiah is the father of the prophet Zechariah at Zechariah 1:1, and Luke 11:51 gives no father&#x27;s name. The first hand of Codex Sinaiticus omits the phrase, and the gospel used by the Nazarenes read &quot;son of Jehoiada.&quot; Most commentators identify the priest and explain the name as a conflation with the prophet, by mistake or by design. Others identify the prophet himself, a man killed by Zealots in the temple during the Jewish War, or an unknown figure.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> barachiah</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC), Boring (<i>The New Interpreter&#x27;s Bible</i>), Luz (Hermeneia), Holtzmann (<i>Die Synoptiker</i>), Stendahl (<i>The School of St. Matthew and Its Use of the Old Testament</i>) and Alford (<i>The Greek Testament</i>) — the priest of 2 Chronicles 24, with the father&#x27;s name taken in error from the prophet of Zechariah 1:1</li>
+            <li>France (NICNT) — the priest of 2 Chronicles 24, and Matthew &quot;apparently shares, or exploits,&quot; a confusion of the various Zechariahs</li>
+            <li>Nolland (NIGTC) — Jewish tradition shows confusion &quot;or, perhaps better, the deliberate interpretive equation&quot; of the two Zechariahs, and Matthew may have the priest in mind</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — a deliberate conflation that correlates the innocent blood of the betrayal at 27:3-10, foretold by the prophet, with the martyrs&#x27; blood that culminates in the priest&#x27;s murder</li>
+            <li>Moore (&quot;Conjectanea Talmudica,&quot; JAOS) — it &quot;may reasonably be supposed&quot; that the original tradition named Zechariah alone, which makes the patronymic an editor&#x27;s &quot;erroneous gloss&quot;</li>
+            <li>Blomberg (NAC) — more likely the prophet himself, &quot;truly the son of Berekiah and the prophet&quot;</li>
+            <li>Harrington (Sacra Pagina) and Marshall (NIGTC) — for Matthew, though not for his source, probably the Zechariah whom Zealots killed in the temple, as Josephus reports</li>
+            <li>Albright and Mann (Anchor) and Ross (&quot;Which Zachariah?,&quot; IBS) — a man otherwise unknown to us</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — records the omission by the first hand of Sinaiticus and by Severus of Antioch, and Jerome&#x27;s report of the Nazarene reading</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">naou</a>
+        Versions divide between &quot;sanctuary&quot; and &quot;temple&quot; for ναός. The space between the sanctuary building and the altar lay in the court of the priests, and commentators use the location to identify the victim. For most it confirms the priest of 2 Chronicles 24, killed in the court of the house of the Lord. Others weigh it against the Zechariah killed by Zealots, who died inside the temple but was not a priest.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> temple, holy place, shrines</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>NRSVue, HCSB and ESV — &quot;sanctuary&quot;</li>
+            <li>NIV, NET and KJV — &quot;temple&quot;</li>
+            <li>France (NICNT) — the identity is &quot;confirmed by the statement of his death&quot; in this place</li>
+            <li>Davies and Allison (ICC) — the words read the court of 2 Chronicles 24:21 as the court of the priests, so &quot;Zechariah must have been a priest&quot;</li>
+            <li>Morris (Pillar) — the court of 2 Chronicles 24:21 means much the same as this location</li>
+            <li>Michel (<i>Theological Dictionary of the New Testament</i>) — the space was &quot;a place of refuge,&quot; and the reference is probably to the son of Jehoiada</li>
+            <li>Moore (&quot;Conjectanea Talmudica,&quot; JAOS) — the rabbis assumed that the priest was murdered in the inner court</li>
+            <li>Gundry (<i>The Use of the Old Testament in St. Matthew&#x27;s Gospel</i>) — the Zechariah of Josephus was in the temple &quot;but probably not between the porch and the altar, since he was not a priest&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — the location may strengthen the case for the man in Josephus but could apply to the priest of Chronicles as well</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="34.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="36.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

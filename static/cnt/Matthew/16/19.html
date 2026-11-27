@@ -1,0 +1,406 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 16:19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="" selected>16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–28</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="" selected>19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">δώσω σοι τὰς <a class="greek-word crux" href="#note-1" data-greek="κλεῖδας" data-translit="kleidas" data-gloss="keys" data-senses="key">κλεῖδας</a> τῆς <a class="greek-word always" href="#note-2" data-greek="βασιλείας" data-translit="basileias" data-gloss="reign" data-senses="kingdom, kingship">βασιλείας</a> τῶν οὐρανῶν, καὶ ὃ ἐὰν <a class="greek-word crux" href="#note-3" data-greek="δήσῃς" data-translit="dēsēis" data-gloss="bind" data-senses="behooves, must, bound">δήσῃς</a> ἐπὶ τῆς γῆς <a class="greek-word crux" href="#note-4" data-greek="ἔσται δεδεμένον" data-translit="estai dedemenon" data-gloss="will have been bound" data-senses="">ἔσται δεδεμένον</a> ἐν τοῖς οὐρανοῖς, καὶ ὃ ἐὰν <a class="greek-word crux" href="#note-5" data-greek="λύσῃς" data-translit="lusēis" data-gloss="loose" data-senses="loose, released, untie">λύσῃς</a> ἐπὶ τῆς γῆς <a class="greek-word crux" href="#note-6" data-greek="ἔσται λελυμένον" data-translit="estai lelumenon" data-gloss="will have been loosed" data-senses="">ἔσται λελυμένον</a> ἐν τοῖς οὐρανοῖς.</p>
+    <p class="translation">I will give to you the <a id="ref-1" class="flagword crux" href="#note-1" data-greek="κλεῖδας" data-translit="kleidas" data-gloss="keys" data-senses="key">keys</a><a class="note-ref" href="#note-1">a</a> of the <a id="ref-2" class="flagword always" href="#note-2" data-greek="βασιλείας" data-translit="basileias" data-gloss="reign" data-senses="kingdom, kingship">reign</a><a class="note-ref" href="#note-2">b</a> of the heavens, and what ever you <a id="ref-3" class="flagword crux" href="#note-3" data-greek="δήσῃς" data-translit="dēsēis" data-gloss="bind" data-senses="behooves, must, bound">bind</a><a class="note-ref" href="#note-3">c</a> on the earth <a id="ref-4" class="flagword crux" href="#note-4" data-greek="ἔσται δεδεμένον" data-translit="estai dedemenon" data-gloss="will have been bound" data-senses="">will have been bound</a><a class="note-ref" href="#note-4">d</a> in the heavens, and what ever you <a id="ref-5" class="flagword crux" href="#note-5" data-greek="λύσῃς" data-translit="lusēis" data-gloss="loose" data-senses="loose, released, untie">loose</a><a class="note-ref" href="#note-5">e</a> on the earth <a id="ref-6" class="flagword crux" href="#note-6" data-greek="ἔσται λελυμένον" data-translit="estai lelumenon" data-gloss="will have been loosed" data-senses="">will have been loosed</a><a class="note-ref" href="#note-6">f</a> in the heavens.&quot;</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">kleidas</a>
+        Most readings trace the keys to Isaiah 22:22, where the steward Eliakim receives the key of the house of David. On that view they mark a steward&#x27;s authority over the household rather than a doorkeeper&#x27;s. Some hold that the steward&#x27;s office passed to successors, and others that nothing here speaks of successors. One reading adds that Judaism gave Isaiah 22:22 no messianic sense, though its language suits the saying. Another doubts that the verse lies behind the keys at all.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> key</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>France (NICNT), Albright and Mann (Anchor), Harrington (Sacra Pagina) and Dalman (<i>The Words of Jesus</i>) — the steward of Isaiah 22:22, Harrington writing that Peter&#x27;s role is &quot;like that of the steward Eliakim&quot;</li>
+            <li>J. Weiss (<i>Die Schriften des Neuen Testaments</i>) — the plural keys are the steward&#x27;s bunch of keys, the sign of the household&#x27;s administrator</li>
+            <li>Mitch and Sri (CCSS) and the <i>Ignatius Bible</i> — the steward&#x27;s office in Israel passed from one holder to the next, so Peter&#x27;s authority is meant for successors</li>
+            <li>Morris (<i>The Gospel according to Matthew</i>) — no successors are mentioned, and on the whole it seems that &quot;the keys point to admission and exclusion&quot;</li>
+            <li>Beasley-Murray (<i>Jesus and the Kingdom of God</i>) — &quot;Isaiah 22:22 was never interpreted messianically among the Jews&quot;, yet its language is &quot;peculiarly suitable here&quot;, and Revelation 3:7 and 1:18 show the authority is Christ&#x27;s own, delegated</li>
+            <li>Jeremias (<i>Theological Dictionary of the New Testament</i>) — handing over keys means &quot;appointment to full authority&quot;, the authority of proclamation</li>
+            <li>Nolland (NIGTC) — Isaiah&#x27;s key of the house of David is unlikely to lie behind Peter&#x27;s keys, since &quot;The ties are too tenuous&quot;</li>
+            <li>Luz (Hermeneia) — the keys clause is &quot;conceivable (not provable!) as a redactional transitional phrase&quot; between verse 18 and the binding saying</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">basileias</a>
+        The Greek word is basileia, king-ness: it can mean the realm a king rules or the reign he exercises, a place or an act, and the New Testament&#x27;s kingdom of God lives in that gap -- which is where the modern argument (reign, not realm; God becoming king) lives too. Every English Bible prints kingdom, which answers realm. The one ancient translator with two words, Wulfila, chose reign at Matthew 6:10 (thy kingship come) and Luke 1:33 and realm elsewhere, verse by verse. CNT prints reign, which is the lexicon&#x27;s first sense (kingship, royal rule) and the one Jerome&#x27;s regnum led with; the realm reading is the second sense, and the reader should hold it beside the first. Beside it the king is rex, the verb reign, the adjective royal, so the reader sees the one Greek root the versions cut into king and kingdom.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> kingdom, kingship</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — files the word under the act of ruling, and warns that &quot;kingdom of God&quot; is often understood as a royal realm with the reigning activity diluted out of it</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — makes &quot;sovereignty, royal power, dominion&quot; the proper sense and the territory ruled a metonymy from it</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — leads with &quot;kingdom, dominion&quot; and gives the kingly office as a separate sense</li>
+            <li>France (NICNT) — &quot;This dynamic sense is now better conveyed by an abstract noun such as &#x27;kingship&#x27; or &#x27;sovereignty&#x27; rather than by &#x27;kingdom,&#x27; which has become in general usage a concrete noun&quot;</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — &quot;&#x27;kingdom&#x27; is a verbal noun whose primary connotation is not territory but ruling power, &#x27;reign&#x27; or &#x27;rule&#x27; often being the best translation&quot;</li>
+            <li>Marcus (Anchor), Stein (BECNT), Turner (BECNT) and Guelich (<i>The Sermon on the Mount</i>) — the ruling rather than the realm, Marcus printing &quot;the dominion of God has come near&quot; in his own translation</li>
+            <li>Marshall (NIGTC), on Luke, and Carter (<i>Matthew and the Margins</i>) — gloss the word as &quot;kingly rule&quot; and &quot;empire/reign&quot;</li>
+            <li>Sanders (<i>Jesus and Judaism</i>) — keeps &quot;kingdom&quot;, and faults readings, Bultmann&#x27;s among them, for &quot;evading the obvious by the semantic device of denying that by &#x27;kingdom&#x27; Jesus meant &#x27;kingdom&#x27;&quot;</li>
+            <li>Dodd (<i>The Parables of the Kingdom</i>) and Meier (<i>A Marginal Jew</i>) — with Sanders, retain the word, on the understanding that it means God&#x27;s rule</li>
+            <li>Aalen (&quot;&#x27;Reign&#x27; and &#x27;House&#x27; in the Kingdom of God in the Gospels,&quot; NTS) and Ladd (JBL), cited in Danker — for the senses &quot;house&quot; or &quot;community&quot; of God and &quot;realm&quot;</li>
+            <li>Dalman (<i>The Words of Jesus</i>), cited in Dodd — the Semitic noun behind it, &quot;as related to God always means &#x27;kingly rule&#x27; and never &#x27;kingdom&#x27;&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-3" href="#ref-3" title="Back to text">dēsēis</a>
+        Binding and loosing match rabbinic terms for declaring a practice forbidden or permitted. Readings divide on what Peter binds. One view takes it as teaching, the ruling on what may be done. Another takes it as judicial, placing persons under a ban or releasing them, so that people rather than acts are bound. Some hold that the two come to the same thing. One version renders the pair &quot;forbid&quot; and &quot;permit&quot;.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> behooves, must, bound</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Holtzmann (<i>Die Synoptiker</i>), Alford (<i>The Greek Testament</i>), Bultmann (<i>Die Geschichte der synoptischen Tradition</i>) and Beare (<i>The Gospel According to Matthew</i>) — rabbinic terms for forbidding and permitting, with Bultmann allowing doctrine or discipline</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — δέω here means to prohibit and λύω to permit</li>
+            <li>Mantey (&quot;The Mistranslation of the Perfect Tense in John 20:23, Mt 16:19, and Mt 18:18,&quot; JBL) — like scribes, the disciples are &quot;interpreters of God&#x27;s will to men&quot; who are &quot;cautioned not to exceed their authority&quot;</li>
+            <li>Dalman (<i>The Words of Jesus</i>) — the terms come from the legal schools, but they &quot;do not in his Greek mean&quot; forbid and permit, so the weight falls on the finality of the ruling</li>
+            <li>Büchsel (<i>Theological Dictionary of the New Testament</i>) — the weight of probability favors &quot;to impose and remove the ban&quot;</li>
+            <li>Jeremias (<i>Theological Dictionary of the New Testament</i>) and Beasley-Murray (<i>Jesus and the Kingdom of God</i>) — the authority is judicial, a judge&#x27;s verdict on persons, Beasley-Murray citing Schlatter</li>
+            <li>Turner (BECNT) — it appears that &quot;people, not behaviors, are bound or loosed&quot; here, and reading the rabbinic usage into Matthew is &quot;somewhat anachronistic&quot;</li>
+            <li>Stendahl (<i>The School of St. Matthew and Its Use of the Old Testament</i>) — perhaps halakah at 16:19, while 18:18 uses &quot;the terminology of excommunication&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — halakhic ruling and church discipline amount to much the same in the end</li>
+            <li>Mitch and Sri (CCSS) — three attested senses, teaching, excommunication and the forgiving of sins</li>
+            <li>NLT — &quot;forbid&quot; and &quot;permit&quot; in the running text, with &quot;bind&quot; and &quot;loose&quot; in the margin</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">estai dedemenon</a>
+        ἔσται with the perfect participle forms a periphrastic future perfect, a rare construction. One reading takes the perfect strictly, so that heaven has decided before the earthly act and the earthly act ratifies it. A reply holds that in a general saying the perfect need not mark prior time and may imply a permanent state. A third reading denies priority in either direction and finds coordinated action. Most versions print a plain future.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Mantey (&quot;The Mistranslation of the Perfect Tense in John 20:23, Mt 16:19, and Mt 18:18,&quot; JBL) — the perfect marks action prior to the leading verb, so heaven decides first, against priestly absolution</li>
+            <li>France (NICNT) and Albright and Mann (Anchor) — heaven decides first, France calling the form &quot;sufficiently unusual and indeed awkward in Greek&quot; to draw attention</li>
+            <li>Cadbury (&quot;The Meaning of John 20:23, Matthew 16:19, and Matthew 18:18,&quot; JBL) — a perfect in the apodosis of a general condition need not mark prior time, and these future perfects &quot;seem to imply a permanent condition&quot;, paraphrased &quot;shall be once for all&quot;</li>
+            <li>Nolland (NIGTC) — the participles are best explained as chosen &quot;to represent coordinated action&quot;, and the states need not be prior</li>
+            <li>Turner (BECNT) — sets out the exchange between Mantey, Cadbury and Porter</li>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — the simple future perfect does not occur in the New Testament</li>
+            <li>Hart, NET and the <i>MacArthur Study Bible</i> — &quot;will have been bound&quot; or &quot;shall have been bound&quot; in the running text, with the ESV, NIV and <i>Orthodox Study Bible</i> giving it in the margin</li>
+            <li>HCSB — &quot;is already bound&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">lusēis</a>
+        Whether loosing takes in the forgiveness of sins is disputed. An early line of interpretation reads it with John 20:23 as releasing the sinner from guilt. Others confine it to legislation or to lifting a ban and deny any reference to absolution. One proposal traces Matthew&#x27;s λύω and John&#x27;s ἀφίημι to one Aramaic verb behind Isaiah 22:22.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> loose, released, untie</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — gives as a last but also oldest explanation, from John 20:23, the edict of Callistus, the Greek Fathers and the Reformers, that loosing releases the guilt of sin</li>
+            <li>Cullmann (<i>Theological Dictionary of the New Testament</i>) — &quot;Peter has the power to forgive sins&quot;, though laying down precepts cannot be ruled out</li>
+            <li>Jeremias (<i>Theological Dictionary of the New Testament</i>) — the authority is to pronounce judgment on unbelievers &quot;and to promise forgiveness to believers&quot;</li>
+            <li>Mitch and Sri (CCSS) — forgiving sins is one of three attested senses, with Targum Neofiti on Genesis 4:7</li>
+            <li>Alford (<i>The Greek Testament</i>) — the terms belong to legislation and cannot concern the remission of sins</li>
+            <li>Beare (<i>The Gospel According to Matthew</i>) — the terms have &quot;nothing to do with the power of absolution&quot;</li>
+            <li>Emerton (&quot;Binding and Loosing — Forgiving and Retaining,&quot; JTS), cited in Gaston (<i>No Stone on Another</i>) — one Aramaic verb meaning to open or set free could underlie both λύω and ἀφίημι</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">estai lelumenon</a>
+        The second future perfect repeats the first. Both passives are read as divine, with &quot;in the heavens&quot; naming God as the one who acts. A further argument notes that at Luke 5:20 and 7:47 Jesus uses the perfect of another verb, &quot;to forgive&quot;, of present forgiveness.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Beasley-Murray (<i>Jesus and the Kingdom of God</i>) — both are divine passives, &quot;an indirect mode of referring to God&quot;, doubled by &quot;in heaven&quot;</li>
+            <li>Cadbury (&quot;The Meaning of John 20:23, Matthew 16:19, and Matthew 18:18,&quot; JBL) — ἀφέωνται at Luke 5:20, 5:23 and 7:47 is used of Jesus&#x27; own forgiving, and the case for or against priestly absolution &quot;does not rest upon disputable points of Greek grammar&quot;</li>
+            <li>Mantey (&quot;The Mistranslation of the Perfect Tense in John 20:23, Mt 16:19, and Mt 18:18,&quot; JBL) — the loosing too follows a decree already made in heaven</li>
+            <li>Nolland (NIGTC) — the perfect participles do not necessarily fix the state of affairs indefinitely</li>
+            <li>Hart, NET and the <i>MacArthur Study Bible</i> — &quot;will have been unbound&quot;, &quot;will have been released&quot; and &quot;shall have been loosed&quot;</li>
+            <li>HCSB — &quot;is already loosed&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="18.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="20.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

@@ -1,0 +1,477 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 12:33</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="" selected>12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–50</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="" selected>33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+            <option value="40.html">40</option>
+            <option value="41.html">41</option>
+            <option value="42.html">42</option>
+            <option value="43.html">43</option>
+            <option value="44.html">44</option>
+            <option value="45.html">45</option>
+            <option value="46.html">46</option>
+            <option value="47.html">47</option>
+            <option value="48.html">48</option>
+            <option value="49.html">49</option>
+            <option value="50.html">50</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">Ἢ <a class="greek-word crux" href="#note-1" data-greek="ποιήσατε" data-translit="poiēsate" data-gloss="make" data-senses="make, produce, performing">ποιήσατε</a> τὸ δένδρον <a class="greek-word crux" href="#note-2" data-greek="καλὸν" data-translit="kalon" data-gloss="fine" data-senses="good, better, right">καλὸν</a> καὶ τὸν <a class="greek-word crux" href="#note-3" data-greek="καρπὸν" data-translit="karpon" data-gloss="fruit" data-senses="fruit, grain, portion">καρπὸν</a> αὐτοῦ <a class="greek-word crux" href="#note-4" data-greek="καλόν" data-translit="kalon" data-gloss="fine" data-senses="good, better, right">καλόν</a> ἢ <a class="greek-word crux" href="#note-5" data-greek="ποιήσατε" data-translit="poiēsate" data-gloss="make" data-senses="make, produce, performing">ποιήσατε</a> τὸ δένδρον <a class="greek-word crux" href="#note-6" data-greek="σαπρὸν" data-translit="sapron" data-gloss="rotten" data-senses="bad, corrupt, unwholesome">σαπρὸν</a> καὶ τὸν <a class="greek-word crux" href="#note-7" data-greek="καρπὸν" data-translit="karpon" data-gloss="fruit" data-senses="fruit, grain, portion">καρπὸν</a> αὐτοῦ <a class="greek-word crux" href="#note-8" data-greek="σαπρόν" data-translit="sapron" data-gloss="rotten" data-senses="bad, corrupt, unwholesome">σαπρόν</a> ἐκ γὰρ τοῦ <a class="greek-word crux" href="#note-9" data-greek="καρποῦ" data-translit="karpou" data-gloss="fruit" data-senses="fruit, grain, portion">καρποῦ</a> τὸ δένδρον γινώσκεται.</p>
+    <p class="translation">Either <a id="ref-1" class="flagword crux" href="#note-1" data-greek="ποιήσατε" data-translit="poiēsate" data-gloss="make" data-senses="make, produce, performing">make</a><a class="note-ref" href="#note-1">a</a> the tree <a id="ref-2" class="flagword crux" href="#note-2" data-greek="καλὸν" data-translit="kalon" data-gloss="fine" data-senses="good, better, right">fine</a><a class="note-ref" href="#note-2">b</a> and its <a id="ref-3" class="flagword crux" href="#note-3" data-greek="καρπὸν" data-translit="karpon" data-gloss="fruit" data-senses="fruit, grain, portion">fruit</a><a class="note-ref" href="#note-3">c</a> <a id="ref-4" class="flagword crux" href="#note-4" data-greek="καλόν" data-translit="kalon" data-gloss="fine" data-senses="good, better, right">fine</a><a class="note-ref" href="#note-4">d</a>, or <a id="ref-5" class="flagword crux" href="#note-5" data-greek="ποιήσατε" data-translit="poiēsate" data-gloss="make" data-senses="make, produce, performing">make</a><a class="note-ref" href="#note-5">e</a> the tree <a id="ref-6" class="flagword crux" href="#note-6" data-greek="σαπρὸν" data-translit="sapron" data-gloss="rotten" data-senses="bad, corrupt, unwholesome">rotten</a><a class="note-ref" href="#note-6">f</a> and its <a id="ref-7" class="flagword crux" href="#note-7" data-greek="καρπὸν" data-translit="karpon" data-gloss="fruit" data-senses="fruit, grain, portion">fruit</a><a class="note-ref" href="#note-7">g</a> <a id="ref-8" class="flagword crux" href="#note-8" data-greek="σαπρόν" data-translit="sapron" data-gloss="rotten" data-senses="bad, corrupt, unwholesome">rotten</a><a class="note-ref" href="#note-8">h</a>; for out of the <a id="ref-9" class="flagword crux" href="#note-9" data-greek="καρποῦ" data-translit="karpou" data-gloss="fruit" data-senses="fruit, grain, portion">fruit</a><a class="note-ref" href="#note-9">i</a> the tree is known.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">poiēsate</a>
+        The aorist imperative takes two objects, the tree and its fruit, each with its own adjective. Read as causative, it bids the hearers bring about a good tree. Read as declarative, it bids them reckon or pronounce the tree good, a sense the lexicons record for this verse. A third reading hears a summons to repentance. Published versions divide among a paired command, a condition with its consequence, and a gloss toward a verdict.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> make, produce, performing</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses the clause &quot;suppose the tree is good&quot;</li>
+            <li>Braun (<i>Theological Dictionary of the New Testament</i>), Hill (<i>The Gospel of Matthew</i>) and Morris (Pillar) — allow the sense &quot;suppose,&quot; and Morris writes that &quot;[i]t is not easy to understand why the verb make is used&quot;</li>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — &quot;suppose,&quot; or &quot;make&quot; in a declaratory sense</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — the clause says that the tree is, or is acknowledged to be, good, put in the form of a judgment wrung from the opponents</li>
+            <li>Alford (<i>The Greek Testament</i>) — not a verb of representing but &quot;literally, make,&quot; since the grounding clause would otherwise lose its meaning</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — a command to avoid hypocrisy, and the following criticism of the Pharisees &quot;militates against&quot; the declarative sense</li>
+            <li>Davies and Allison (ICC) — most probably &quot;make the tree good and its fruit (will be) good,&quot; less probably regard or declare it so</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — &quot;a summons to the Pharisees to repent,&quot; on the model of the fruit of repentance at 3:8</li>
+            <li>France (NICNT) — probably a proverbial style, which &quot;can hardly be intended&quot; as an actual command</li>
+            <li>Hart — the one version of seventeen to render &quot;make out the tree to be good&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-2" href="#ref-2" title="Back to text">kalon</a>
+        The tree and its fruit share one adjective here, where the parallel at 7:17 pairs a good tree with fine fruit. Luke 6:43 has the same adjective for the tree. The word describes physical soundness rather than moral quality. Commentators read the matched adjectives as a point about exact correspondence between what a thing is and what it produces.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> good, better, right</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — places the tree and its fruit at this verse under the sense &quot;free from defects, fine, precious,&quot; opposite the word for rotten</li>
+            <li>Davies and Allison (ICC) — set the line beside 7:17 and Luke 6:43, which distribute the adjectives differently</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — takes the Lukan adjective for the tree to match the fruit, so that the revisions &quot;emphasize the need for exact correspondence between appearances and reality&quot;</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — prefers Luke&#x27;s single pair of adjectives for tree and fruit to the two pairs at 7:17, since it shows more clearly that the fruit is exactly of the tree&#x27;s quality</li>
+            <li>Nolland (NIGTC) — contrasts this verse with 7:17, where one word describes the bad tree and another the bad fruit</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-3" href="#ref-3" title="Back to text">karpon</a>
+        What the good tree and its good fruit stand for is disputed. Many read the fruit as Jesus&#x27;s own works, above all the exorcisms just attacked, so that a good work implies a good worker. Older interpreters also took the tree as the devil, the Church, or the Pharisees themselves, called to be openly one thing or the other.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> fruit, grain, portion</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Mitch and Sri (CCSS) — &quot;the good fruit of Jesus&#x27; exorcisms must be from God&quot;</li>
+            <li>Harrington (Sacra Pagina) — &quot;the quality of a person is shown by actions,&quot; and the fruit of Jesus&#x27;s healings and exorcisms shows his person good</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) and Alford (<i>The Greek Testament</i>) — the saying applies to Jesus and his works and also to the Pharisees</li>
+            <li>Maldonatus (<i>Commentarii in quatuor Evangelistas</i>) — reports Hilary, Chrysostom, Euthymius and Theophylact taking the tree as Christ, Jerome as the devil, Bede as both, and Ambrose as Church and Synagogue</li>
+            <li>Maldonatus (<i>Commentarii in quatuor Evangelistas</i>), following Augustine — both trees are the Pharisees, rebuked for hypocrisy and told to be openly good or openly bad</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — rejects the reading of the tree as Jesus&#x27;s own person, since a half-pleading appeal to mortal enemies is unthinkable</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">kalon</a>
+        The second accusative pair has no verb of its own. It can stand as a second object of the imperative, so that tree and fruit are made or reckoned good together. It can also be read as a consequence, &quot;its fruit will be good,&quot; with a verb supplied. Several versions supply it, and some commentators print it in brackets.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> good, better, right</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Nolland (NIGTC) — takes the fruit as the object of an implied second verb, so that the good tree will make its fruit good</li>
+            <li>Davies and Allison (ICC) and France (NICNT) — render the clause with a bracketed &quot;will be&quot;</li>
+            <li>Morris (Pillar) — suggests the reasoning may be &quot;[i]n your thinking make the tree good and its fruit will be good&quot;</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — rejects the consequence reading as violence to the wording, since the fruit stands as a second object beside the tree</li>
+            <li>Alford (<i>The Greek Testament</i>) — &quot;either make the tree and its fruit both good, or both bad&quot;</li>
+            <li>NET, NIV, RNJB and Luther — recast the clause as a consequence, and NLT drops the imperative altogether</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">poiēsate</a>
+        The second limb bids the hearers make the tree rotten. Commentators handle a command to produce the bad in two ways. Some hold that the paired form commands nothing and only states the two cases possible. Others keep the force of the command and read it as a demand for consistency, to be openly bad rather than to feign goodness.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> make, produce, performing</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>France (NICNT) — probably a proverbial style that can hardly be an actual command, since it is unlikely anyone is exhorted to create a rotten tree</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — the either-or works as at 6:24 and declares only two cases possible, which removes the offence of the command</li>
+            <li>Alford (<i>The Greek Testament</i>) — &quot;There are but two ways open&quot;</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — if the Pharisees will not repent they should at least be consistent, and &quot;cease to be hypocrites&quot;</li>
+            <li>Maldonatus (<i>Commentarii in quatuor Evangelistas</i>), following Augustine — Christ commands them to be openly bad or openly good</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — a startling command that serves a warning against hypocrisy</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">sapron</a>
+        The adjective means spoiled or putrid at root, but of plants it often names inferior quality. A rotten tree in the literal sense bears no fruit at all, so a plain &quot;rotten&quot; may press the image too hard. Published versions divide between &quot;rotten,&quot; &quot;bad,&quot; &quot;corrupt&quot; and &quot;evil,&quot; and two footnote the word.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> bad, corrupt, unwholesome</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — unless the proverb is hyperbolic, &quot;&#x27;rotten&#x27; would be an inappropriate rendering,&quot; since rotten trees would bear no fruit</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — on 7:17-18, rotten trees bear no fruit at all, so the word stands there as a variant for evil</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — poor quality and hence of little or no value, of plants in particular</li>
+            <li>Turner (BECNT) — renders &quot;worthless&quot;</li>
+            <li>HCSB — footnotes &quot;decayed&quot; as an alternative and &quot;rotten&quot; as the literal sense</li>
+            <li>NET — footnotes that the word can also mean &quot;diseased&quot;</li>
+            <li>Hart, RNJB and Luther — three versions of seventeen print &quot;rotten&quot; or its German equivalent, against ten with &quot;bad&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-7" title="Back to text">g</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-7" href="#ref-7" title="Back to text">karpon</a>
+        Many identify the bad fruit as the Pharisees&#x27; own words, the charge that Jesus casts out demons by Beelzebul. At 7:16-20 the same image was read of deeds. Commentators note the shift from deeds to words, and one holds that the contrast is eased because every word must issue in a deed.<a class="endnote-back" href="#ref-7" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> fruit, grain, portion</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) — &quot;the bad fruit they have produced is their blasphemy against the Holy Spirit&quot;</li>
+            <li>Mitch and Sri (CCSS) — by speaking against the Holy Spirit the Pharisees bear bad fruit</li>
+            <li>France (NICNT) — the proverb is drawn out &quot;with special reference to words,&quot; where at 7:16-20 it was probably more concerned with actions</li>
+            <li>Luz (Hermeneia) — the contrast that &quot;in 7:15-20 the fruits are deeds, but in 12:33-35 they are words&quot; is eased because every word must issue in a deed</li>
+            <li>Bultmann (<i>Die Geschichte der synoptischen Tradition</i>) — the link of Luke 6:43-44 to 6:45 shows the saying applied already in Q to a person&#x27;s words as fruits</li>
+            <li>Harrington (Sacra Pagina) — the subject is the relation between deeds and words and the quality of a person</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-8" title="Back to text">h</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-8" href="#ref-8" title="Back to text">sapron</a>
+        The adjective for the bad tree and its fruit is not the one Jesus applies to the Pharisees in the next verse, which switches to the common word for evil. At 7:17 the two words were split between tree and fruit. Commentators disagree on whether the switch carries moral weight or the two words are interchangeable.<a class="endnote-back" href="#ref-8" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> bad, corrupt, unwholesome</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Nolland (NIGTC) — a shift from σαπρός to &quot;the more morally loaded word&quot; πονηρός once the Pharisees are addressed</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — at 7:17-18 σαπρός stands as a variant for πονηρός</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the fruit takes σαπρόν rather than the πονηρόν of 7:17 to match the tree</li>
+            <li>Luz (Hermeneia) — &quot;The fruits are &#x27;unusable&#x27; and not, as in 7:17, &#x27;evil&#x27;&quot;</li>
+            <li>Davies and Allison (ICC) — set the line beside 7:17, where a bad tree makes evil fruit</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-9" title="Back to text">i</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-9" href="#ref-9" title="Back to text">karpou</a>
+        The grounding clause makes the fruit the only evidence for the tree. A close parallel appears in Sirach 27:6, and an early second-century Christian letter repeats the maxim. The same ἐκ γάρ construction returns at 12:37 with words in place of fruit. Commentators use this clause to argue opposite readings of the imperative before it.<a class="endnote-back" href="#ref-9" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> fruit, grain, portion</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) — cite Sirach 27:6, &quot;The fruit discloses the cultivation of a tree,&quot; and Ignatius, &quot;The tree is manifest from its fruit,&quot; and note the parallel construction at 12:37</li>
+            <li>Alford (<i>The Greek Testament</i>) — the clause would lose its meaning if the verb meant to represent, so the verb must mean make</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — the stress on fruit in the clause shows that the imperative cannot enjoin a task on the hearers</li>
+            <li>Charette (<i>The Theme of Recompense in Matthew&#x27;s Gospel</i>) — the ἐκ γάρ of 12:37 echoes this clause and treats words as fruit</li>
+            <li>Luz (Hermeneia) — only on the basis of the fruit can one recognize the value of a tree</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="32.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="34.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

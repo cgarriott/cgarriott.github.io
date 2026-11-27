@@ -1,0 +1,387 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 9:18</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="" selected>9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–38</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="" selected>18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">Ταῦτα αὐτοῦ λαλοῦντος αὐτοῖς ἰδοὺ <a class="greek-word crux" href="#note-1" data-greek="ἄρχων" data-translit="archōn" data-gloss="archon" data-senses="ruler, prince, leader">ἄρχων</a> <a class="greek-word variant" href="#note-2" data-greek="εἷς" data-translit="heis" data-gloss="one" data-senses="">εἷς</a> <a class="greek-word variant" href="#note-3" data-greek="ἐλθὼν" data-translit="elthōn" data-gloss="having come" data-senses="">ἐλθὼν</a> <a class="greek-word always" href="#note-4" data-greek="προσεκύνει" data-translit="prosekunei" data-gloss="prostrating" data-senses="worship, homage, kneeling down">προσεκύνει</a> αὐτῷ λέγων ὅτι Ἡ θυγάτηρ μου ἄρτι <a class="greek-word crux" href="#note-5" data-greek="ἐτελεύτησεν" data-translit="eteleutēsen" data-gloss="died" data-senses="died, die, dead">ἐτελεύτησεν</a> ἀλλὰ ἐλθὼν ἐπίθες τὴν χεῖρά σου ἐπ’ αὐτήν, καὶ ζήσεται.</p>
+    <p class="translation">He speaking these things to them, behold, an <a id="ref-1" class="flagword crux" href="#note-1" data-greek="ἄρχων" data-translit="archōn" data-gloss="archon" data-senses="ruler, prince, leader">archon</a><a class="note-ref" href="#note-1">a</a> <a id="ref-2" class="flagword variant" href="#note-2" data-greek="εἷς" data-translit="heis" data-gloss="one" data-senses="">one</a><a class="note-ref" href="#note-2">b</a>, <a id="ref-3" class="flagword variant" href="#note-3" data-greek="ἐλθὼν" data-translit="elthōn" data-gloss="having come" data-senses="">having come</a><a class="note-ref" href="#note-3">c</a>, was <a id="ref-4" class="flagword always" href="#note-4" data-greek="προσεκύνει" data-translit="prosekunei" data-gloss="prostrating" data-senses="worship, homage, kneeling down">prostrating</a><a class="note-ref" href="#note-4">d</a> to him, saying that, &quot;My daughter <a id="ref-5" class="flagword crux" href="#note-5" data-greek="ἐτελεύτησεν" data-translit="eteleutēsen" data-gloss="died" data-senses="died, die, dead">died</a><a class="note-ref" href="#note-5">e</a> just now; but having come, put your hand on her, and she will live.&quot;</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">archōn</a>
+        The noun stands without a further title. Mark 5:22 and Luke 8:41 make the man a ruler of the synagogue and give his name as Jairus. Some English versions bring the synagogue into the running text, and others footnote that the Greek lacks it. Commentators divide on whether the bare noun names a civic notable or still a synagogue officer, and on whether the shorter title changes the sense of the story. ἀρχή means both beginning and rule: the first thing, and the one who comes first. English has no single word for both, so the Greek stands. Latin had one in principium, beside princeps, and Old English had fruma, which lasted as Middle English frume until about 1400. The same root gives archon, a ruler, and archaic, belonging to the beginning. Where ἀρχή has no article in the Greek, as in John 1:1, the translation prints none.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> ruler, prince, leader</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Luz (Hermeneia) — a synagogue ruler is improbable here, since as a rule the word names a municipal official, and it means &quot;in a more general sense a leading position&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — a title &quot;which could be used of any prominent civil or religious person in the community,&quot; a synagogue ruler included</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — a version that supplies the synagogue in English means &quot;the NRSV reverses Matthew&#x27;s editorial work and so changes the meaning&quot;</li>
+            <li>Schrage (<i>Theological Dictionary of the New Testament</i>) — the title ruler of the synagogue occurs in Mark and Luke, where Matthew 9:18 and 9:23 have the bare noun</li>
+            <li>RNJB — its note reads the plain &quot;official&quot; as Matthew&#x27;s reluctance to credit a wonder to a representative of official Judaism</li>
+            <li><i>The Jewish Annotated New Testament</i>, <i>MacArthur Study Bible</i>, NIV and NLT — print the synagogue in the running text, with <i>The Jewish Annotated New Testament</i> footnoting that the Greek lacks it</li>
+            <li>Hart, <i>Ignatius Bible</i>, ESV and KJV — print &quot;ruler,&quot; with HCSB&#x27;s &quot;one of the leaders&quot; footnoted to Mark 5:22</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-2" href="#ref-2" title="Back to text">heis</a>
+        The critical editions print εἷς after the noun, a rare use of &quot;one&quot; as an indefinite &quot;a certain.&quot; Early capital manuscripts wrote without spaces, so the same letters can be divided as εἷς ἐλθών or as εἰσελθών, &quot;having come in.&quot; Later copies replace the word with τις or drop it. Commentators take it as a Semitic idiom, as Matthew&#x27;s own usage, or as a trace of Mark&#x27;s εἷς τῶν ἀρχισυναγώγων at 5:22.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Turner (BECNT) — probably a Semitism, since the Hebrew numeral can serve as an indefinite pronoun or article</li>
+            <li>Nolland (NIGTC) — defends εἷς as Matthew&#x27;s own idiom, comparing 8:19, 21:19 and 26:69</li>
+            <li>Carson (EBC) — εἷς works like τις, and the variants come from the rarity of the construction and &quot;the ambiguity of Uncial texts&quot;</li>
+            <li>O&#x27;Callaghan (&quot;La variante εις/ελθων en Mt 9:18,&quot; Bib), cited in Carson (EBC) — a study devoted to the εἷς and εἰσελθών reading</li>
+            <li>Luz (Hermeneia) — reads εἷς ἐλθών, unusual as postpositive εἷς is for Matthew, since he read εἷς at Mark 5:22</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — rates the variation indecisive, and reports Weiss&#x27;s view that the &quot;hebraistic&quot; εἷς was deleted, changed into τις, or absorbed into εἰσελθών</li>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — the word, &quot;wenn es echt sein sollte,&quot; shows dependence on Mark&#x27;s εἷς τῶν ἀρχισυναγώγων</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-3" href="#ref-3" title="Back to text">elthōn</a>
+        Witnesses divide among ἐλθών, &quot;having come,&quot; προσελθών, &quot;having approached,&quot; and εἰσελθών, &quot;having come in.&quot; The compound with προσ- is a common form in Matthew, and the next word, προσεκύνει, begins with the same letters. Copyists could have added or lost them on either side. Editors and commentators divide on which reading is original, and the evidence is rated indecisive.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — Matthew&#x27;s diction favors προσελθών, &quot;which probably has superior external support as well&quot;</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — rates the variant indecisive, and allows that προσελθών became ἐλθών because the next word also begins with προσ-</li>
+            <li>Luz (Hermeneia) — the external evidence favors the letters ΕΙΣΕΛΘΩΝ, read as εἷς ἐλθών, as most manuscripts with προσελθών and τις understood them</li>
+            <li>Carson (EBC) — the same uncial letters can be divided as εἷς ἐλθών or as εἰσελθών</li>
+            <li>Nolland (NIGTC) — prefers εἷς with the participle over the reading εἰσελθών</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — Westcott and Hort print προσελθών, against ἐλθών in the other editions</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-4" href="#ref-4" title="Back to text">prosekunei</a>
+        προσκυνέω denotes full prostration before a superior, a gesture Greek usage associated with subjects bowing before Persian kings. The same verb covers ordinary court homage to a human ruler and the cultic worship of a god. Koine grammar supplies no separate construction that reliably marks which sense is meant. Context alone decides between the two.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> worship, homage, kneeling down</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — etymology πρός and a probable derivative of κύων (&quot;dog&quot;), &quot;to fawn or crouch to... prostrate oneself in homage&quot;</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — splits New Testament usage into two senses, of God, Christ and supra-mundane beings, and of homage to human superiors as in classical usage, placing Matthew 2:2, 2:8 and 2:11 in the latter alongside Matthew 4:9</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — names the &quot;Oriental fashion of prostrating oneself before kings and superiors,&quot; the same courtly sense used of subjects bowing to Persian kings in Herodotus</li>
+            <li>Matthew 18:26 — the same verb of a slave prostrating before a human master</li>
+            <li>Brown (<i>The Birth of the Messiah</i>) — takes the title &quot;King of the Jews&quot; to point to royal homage, while granting that the distinction from worship &quot;may be tenuous&quot; for a reader who knows this child is God&#x27;s Son</li>
+            <li>Turner (BECNT) — takes the falling down at Matthew 2:11 as a further reason to see more than homage to a superior</li>
+            <li>France (NICNT) — takes the prostration as a familiar act of homage to a social superior that requires no attribution of divinity, though Christian readers might be expected to read more into it</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">eteleutēsen</a>
+        The aorist reports a death that has already happened. In Mark 5:23 the girl is at the point of death, and word of her death arrives later at 5:35. Commentators read the wording as a compression of Mark&#x27;s two scenes, as a heightening of the father&#x27;s faith, or as a sign that the girl was dying. One English version prints &quot;near death&quot; and footnotes the literal sense.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> died, die, dead</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Held (<i>Tradition and Interpretation in Matthew</i>), quoting Klostermann — more than a contraction, being &quot;a heightening of the narrative, not of the miracle&quot; itself but of the ruler&#x27;s faith</li>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — Matthew&#x27;s &quot;has just died&quot; puts the miracle beyond doubt</li>
+            <li>Weiss (<i>Die Schriften des Neuen Testaments</i>) — the story is &quot;vereinfacht und gesteigert,&quot; with the death presupposed from the start</li>
+            <li>Harrington (Sacra Pagina) — stating the death early lets Matthew &quot;omit the subsequent episode and thus produce a tighter account&quot;</li>
+            <li>Morris (Pillar) — the girl may have been &quot;as good as dead,&quot; or Matthew ran together the opening of the story and the arrival of the messengers</li>
+            <li>Alford (<i>The Greek Testament</i>) — &quot;She was not dead, but dying,&quot; Matthew having compressed the later message of her death</li>
+            <li>Beare (<i>The Gospel According to Matthew</i>) — Matthew has the ruler report a death where Mark has the girl near death</li>
+            <li>HCSB — prints &quot;near death&quot; and footnotes &quot;Lit daughter has now come to the end&quot;</li>
+            <li>RNJB — its note observes that in Mark the girl is not yet dead, and that Matthew &quot;simplifies the story&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="17.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="19.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

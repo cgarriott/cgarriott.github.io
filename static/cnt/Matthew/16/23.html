@@ -1,0 +1,414 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 16:23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="" selected>16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–28</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="" selected>23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">ὁ δὲ στραφεὶς εἶπεν τῷ Πέτρῳ· <a class="greek-word crux" href="#note-1" data-greek="Ὕπαγε" data-translit="Hupage" data-gloss="Go" data-senses="go, going away, get">Ὕπαγε</a> <a class="greek-word crux" href="#note-2" data-greek="ὀπίσω μου" data-translit="opisō mou" data-gloss="behind me" data-senses="">ὀπίσω μου</a> <a class="greek-word crux" href="#note-3" data-greek="Σατανᾶ" data-translit="Satana" data-gloss="adversary" data-senses="satan">Σατανᾶ</a> <a class="greek-word always" href="#note-4" data-greek="σκάνδαλον" data-translit="skandalon" data-gloss="tripwire" data-senses="offence, stumbling block, cause of offence">σκάνδαλον</a> εἶ <a class="greek-word variant" href="#note-5" data-greek="ἐμοῦ" data-translit="emou" data-gloss="of me" data-senses="">ἐμοῦ</a> ὅτι οὐ <a class="greek-word crux" href="#note-6" data-greek="φρονεῖς" data-translit="phroneis" data-gloss="wit" data-senses="mind, think, regardeth">φρονεῖς</a> τὰ τοῦ <a class="greek-word always" href="#note-7" data-greek="θεοῦ" data-translit="theou" data-gloss="god" data-senses="god, before god, things that are god">θεοῦ</a> ἀλλὰ τὰ τῶν ἀνθρώπων.</p>
+    <p class="translation">But he, having turned, said to Peter, &quot;<a id="ref-1" class="flagword crux" href="#note-1" data-greek="Ὕπαγε" data-translit="Hupage" data-gloss="Go" data-senses="go, going away, get">Go</a><a class="note-ref" href="#note-1">a</a> <a id="ref-2" class="flagword crux" href="#note-2" data-greek="ὀπίσω μου" data-translit="opisō mou" data-gloss="behind me" data-senses="">behind me</a><a class="note-ref" href="#note-2">b</a>, <a id="ref-3" class="flagword crux" href="#note-3" data-greek="Σατανᾶ" data-translit="Satana" data-gloss="adversary" data-senses="satan">adversary</a><a class="note-ref" href="#note-3">c</a>; a <a id="ref-4" class="flagword always" href="#note-4" data-greek="σκάνδαλον" data-translit="skandalon" data-gloss="tripwire" data-senses="offence, stumbling block, cause of offence">tripwire</a><a class="note-ref" href="#note-4">d</a> you are <a id="ref-5" class="flagword variant" href="#note-5" data-greek="ἐμοῦ" data-translit="emou" data-gloss="of me" data-senses="">of me</a><a class="note-ref" href="#note-5">e</a>, because you do not <a id="ref-6" class="flagword crux" href="#note-6" data-greek="φρονεῖς" data-translit="phroneis" data-gloss="wit" data-senses="mind, think, regardeth">wit</a><a class="note-ref" href="#note-6">f</a> the things of the <a id="ref-7" class="flagword always" href="#note-7" data-greek="θεοῦ" data-translit="theou" data-gloss="god" data-senses="god, before god, things that are god">god</a><a class="note-ref" href="#note-7">g</a>, but the things of the men.&quot;</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">Hupage</a>
+        The same imperative dismisses the devil at 4:10. Many manuscripts there lack &quot;behind me,&quot; and the longer form is judged a probable harmonization to this verse or to Mark 8:33. Commentators read Peter&#x27;s protest as the third temptation returning, the offer of power without suffering. Most versions print a dismissal. A sixteenth-century English version prints &quot;come after me,&quot; though at 4:10 it prints &quot;Avoyd Satan.&quot;<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> go, going away, get</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>France (NICNT) — Peter&#x27;s vision of Messiahship is the third temptation over again, &quot;the gains without the pains&quot;</li>
+            <li>Mitch and Sri (CCSS) — at 4:8-10 Satan &quot;offered Jesus a path to world dominion without the cross&quot;</li>
+            <li>Bauer (<i>The Structure of Matthew&#x27;s Gospel</i>) — in analogy to the wilderness temptations, Peter &quot;assumes the role of Satan&quot;</li>
+            <li>Nolland (NIGTC) — the same testing runs from the wilderness through this verse to Gethsemane</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — rates the shorter text at 4:10 probably original, and the added words probably a harmonization to this verse or Mark 8:33</li>
+            <li>Tyndale — &quot;come after me,&quot; against &quot;Avoyd Satan&quot; at 4:10</li>
+            <li>NLT — &quot;Get away from me&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-2" href="#ref-2" title="Back to text">opisō mou</a>
+        The same two words open the call to follow at 16:24. Read with the vocative, the command sends Peter out of Jesus&#x27; sight. Read with the next verse, it returns him to a disciple&#x27;s place behind his master. Some commentators allow both.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Turner (BECNT) — not &quot;Get away from me&quot; but &quot;Get back behind me&quot; as a follower, in the light of 16:24</li>
+            <li>Meier (<i>A Marginal Jew</i>) — allows that the larger context of Mark could give a return to discipleship, but judges that taken by itself the rebuke &quot;might well be &#x27;out of my sight, you Satan!&#x27;&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the command may imply that Peter stands between Jesus and his suffering, or needs to &quot;return to his proper position as a disciple,&quot; or both</li>
+            <li><i>Theological Dictionary of the New Testament</i> — the rejection requires &quot;complete separation from all that is satanic&quot;</li>
+            <li>NIV — a study note takes the command to mean &quot;Get away from me&quot;</li>
+            <li>Tyndale — &quot;come after me&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-3" href="#ref-3" title="Back to text">Satana</a>
+        Jesus gave the devil the same vocative at 4:10, and Mark&#x27;s parallel has it too. Here it is spoken to a disciple. Commentators divide on whether it names the devil, with Peter as his mouthpiece, or serves as a common noun for an opponent. One version prints &quot;Accuser.&quot;<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> satan</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Maldonatus (<i>Commentarii in quatuor Evangelistas</i>) — not the devil&#x27;s proper name but &quot;communi adversarii nomine,&quot; because Peter opposed Jesus&#x27; will to die</li>
+            <li>Turner (BECNT) — Jesus does not identify Peter with the devil, but Peter&#x27;s mind-set becomes &quot;momentarily satanic&quot;</li>
+            <li><i>Theological Dictionary of the New Testament</i> — allows that the common noun for an opponent seems most natural at first, and sets against it the tradition&#x27;s keeping of the Aramaic word</li>
+            <li>France (NICNT) — &quot;There is no parallel to such an address to a human being&quot;</li>
+            <li>Morris (Pillar) — &quot;an address unparalleled in the New Testament&quot;</li>
+            <li><i>MacArthur Study Bible</i> — Peter as &quot;a mouthpiece for Satan&quot;</li>
+            <li>Hart — &quot;Accuser&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-4" href="#ref-4" title="Back to text">skandalon</a>
+        Five verses earlier Peter was named the rock. Commentators divide on whether the stumbling-block here plays on that name, and on whether it also recalls the rock of stumbling at Isaiah 8:14. The noun names the trigger-stick of a trap — the part that springs it. From there it comes to mean anything that brings another down. English reaches for &quot;stumbling block,&quot; &quot;offend,&quot; or &quot;cause to sin,&quot; none of which keeps the image of a trap set for someone, and &quot;scandalize&quot; has drifted away from it entirely.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> offence, stumbling block, cause of offence</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Stählin (<i>Theological Dictionary of the New Testament</i>) — &quot;an undoubtedly deliberate link&quot; with the rock of 16:18, Peter becoming &quot;a personified temptation to turn aside from God&#x27;s will&quot;</li>
+            <li>Luz (Hermeneia) — the word is presumably set in contrast with 16:18, &quot;It is by God&#x27;s gift that Peter is a rock,&quot; and Aquila&#x27;s wording of Isaiah 8:14 may lie behind it</li>
+            <li>Nolland (NIGTC) — asks whether Peter acts &quot;in a parody of God&#x27;s role in Is. 8:14,&quot; and leaves it open</li>
+            <li>Schweizer (<i>The Good News According to Matthew</i>), cited in Davies and Allison (ICC) — a wordplay on the rock of stumbling of Isaiah 8:14</li>
+            <li>Holtzmann (<i>Die Synoptiker</i>) — the rock of 16:18 has proved only a &quot;Fels des Falles,&quot; citing Isaiah 8:14</li>
+            <li>Harrington (Sacra Pagina) — there may be a play on Peter as the rock</li>
+            <li>Mitch and Sri (CCSS) — a contrast with the rock is &quot;no doubt intended,&quot; a difference of &quot;grace versus nature&quot;</li>
+            <li>Snodgrass (<i>The Christological Stone Testimonia in the New Testament</i>) — a play on the name, but an intended allusion to Isaiah 8:14 is unlikely, and &quot;the metaphor was so common that it is unnecessary to attempt to determine its source&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-5" href="#ref-5" title="Back to text">emou</a>
+        The critical editions read the emphatic pronoun after the verb. The Byzantine tradition and the Textus Receptus read the unemphatic pronoun before it. The two differ in order and stress. English versions render both the same way. Mark&#x27;s parallel has no such clause.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>SBL Greek New Testament</i>, Westcott and Hort and Tregelles — the emphatic pronoun after the verb</li>
+            <li>Robinson and Pierpont and the Textus Receptus, cited in the <i>Translators Amalgamated Greek New Testament</i> — the unemphatic pronoun before the verb</li>
+            <li>Alford (<i>The Greek Testament</i>) — Peter is Jesus&#x27; own stumbling-block and not merely a stumbling-block to him, the noun set first for emphasis</li>
+            <li>Stählin (<i>Theological Dictionary of the New Testament</i>) — Mark has the command and the reason but not this clause</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">phroneis</a>
+        The verb names a way of thinking that takes in disposition and will, as at Romans 8:5-7. Its objects are neuter, the things of God and the things of men. Renderings run from &quot;savour&quot; in older English versions, through &quot;set your mind on,&quot; to &quot;thinking not as God thinks.&quot;<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> mind, think, regardeth</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Beare (<i>The Gospel According to Matthew</i>) — not the intellect alone but &quot;the heart and will,&quot; citing Romans 8:5-7</li>
+            <li>Luz (Hermeneia) — Peter &quot;strives for the human rather than for the divine&quot;</li>
+            <li>Turner (BECNT) — Peter &quot;thinks in line with human interests, not God&#x27;s&quot;</li>
+            <li>Alford (<i>The Greek Testament</i>) — Peter&#x27;s carnality, &quot;proceeding from want of unity with the divine will&quot;</li>
+            <li>HCSB — cross-references Romans 8:5, 7 and Philippians 3:19</li>
+            <li>KJV and Tyndale — &quot;savourest&quot; and &quot;sauourest&quot;</li>
+            <li>NRSVue, ESV and NET — &quot;setting your mind&quot;</li>
+            <li>RNJB — &quot;thinking not as God thinks&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-7" title="Back to text">g</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-7" href="#ref-7" title="Back to text">theou</a>
+        θεός ranges from a generic term for deity, one among many, to the proper-name-like designation of the God of Israel, usually marked by the article. An anarthrous predicate use is often read as qualitative, describing nature rather than identity, a distinction with no exact English equivalent. The word also applies, as in phrases like &quot;son of God,&quot; to referents other than one unique divine being.<a class="endnote-back" href="#ref-7" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> god, before god, things that are god</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — &quot;a deity, especially (with G3588 (ὁ)) the supreme Divinity&quot;, its own cross-reference there being to the article</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — distinguishes polytheistic use, anarthrous use (including as a predicate, and &quot;when the nature and character rather than the person of God is meant&quot;), and the more frequent articular use</li>
+            <li>Harner (&quot;Qualitative Anarthrous Predicate Nouns: Mark 15:39 and John 1:1,&quot; JBL) — argues that an anarthrous predicate noun before the verb may be primarily qualitative, and reads θεός at John 1:1 as expressing the Word&#x27;s nature</li>
+            <li>Colwell (&quot;A Definite Rule for the Use of the Article in the Greek New Testament,&quot; JBL) — formulates as a tentative rule that definite predicate nouns preceding the verb usually lack the article in New Testament Greek</li>
+            <li>Wallace (<i>Greek Grammar Beyond the Basics</i>) — takes up Harner&#x27;s finding, and counts passives such as &quot;was called&quot; among verbs taking a predicate nominative, which normally names a larger category than the subject</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="22.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="24.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

@@ -1,0 +1,413 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 10:23</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="" selected>10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–42</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="" selected>23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+            <option value="40.html">40</option>
+            <option value="41.html">41</option>
+            <option value="42.html">42</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">ὅταν δὲ διώκωσιν ὑμᾶς ἐν τῇ πόλει ταύτῃ, φεύγετε εἰς τὴν <a class="greek-word variant" href="#note-1" data-greek="ἑτέραν" data-translit="heteran" data-gloss="other" data-senses="">ἑτέραν</a> ἀμὴν γὰρ λέγω ὑμῖν, οὐ μὴ <a class="greek-word crux" href="#note-2" data-greek="τελέσητε" data-translit="telesēte" data-gloss="finish" data-senses="finished, completed, fulfilled">τελέσητε</a> τὰς πόλεις <a class="greek-word variant" href="#note-3" data-greek="τοῦ" data-translit="tou" data-gloss="of" data-senses="">τοῦ</a> Ἰσραὴλ ἕως <a class="greek-word variant" href="#note-4" data-greek="ἂν" data-translit="an" data-gloss="ever" data-senses="">ἂν</a> <a class="greek-word crux" href="#note-6" data-greek="ἔλθῃ" data-translit="elthēi" data-gloss="comes" data-senses="come, went, arrived">ἔλθῃ</a> ὁ <a class="greek-word crux" href="#note-5" data-greek="υἱὸς τοῦ ἀνθρώπου" data-translit="huios tou anthrōpou" data-gloss="son of the man" data-senses="">υἱὸς τοῦ ἀνθρώπου</a></p>
+    <p class="translation">Now whenever they persecute you in this city, flee into the <a id="ref-1" class="flagword variant" href="#note-1" data-greek="ἑτέραν" data-translit="heteran" data-gloss="other" data-senses="">other</a><a class="note-ref" href="#note-1">a</a>; for amen, I say to you, you will by no means <a id="ref-2" class="flagword crux" href="#note-2" data-greek="τελέσητε" data-translit="telesēte" data-gloss="finish" data-senses="finished, completed, fulfilled">finish</a><a class="note-ref" href="#note-2">b</a> the cities <a id="ref-3" class="flagword variant" href="#note-3" data-greek="τοῦ" data-translit="tou" data-gloss="of" data-senses="">of</a><a class="note-ref" href="#note-3">c</a> Israel until <a id="ref-4" class="flagword variant" href="#note-4" data-greek="ἂν" data-translit="an" data-gloss="ever" data-senses="">ever</a><a class="note-ref" href="#note-4">d</a> the <a id="ref-5" class="flagword crux" href="#note-5" data-greek="υἱὸς τοῦ ἀνθρώπου" data-translit="huios tou anthrōpou" data-gloss="son of the man" data-senses="">son of the man</a><a class="note-ref" href="#note-5">e</a> <a id="ref-6" class="flagword crux" href="#note-6" data-greek="ἔλθῃ" data-translit="elthēi" data-gloss="comes" data-senses="come, went, arrived">comes</a><a class="note-ref" href="#note-6">f</a>.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-1" href="#ref-1" title="Back to text">heteran</a>
+        The Byzantine text and the Textus Receptus read ἄλλην where the critical editions read ἑτέραν. Classical usage kept ἕτερος for the other of two, and copyists may have changed one word into the other. A longer text in Codex Bezae, two minuscule families, Old Latin and Old Syriac witnesses and a third-century patristic citation adds a second flight, and if they persecute you in the other, flee to the next. Its originality is disputed.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>SBL Greek New Testament</i> — prints ἑτέραν with Westcott and Hort and Tregelles</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — records ἄλλην in the Textus Receptus and the Byzantine text</li>
+            <li>Robinson and Pierpont — the Byzantine text, reading ἄλλην</li>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — the wording from &quot;this city&quot; to τὴν ἑτέραν is peculiar, and the phrase &quot;probably means &#x27;the next&#x27;&quot;</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — &quot;atticising scribes&quot; may have changed ἕτερος into ἄλλος, and the longer text is indecisive, its support quite good</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>) — the joint witness of Origen and Tatian settles the longer text as original</li>
+            <li>Alford (<i>The Greek Testament</i>) — the variations are &quot;fatal to the clause, shewing it to be an interpolation&quot;</li>
+            <li>Nolland (NIGTC) — the addition makes the iterative sense of the clause explicit</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-2" href="#ref-2" title="Back to text">telesēte</a>
+        The verb means to finish or bring to an end, and its object is the cities. Readings divide on what is finished. Some take it as completing the mission to the cities. Others take it as passing through them in flight, so that places of refuge never run out. One defence of the first reading finds an ellipsis, with the mission as the unstated object. τέλος is an end that is also a completion: the finish of a thing, its outcome, and its goal. English end holds both senses. At Romans 10:4 readers divide over whether the Anointed is the termination of the law or its goal. In three verses τέλος means a toll or customs duty, the source of the word for tax collector, and there the translation prints toll.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> finished, completed, fulfilled</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Luz (Hermeneia) — &quot;It is not the towns of Israel that will be &#x27;completed,&#x27; but the mission to them&quot;, an ellipsis of a noun supplied from context</li>
+            <li>Kümmel, cited in Luz (Hermeneia) — the verb cannot mean coming to an end with the towns, so the two halves of the verse do not fit</li>
+            <li>Beasley-Murray (<i>Jesus and the Kingdom of God</i>) — reports Bauer&#x27;s &quot;finish (going through) the cities&quot;, and Bonnard&#x27;s misgiving whether the verb can mean completing evangelization</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>) — after Ephrem, the disciples will not exhaust the places of refuge</li>
+            <li>Delling (<i>Theological Dictionary of the New Testament</i>) — the persecuted in flight will not have finished the list of cities, whether the verb refers to flight or to mission, and the point is the promise to the afflicted</li>
+            <li>Zumstein (<i>La condition du croyant dans l&#x27;évangile selon Matthieu</i>) — &quot;venir à bout, terminer&quot;, the hostility lasting to the end of the present order</li>
+            <li>Frankemölle (<i>Jahwebund und Kirche Christi</i>) — weighs both, the flight reading leaving the link with the mission of 10:5-6 only indirect</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-3" href="#ref-3" title="Back to text">tou</a>
+        One critical edition omits the article before Ἰσραήλ. The other critical editions, the Byzantine text and the Textus Receptus print it. The phrase reads &quot;of Israel&quot; either way.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>SBL Greek New Testament</i> — prints τοῦ with Westcott and Hort and the Byzantine text, against Tregelles</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — records the article in every edition it collates but Tregelles</li>
+            <li>Tregelles — omits the article</li>
+            <li>Robinson and Pierpont — the Byzantine text, printing the article</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-4" href="#ref-4" title="Back to text">an</a>
+        Codex Sinaiticus before correction, Codex Vaticanus and a few other witnesses lack ἄν after ἕως, and one critical edition follows them. Both forms occur in the New Testament with the subjunctive, and the meaning &quot;until&quot; is unchanged. One view holds that ἄν came in from verse 11.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>SBL Greek New Testament</i> — prints ἄν with Tregelles and the Byzantine text, against Westcott and Hort</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — records ἄν in every edition it collates but Westcott and Hort</li>
+            <li>Westcott and Hort — omit ἄν</li>
+            <li>Robinson and Pierpont — the Byzantine text, printing ἄν</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — &quot;[i]mpossible to judge on internal grounds&quot;, citing Weiss for ἄν added from verse 11</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-5" href="#ref-5" title="Back to text">huios tou anthrōpou</a>
+        The phrase draws on the figure &quot;like a son of man&quot; in Daniel 7:13. It is read here as Jesus himself, though some doubt that an end-time figure is meant at all. Readings differ on whether the coming is to earth or in heaven. Readings of the saying&#x27;s origin run from Jesus himself, through an early Christian prophet, to Matthew&#x27;s own composition.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>The Jewish Annotated New Testament</i> and France (NICNT) — the coming of Daniel 7:13, for the annotation the final judgment</li>
+            <li>Harrington (Sacra Pagina) — &quot;[f]or Matthew the &#x27;Son of Man&#x27; must have been Jesus&quot;, though some interpreters doubt that an eschatological figure is meant</li>
+            <li>Albright and Mann (Anchor) — render the title &quot;The Man&quot;</li>
+            <li>Colpe (<i>Theological Dictionary of the New Testament</i>) — whether the coming is to earth or in heaven &quot;is not clear&quot; though heaven may be assumed, and only an authentic saying of Jesus could have survived its non-fulfilment</li>
+            <li>Dalman (<i>The Words of Jesus</i>) — the instructions containing this verse belong after Peter&#x27;s confession, on account of the verse and because they presuppose throughout Jesus&#x27; separation from the disciples</li>
+            <li>Wright (<i>Jesus and the Victory of God</i>) — Danielic language of vindication rather than a return to earth</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — an oracle of an early Christian prophet received as a saying of Jesus</li>
+            <li>Bultmann (<i>Die Geschichte der synoptischen Tradition</i>) — a Christian prophecy from the time of the mission</li>
+            <li>Funk, Hoover and the Jesus Seminar (<i>The Five Gospels</i>) — Matthew&#x27;s own composition, with no parallel</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">elthēi</a>
+        Readings divide on what event the coming names. The candidates are the return at the end of the age, the resurrection and exaltation, an enthronement drawn from Daniel 7:13 and worked out in phases, the fall of Jerusalem in 70, the gift of the Spirit, and Jesus rejoining the Twelve during their mission. Those who read the end of the age divide again on whether the saying set a date that passed.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> come, went, arrived</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) and Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the parousia, Davies and Allison holding &quot;10.23 most likely refers to the parousia&quot;, with no failed prophecy since Matthew never reports the mission&#x27;s end</li>
+            <li>Turner (BECNT), Beare (<i>The Gospel According to Matthew</i>), Harrington (Sacra Pagina) and Delling (<i>Theological Dictionary of the New Testament</i>) — the parousia</li>
+            <li>Schweitzer (<i>The Quest of the Historical Jesus</i>), cited in Beasley-Murray (<i>Jesus and the Kingdom of God</i>) — a parousia expected before the Twelve finished their circuit, its failure the first postponement</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — an expectation of nearness that proved a chronological mistake and served Matthew&#x27;s church as encouragement to mission</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — an end not long delayed, within perhaps forty or fifty years</li>
+            <li>Hagner (WBC), Carson (EBC), Lagrange (<i>Évangile selon Saint Matthieu</i>) and the <i>Ignatius Bible</i> — the fall of Jerusalem in 70, which Hagner calls typologically related to the final judgment</li>
+            <li>Feuillet, cited in Davies and Allison (ICC) — the destruction of Jerusalem as the realization of the prophecy</li>
+            <li>Albright and Mann (Anchor) and Morris (Pillar) — the exaltation in passion and resurrection, for Morris, with a &quot;perhaps&quot;, his coming back from the dead</li>
+            <li>France (NICNT) — enthronement language from Daniel 7, worked out in successive phases through history</li>
+            <li>Wright (<i>Jesus and the Victory of God</i>) — vindication, with Schweitzer&#x27;s reading of the saying &quot;completely mistaken&quot;</li>
+            <li>Chrysostom (<i>Homilies on Matthew</i>), cited in <i>Orthodox Study Bible</i> — Christ rejoining the disciples before they could visit all the cities</li>
+            <li>Calvin (<i>Commentary on a Harmony of the Evangelists</i>), cited in Turner (BECNT) — the fall of Jerusalem reading rather forced, and the coming as the Spirit&#x27;s comfort to believers in distress</li>
+            <li>Beasley-Murray (<i>Jesus and the Kingdom of God</i>) and Oepke (<i>Theological Dictionary of the New Testament</i>) — against Schweitzer, the material belongs to a later setting than the first mission</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="22.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="24.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

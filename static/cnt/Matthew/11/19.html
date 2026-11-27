@@ -1,0 +1,427 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 11:19</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="" selected>11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–30</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="" selected>19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">ἦλθεν ὁ υἱὸς τοῦ ἀνθρώπου ἐσθίων καὶ πίνων, καὶ λέγουσιν· Ἰδοὺ ἄνθρωπος φάγος καὶ <a class="greek-word crux" href="#note-1" data-greek="οἰνοπότης" data-translit="oinopotēs" data-gloss="drunkard" data-senses="winebibber, drunk, drunkard">οἰνοπότης</a> τελωνῶν <a class="greek-word always" href="#note-2" data-greek="φίλος" data-translit="philos" data-gloss="friend" data-senses="friend">φίλος</a> καὶ <a class="greek-word always" href="#note-3" data-greek="ἁμαρτωλῶν" data-translit="hamartōlōn" data-gloss="markmissers" data-senses="sinner, sinful">ἁμαρτωλῶν</a> καὶ <a class="greek-word always" href="#note-5" data-greek="ἐδικαιώθη" data-translit="edikaiōthē" data-gloss="berightwised" data-senses="justified, freed, vindicated">ἐδικαιώθη</a> ἡ <a class="greek-word crux" href="#note-4" data-greek="σοφία" data-translit="sophia" data-gloss="wisdom" data-senses="wisdom">σοφία</a> <a class="greek-word crux" href="#note-6" data-greek="ἀπὸ" data-translit="apo" data-gloss="from" data-senses="away, out, since">ἀπὸ</a> τῶν <a class="greek-word variant" href="#note-7" data-greek="ἔργων" data-translit="ergōn" data-gloss="works" data-senses="">ἔργων</a> αὐτῆς.</p>
+    <p class="translation">The son of the man came eating and drinking, and they say, &quot;Behold, a man, a glutton and a <a id="ref-1" class="flagword crux" href="#note-1" data-greek="οἰνοπότης" data-translit="oinopotēs" data-gloss="drunkard" data-senses="winebibber, drunk, drunkard">drunkard</a><a class="note-ref" href="#note-1">a</a>, <a id="ref-2" class="flagword always" href="#note-2" data-greek="φίλος" data-translit="philos" data-gloss="friend" data-senses="friend">friend</a><a class="note-ref" href="#note-2">b</a> of tax collectors and <a id="ref-3" class="flagword always" href="#note-3" data-greek="ἁμαρτωλῶν" data-translit="hamartōlōn" data-gloss="markmissers" data-senses="sinner, sinful">markmissers</a><a class="note-ref" href="#note-3">c</a>.&quot; And the <a id="ref-4" class="flagword crux" href="#note-4" data-greek="σοφία" data-translit="sophia" data-gloss="wisdom" data-senses="wisdom">wisdom</a><a class="note-ref" href="#note-4">d</a> was <a id="ref-5" class="flagword always" href="#note-5" data-greek="ἐδικαιώθη" data-translit="edikaiōthē" data-gloss="berightwised" data-senses="justified, freed, vindicated">berightwised</a><a class="note-ref" href="#note-5">e</a> <a id="ref-6" class="flagword crux" href="#note-6" data-greek="ἀπὸ" data-translit="apo" data-gloss="from" data-senses="away, out, since">from</a><a class="note-ref" href="#note-6">f</a> her <a id="ref-7" class="flagword variant" href="#note-7" data-greek="ἔργων" data-translit="ergōn" data-gloss="works" data-senses="">works</a><a class="note-ref" href="#note-7">g</a>.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">oinopotēs</a>
+        Many commentators hear in φάγος καὶ οἰνοπότης the rebellious son of Deuteronomy 21:20, whom the law sentences to stoning. The Septuagint renders that verse in different words. οἰνοπότης appears in the Septuagint at Proverbs 23:20, in a warning against wine and gluttony. Others deny the echo on the ground of the wording. Some place it in the Hebrew phrase of Deuteronomy, behind the Greek of the charge.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> winebibber, drunk, drunkard</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Jeremias (<i>The Parables of Jesus</i>) — the charge &quot;is derived from Deut. 21.20&quot; and brands Jesus a rebellious son who deserved stoning</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) and Mitch and Sri (CCSS) — the phrase draws on Deuteronomy 21:20</li>
+            <li>Nolland (NIGTC) — the critics exaggerate Jesus&#x27; table fellowship into gross excess, perhaps that of the rebellious son</li>
+            <li>France (NICNT) — a possible deliberate echo, the view of many commentators</li>
+            <li>Luz (Hermeneia) — notes the word at Proverbs 23:20 and doubts the echo, since &quot;[t]he formulation is too different&quot;</li>
+            <li>Fitzmyer (<i>The Gospel According to Luke</i>) — the Q phrase scarcely reflects the Septuagint&#x27;s wording of Deuteronomy 21:20</li>
+            <li>Gundry (<i>The Use of the Old Testament in St. Matthew&#x27;s Gospel</i>) — Matthew and Luke follow the Targums&#x27; rendering of the Hebrew, not the Septuagint</li>
+            <li>Meier (<i>A Marginal Jew</i>) — the Septuagint&#x27;s wording does not decide whether the Aramaic accusation carried the echo, though he holds the allusion uncertain</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">philos</a>
+        Greek has four words English renders as love. The New Testament uses two, ἀγάπη (here charity / cherish) and the φιλ- words (here friend). Whether they differ in the New Testament is disputed: John 21:15-17 alternates them, and some read a deliberate step down while others see stylistic variation, since John also uses both of the Father&#x27;s regard for the Son (3:35, 5:20). στοργή, family affection, appears only in two compounds, and ἔρως not at all.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> friend</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses the verb with an infinitive as being accustomed or liking to, and cites Matthew 6:5</li>
+            <li>Louw and Nida (<i>Greek-English Lexicon of the New Testament Based on Semantic Domains</i>) — &quot;to like to, to love to&quot;</li>
+            <li>Davies and Allison (ICC) — a construction with the infinitive found only here in the New Testament</li>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — lists the verb among those taking only the infinitive</li>
+            <li>Spicq (<i>Agape in the New Testament</i>) — treats the verse together with 23:6</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-3" href="#ref-3" title="Back to text">hamartōlōn</a>
+        The root sense is a missing of the mark, the failure of a thrown spear or arrow to hit its target. Classical usage extends this to any fault, failure, or error of judgment, then narrows in philosophical and religious writing to guilt or moral sin.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> sinner, sinful</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — three senses, an act of wrongdoing, &quot;a state of being sinful, sinfulness&quot; prominent in John, and &quot;a destructive evil power&quot; in Paul</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — the proper sense is &quot;a missing the mark&quot;, the New Testament use always ethical, and the word &quot;personified as a ruling principle&quot; in Romans</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — the classical entry leads with &quot;a failure, fault&quot; and an &quot;error of judgement&quot;, and reaches &quot;guilt, sin&quot; only &quot;in Philos. and Religion&quot;</li>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — derives the noun from the verb and glosses that verb &quot;properly, to miss the mark (and so not share in the prize)&quot;</li>
+            <li>Fitzmyer (Anchor) — the verb &quot;retains in Paul&#x27;s writings its basic meaning&quot; of missing the mark, failing to attain a moral goal or standard</li>
+            <li>Moo (NICNT) — reads Paul as personifying sin throughout Romans 5:12 to 8:13, so that acts of sin constitute a principle &quot;so pervasive and dominant that the person&#x27;s destiny is determined by those actions&quot;</li>
+            <li>Grundmann, cited in Jewett (Hermeneia) — &quot;For Paul sin does not consist only in the individual act. Sin is for him a state which embraces all humanity&quot;</li>
+            <li>Röhser, cited in Jewett (Hermeneia) — prefers to speak of personification in Paul, but finds no indication of it in Romans 3:9 or its context</li>
+            <li>Moo (NICNT) — takes the prepositional phrase at Romans 8:3 as &quot;sin offering&quot;, a sense the phrase frequently has in the Septuagint</li>
+            <li><i>Septuagint</i> — at Leviticus 4:24 the offering itself is named ἁμαρτία, the cultic use standing behind those alternative renderings</li>
+            <li>ESV and NIV — both footnote that cultic sense where their text prints &quot;sin&quot;, the ESV &quot;Or and as a sin offering&quot; at Romans 8:3 and the NIV &quot;Or be a sin offering&quot; at 2 Corinthians 5:21</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">sophia</a>
+        Wisdom is personified here, in the line of Proverbs 8 and Sirach 24. Her works recall the works of the Christ in 11:2. Commentators divide three ways. Some hold that Matthew identifies Jesus with Wisdom. Others see John and Jesus as her envoys, since the passage pairs them. Others take wisdom as God&#x27;s saving plan, vindicated by events.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> wisdom</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) — &quot;In 11.19 Matthew identified Jesus with Wisdom&quot;</li>
+            <li>Suggs (<i>Wisdom, Christology, and Law in Matthew&#x27;s Gospel</i>) and Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — Matthew&#x27;s &quot;works&quot; ties Wisdom to the deeds of the Christ and equates Jesus with her</li>
+            <li>Schüssler Fiorenza (<i>In Memory of Her</i>) and Stendahl (<i>The School of St. Matthew and Its Use of the Old Testament</i>) — Matthew identifies Jesus with Wisdom</li>
+            <li>Luz (Hermeneia) — an indirect identification, which Matthew presupposes and does not argue</li>
+            <li>Nolland (NIGTC) — the Wisdom-incarnate reading &quot;is surely wrong,&quot; and John and Jesus are her envoys</li>
+            <li>France (NICNT) — the identification is too extravagant here, where John is as much in focus as Jesus, though 11:28-30 echoes personified Wisdom</li>
+            <li>Harrington (Sacra Pagina) — the identification holds at 11:25-30 but is less convincing at this verse</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) and Jülicher (<i>Die Gleichnisreden Jesu</i>) — wisdom is God&#x27;s saving design and is not here Jesus himself</li>
+            <li>Dodd (<i>The Parables of the Kingdom</i>) — the meaning may be that the facts of the present situation demonstrate the wisdom and righteousness of God</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-5" href="#ref-5" title="Back to text">edikaiōthē</a>
+        δικαιοσύνη, δίκαιος, and δικαιόω range in sense from personal moral righteousness to covenantal or forensic justice. Translators and commentators divide over which sense a given occurrence carries. No single English word covers that full range.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> justified, freed, vindicated</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>Strong&#x27;s Greek Dictionary</i> — glosses δίκαιος &quot;equitable (in character or act),&quot; δικαιοσύνη &quot;equity... specially (Christian) justification,&quot; spanning both senses</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — a two-tier entry, a broad sense &quot;conformity to the Divine will in purpose, thought and action&quot; and a narrower sense &quot;justice&quot;</li>
+            <li>Przybylski (<i>Righteousness in Matthew and His World of Thought</i>) — argues Matthew&#x27;s usage is uniformly ethical, &quot;proper conduct before God,&quot; against reading it as God&#x27;s gift</li>
+            <li>Hagner (WBC) — an opposing view, that some occurrences (5:6, possibly 6:33) concern eschatological &quot;justice&quot; or God&#x27;s saving activity rather than ethical performance, explicitly against Przybylski</li>
+            <li>Davies and Allison (ICC) — favors the &quot;conduct&quot; reading at 5:10, listing allied scholars (Barth, Fenton, Gundry, Luz, Przybylski, Strecker, Reumann, Ziesler) against dissenter Giesen</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">apo</a>
+        With the passive ἐδικαιώθη the preposition is read by most as agent, close to ὑπό, &quot;by.&quot; Others read it as cause, &quot;on account of.&quot; A third reading takes it as &quot;over against,&quot; from an Aramaic phrase, and that sense would require &quot;children&quot; as the noun. A fourth reads separation, with wisdom justified away from her works.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> away, out, since</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Meier (<i>A Marginal Jew</i>) — on the reading with &quot;children,&quot; most commentators take ἀπό to mean ὑπό, which is the likeliest solution</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>) — with ἔργων the preposition is &quot;presque dans le sens de ὑπό&quot;</li>
+            <li>Alford (<i>The Greek Testament</i>) — not quite the same as ὑπό, but marking those at whose hands the justification comes</li>
+            <li>Schrenk (<i>Theological Dictionary of the New Testament</i>) — with ἔργων it means &quot;on account of,&quot; and with τέκνων it has the force of ὑπό</li>
+            <li>Davies and Allison (ICC) — instrumental or causal, and if the sense were &quot;over against,&quot; &quot;one would have to accept &#x27;children&#x27; as the original reading&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — the sense &quot;over against&quot; would require &quot;children&quot;</li>
+            <li>Ewald (<i>Die drei ersten Evangelien und die Apostelgeschichte</i>) — denies the force of ὑπό, and has wisdom vindicated on the part of her children</li>
+            <li>Barth (&quot;Die Rechtfertigung der Weisheit Mt 11:19,&quot; TSK) and Gathercole (&quot;The Justification of Wisdom (Matt 11.19b/Luke 7.35),&quot; NTS), cited in Willker (<i>A Textual Commentary on the Greek Gospels</i>) — a separation, wisdom justified away from her works</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) — rejects a sense of release from something and reads wisdom shown and acknowledged as righteous</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-7" title="Back to text">g</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-7" href="#ref-7" title="Back to text">ergōn</a>
+        Critical editions read ἔργων, &quot;works.&quot; The Byzantine tradition and the Textus Receptus read τέκνων, &quot;children,&quot; the wording of Luke 7:35. &quot;Works&quot; stands in Sinaiticus, the first hand of Vaticanus and Washingtonianus. &quot;Children&quot; stands in a corrector of Vaticanus, in Ephraemi, Bezae, the majority of later manuscripts and the Latin. Many judge &quot;children&quot; a harmonization to Luke. Others hold it original at Matthew. Six versions of seventeen print &quot;children.&quot;<a class="endnote-back" href="#ref-7" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — rates ἔργων {B} and traces τέκνων to &quot;scribal harmonization with the Lukan parallel&quot;</li>
+            <li>Lagrange (<i>Évangile selon Saint Matthieu</i>), Hill (<i>The Gospel of Matthew</i>) and Davies and Allison (ICC) — &quot;children&quot; is assimilation to Luke, and Lagrange adds an inclusio with the works of 11:2</li>
+            <li>Luz (Hermeneia) — counts ἔργων among Matthew&#x27;s own changes to the saying</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — &quot;It is strange that the support for ἔργων is quite slim,&quot; and rates the choice indecisive</li>
+            <li>Suggs (<i>Wisdom, Christology, and Law in Matthew&#x27;s Gospel</i>) — Luke&#x27;s &quot;children&quot; is the earlier wording, and Matthew&#x27;s &quot;works&quot; the substitution</li>
+            <li>Jülicher (<i>Die Gleichnisreden Jesu</i>) and Ewald (<i>Die drei ersten Evangelien und die Apostelgeschichte</i>) — &quot;children&quot; is original at Matthew too</li>
+            <li>Alford (<i>The Greek Testament</i>) — prints τέκνων</li>
+            <li><i>Orthodox Study Bible</i>, King James Version, Tyndale, Douay-Rheims, the Latin Vulgate and Luther — print &quot;children&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="18.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="20.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

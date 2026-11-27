@@ -152,6 +152,10 @@
 .flagword.always:hover { background: var(--rubric-soft); }
 .flagword.crux:hover    { background: var(--gold-soft); }
 .flagword.variant:hover { background: var(--slate-soft); }
+/* The pronoun object of a separable gloss (`chose <span class="obj">you</span> out`)
+   sits inside the same underline and hover tint -- one continuous highlight over the
+   whole phrase -- but muted, so a reader can see it is prose and not gloss. */
+.flagword .obj { opacity: 0.55; }
 /* Same treatment applied to the Greek line's own corresponding words,
    so a reader can see which Greek word underlies which English one. */
 .greek-word {

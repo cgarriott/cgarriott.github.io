@@ -1,0 +1,373 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 15:31</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="" selected>15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–39</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="" selected>31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">ὥστε <a class="greek-word variant" href="#note-1" data-greek="τὸν" data-translit="ton" data-gloss="the" data-senses="">τὸν</a> ὄχλον θαυμάσαι βλέποντας κωφοὺς λαλοῦντας <a class="greek-word variant" href="#note-2" data-greek="κυλλοὺς" data-translit="kullous" data-gloss="maimed" data-senses="">κυλλοὺς</a> <a class="greek-word variant" href="#note-3" data-greek="ὑγιεῖς" data-translit="hugieis" data-gloss="whole" data-senses="">ὑγιεῖς</a> καὶ χωλοὺς περιπατοῦντας καὶ τυφλοὺς βλέποντας· καὶ ἐδόξασαν τὸν <a class="greek-word crux" href="#note-4" data-greek="θεὸν Ἰσραήλ" data-translit="theon Israēl" data-gloss="theon Israēl" data-senses="">θεὸν Ἰσραήλ</a></p>
+    <p class="translation">so that <a id="ref-1" class="flagword variant" href="#note-1" data-greek="τὸν" data-translit="ton" data-gloss="the" data-senses="">the</a><a class="note-ref" href="#note-1">a</a> crowd marveled, seeing deaf speaking, <a id="ref-2" class="flagword variant" href="#note-2" data-greek="κυλλοὺς" data-translit="kullous" data-gloss="maimed" data-senses="">maimed</a><a class="note-ref" href="#note-2">b</a> <a id="ref-3" class="flagword variant" href="#note-3" data-greek="ὑγιεῖς" data-translit="hugieis" data-gloss="whole" data-senses="">whole</a><a class="note-ref" href="#note-3">c</a>, and lame walking and blind seeing; and they glorified the <a id="ref-4" class="flagword crux" href="#note-4" data-greek="θεὸν Ἰσραήλ" data-translit="theon Israēl" data-gloss="theon Israēl" data-senses="">theon Israēl</a><a class="note-ref" href="#note-4">d</a>.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-1" href="#ref-1" title="Back to text">ton</a>
+        The critical editions read the singular τὸν ὄχλον, &quot;the crowd.&quot; The Byzantine tradition, the Textus Receptus and one critical edition read the plural τοὺς ὄχλους, &quot;the crowds,&quot; which Vaticanus also supports. Some commentators hold that the plural may be original, doubting that Matthew would write the singular in a passage not taken from Mark. Others take it as a scribe&#x27;s move toward consistency with the &quot;many crowds&quot; of the verse before. Three versions of seventeen print a plural.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li><i>SBL Greek New Testament</i> — prints τὸν ὄχλον with Westcott and Hort, against τοὺς ὄχλους in Tregelles and the Byzantine text</li>
+            <li>Allen (ICC) — &quot;It is very improbable that Mt. in this non-Marcan passage would have the singular&quot;</li>
+            <li>Davies and Allison (ICC) — the plural of Vaticanus and the majority text &quot;might be original,&quot; citing Allen</li>
+            <li>Nolland (NIGTC) — the plural is a change &quot;for greater consistency&quot;</li>
+            <li>Hagner (WBC) — the plural keeps in line with verse 30</li>
+            <li>Alford (<i>The Greek Testament</i>) — the received plural is perhaps conformed to the plural crowds before it and the participle after it</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — sets this verse among Matthew&#x27;s crowd variants, where scribes both pluralize and singularize</li>
+            <li>RNJB, Douay-Rheims and Vulgate — print the plural</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-2" href="#ref-2" title="Back to text">kullous</a>
+        The pair κυλλοὺς ὑγιεῖς, &quot;maimed whole,&quot; is missing from Sinaiticus, family 1, most of the Latin and the Old Syriac, and one critical edition omits it. Commentators divide on its origin. Some think it dropped by accident, or as redundant beside &quot;the lame walking.&quot; Others think it added to match the four groups of verse 30. Two versions of seventeen leave it out.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — omission is more likely, &quot;perhaps because it seemed superfluous to say that the crippled became well and that the lame were walking&quot;</li>
+            <li>Nolland (NIGTC) — since verse 31 otherwise repeats the set from verse 30, &quot;this is an accidental loss&quot;</li>
+            <li>Hagner (WBC) — &quot;more probably the phrase was added to make the list of those cured more nearly parallel&quot; with verse 30, though the breadth of its witnesses favors keeping it</li>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — the words may complete verse 30&#x27;s list or may have been lost by a scribe&#x27;s eye skipping, and he judges the case undecided</li>
+            <li>Jerome (<i>Commentary on Matthew</i>), cited in Alford (<i>The Greek Testament</i>) — his text says nothing of the κυλλοί being healed, and he explains the silence by the lack of an opposite term</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — notes that Westcott and Hort omit the word here</li>
+            <li><i>SBL Greek New Testament</i> — prints the pair with Tregelles and the Byzantine text, against Westcott and Hort</li>
+            <li>Vulgate and Douay-Rheims — omit the pair</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word variant" id="note-3" href="#ref-3" title="Back to text">hugieis</a>
+        ὑγιεῖς, &quot;whole,&quot; stands or falls with κυλλούς before it. It is the one adjective in a run of participles, &quot;speaking,&quot; &quot;walking,&quot; &quot;seeing.&quot; Elsewhere in Matthew it occurs only at 12:13, of a withered hand restored. Versions print &quot;whole,&quot; &quot;made whole,&quot; &quot;restored,&quot; &quot;healthy&quot; or &quot;made well.&quot;<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — the adjective stands out against the participles, but whether that marks the phrase as secondary or explains its omission is hard to say</li>
+            <li>Metzger (<i>A Textual Commentary on the Greek New Testament</i>) — the pair was more likely omitted than added</li>
+            <li>Nolland (NIGTC) — asks whether Matthew looks back to 12:13, &quot;the only other place where ὑγιές (&#x27;whole&#x27;) of 15:31 occurs&quot;</li>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — physically well or sound, of persons here and of a limb at 12:13</li>
+            <li>NRSVue, KJV and RNJB — print &quot;whole&quot;</li>
+            <li>HCSB and <i>MacArthur Study Bible</i> — print &quot;restored&quot;</li>
+            <li>ESV and NET — print &quot;healthy&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-4" href="#ref-4" title="Back to text">theon Israēl</a>
+        The title stands only here in Matthew. Elsewhere in the New Testament it appears at Luke 1:68 and, in a longer form, at Acts 13:17. Commentators divide on what it says about the crowd. One side reads a Gentile acclamation, since Jews would say &quot;God.&quot; The other reads covenant language from Israel&#x27;s psalms and prayers, and a Jewish crowd. One reader who holds the crowd Jewish still finds Gentile symbolism in the feeding that follows.<a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>France (NICNT) — a Gentile crowd, and he is &quot;unmoved by the current fashion&quot; that denies any Gentile element in the passage</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — &quot;Those who saw were Gentiles,&quot; since they glorified &quot;the God of Israel&quot;</li>
+            <li>Harrington (Sacra Pagina), Morris (Pillar) and Hill (<i>The Gospel of Matthew</i>) — the phrase suggests that the speakers were Gentiles</li>
+            <li>Weiss (<i>Die Schriften des Neuen Testaments</i>) — only of Gentiles does it make sense to say that they praised the God of Israel</li>
+            <li>NIV — the phrase &quot;Makes more sense if it describes a Gentile, rather than a Jewish, response&quot;</li>
+            <li>Cousland (&quot;The Feeding of the Four Thousand Gentiles in Matthew? Matthew 15:29-39 as a Test Case,&quot; NovT) — the title is Israel&#x27;s own usage, so &quot;the multitudes in the first gospel were Jewish and not gentile&quot;</li>
+            <li>Nolland (NIGTC) — follows Cousland in reading &quot;an internal Jewish usage evoking salvation history&quot;</li>
+            <li>Davies and Allison (ICC) — the title &quot;is most commonly found in the biblical tradition as an acclamation on the lips of Jews&quot;</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>), Meier (<i>Matthew</i>) and Trilling (<i>Das wahre Israel</i>) — biblical language that does not mark the crowd as Gentile</li>
+            <li>Keener (<i>A Commentary on the Gospel of Matthew</i>) and Donaldson (<i>Jesus on the Mountain</i>) — the crowd is Jewish, and for Keener a Gentile crowd is &quot;highly improbable&quot;</li>
+            <li>Turner (BECNT) — the phrase suits Gentiles but is also common in Israel&#x27;s worship, and there is &quot;considerable doubt that this was a miracle for Gentiles&quot;</li>
+            <li>Hagner (WBC) — &quot;it cannot be insisted that this language must come from Gentiles,&quot; though he holds that the seven baskets may well symbolize provision for the Gentiles</li>
+            <li>Alford (<i>The Greek Testament</i>) — the title perhaps voices the disciples&#x27; joy at this abundance beside the Gentile woman&#x27;s hard-won help</li>
+            <li>Gutbrod (<i>Theological Dictionary of the New Testament</i>) — the emphasis falls on &quot;the God who has chosen Israel&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="30.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="32.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

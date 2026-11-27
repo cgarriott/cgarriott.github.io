@@ -1,0 +1,374 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 27:3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="../12/index.html">12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="" selected>27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–66</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="" selected>3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+            <option value="40.html">40</option>
+            <option value="41.html">41</option>
+            <option value="42.html">42</option>
+            <option value="43.html">43</option>
+            <option value="44.html">44</option>
+            <option value="45.html">45</option>
+            <option value="46.html">46</option>
+            <option value="47.html">47</option>
+            <option value="48.html">48</option>
+            <option value="49.html">49</option>
+            <option value="50.html">50</option>
+            <option value="51.html">51</option>
+            <option value="52.html">52</option>
+            <option value="53.html">53</option>
+            <option value="54.html">54</option>
+            <option value="55.html">55</option>
+            <option value="56.html">56</option>
+            <option value="57.html">57</option>
+            <option value="58.html">58</option>
+            <option value="59.html">59</option>
+            <option value="60.html">60</option>
+            <option value="61.html">61</option>
+            <option value="62.html">62</option>
+            <option value="63.html">63</option>
+            <option value="64.html">64</option>
+            <option value="65.html">65</option>
+            <option value="66.html">66</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">Τότε ἰδὼν Ἰούδας ὁ <a class="greek-word always" href="#note-1" data-greek="παραδιδοὺς" data-translit="paradidous" data-gloss="giving over" data-senses="betray, delivered, delivered up">παραδιδοὺς</a> αὐτὸν ὅτι <a class="greek-word crux" href="#note-2" data-greek="κατεκρίθη" data-translit="katekrithē" data-gloss="doomed" data-senses="condemned, damned">κατεκρίθη</a> <a class="greek-word crux" href="#note-3" data-greek="μεταμεληθεὶς" data-translit="metamelētheis" data-gloss="rued" data-senses="regretted, change his mind, repented">μεταμεληθεὶς</a> ἔστρεψεν τὰ τριάκοντα ἀργύρια τοῖς ἀρχιερεῦσιν καὶ πρεσβυτέροις</p>
+    <p class="translation">Then Judas, the one <a id="ref-1" class="flagword always" href="#note-1" data-greek="παραδιδοὺς" data-translit="paradidous" data-gloss="giving over" data-senses="betray, delivered, delivered up">giving <span class="obj">him</span> over</a><a class="note-ref" href="#note-1">a</a>, having seen that he was <a id="ref-2" class="flagword crux" href="#note-2" data-greek="κατεκρίθη" data-translit="katekrithē" data-gloss="doomed" data-senses="condemned, damned">doomed</a><a class="note-ref" href="#note-2">b</a>, having <a id="ref-3" class="flagword crux" href="#note-3" data-greek="μεταμεληθεὶς" data-translit="metamelētheis" data-gloss="rued" data-senses="regretted, change his mind, repented">rued</a><a class="note-ref" href="#note-3">c</a>, turned the thirty silver pieces to the archpriests and elders.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-1" href="#ref-1" title="Back to text">paradidous</a>
+        The manuscripts divide between the present participle παραδιδούς (the one giving him over) and the aorist παραδούς (the one who gave him over). Codex Sinaiticus, Alexandrinus and the majority carry the present. Codex Vaticanus and a few allies carry the aorist. The present matches the three uses of the title in chapter 26. The aorist matches the participle ἰδών before it and Judas&#x27;s own παραδούς in the next verse. One Greek verb covers handing something over, delivering a person up to the authorities, betraying, entrusting, risking, and handing on a teaching to those who come after. It is the ordinary verb give with a prefix on it, and English cannot say it without choosing a particle -- hand over, hand on, give up, deliver up -- where each choice decides the sense. CNT prints it as give over, keeping the plain give visible inside it, since over says only that the thing changed hands; the noun is giving-over. The cost of doing otherwise is visible at 1 Corinthians 11:23, where Paul uses the word twice in one sentence -- what he gave over to the Corinthians, and the night on which the kurios was given over -- and where every English translation splits it into two unrelated words, so that a reader cannot see that the word used of Judas is the word used of passing on what was received. And at Matthew 26:15 the price of the betrayal is set with the two verbs side by side: what will you give me, and I will give him over.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> betray, delivered, delivered up</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Willker (<i>A Textual Commentary on the Greek Gospels</i>) — either tense could be a scribe&#x27;s conformation to its context, and the case is &quot;Difficult!&quot; with no decision</li>
+            <li>Weiss, cited in Willker (<i>A Textual Commentary on the Greek Gospels</i>) — sees a deliberate relation between the aorist παραδούς and μεταμεληθείς</li>
+            <li><i>Translators Amalgamated Greek New Testament</i> — gives the aorist as the reading of the Tyndale House and Westcott and Hort texts</li>
+            <li><i>SBL Greek New Testament</i> — prints the present with the Robinson-Pierpont text, against the aorist of Westcott and Hort</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-2" href="#ref-2" title="Back to text">katekrithē</a>
+        The aorist passive reports the condemnation as complete, in the narrator&#x27;s voice, before Pilate has heard the case (27:11-26). One reading takes the clause as evidence that the council had passed a formal sentence. Others find the scene hard to place, since the chief priests and elders have just led Jesus to Pilate (27:2) yet receive Judas as if still in session or in the temple.<a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> condemned, damned</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Sherwin-White (<i>Roman Society and Roman Law in the New Testament</i>) — against the view that the council passed no capital sentence, points to &quot;the significant words&quot; that open the Judas story, with Judas &quot;seeing that Jesus was condemned&quot;</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — the story seems to presuppose the high priests &quot;still in session or within the Temple area,&quot; though verse 2 puts them at Pilate&#x27;s residence</li>
+            <li>McNeile (<i>The Gospel According to St. Matthew</i>), cited in Boring (<i>The New Interpreter&#x27;s Bible</i>) — Judas appears while the council is still in session</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — verse 5 seems to set the scene later and in the temple court, which marks the material as not reportive</li>
+            <li>Michel (<i>Theological Dictionary of the New Testament</i>) — paraphrases the clause with Jesus as the one condemned</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-3" href="#ref-3" title="Back to text">metamelētheis</a>
+        The verb is not μετανοέω, the word for repentance in the preaching of John and Jesus (3:2, 4:17). Its other uses in the Gospel are at 21:29 and 21:32, in the parable of the two sons and its application. Readings divide between regret and repentance. The Latin has &quot;pœnitentia ductus,&quot; &quot;led by repentance.&quot; Metamelomai is a change of care, not a change of mind -- to regret something, to relent, to go back on it. Greek keeps it distinct from metanoeo, and the New Testament uses the two of different people: Judas metamelomai after handing Jesus over (Matthew 27:3), and John and Jesus both preach metanoeo (Matthew 3:2, 4:17). English has one word for both, &quot;repent,&quot; and Latin had one word too, so the distinction Matthew is making disappears in translation and takes a real question with it. The same word is used of God swearing an oath he will not go back on (Hebrews 7:21) and of gifts he does not take back (Romans 11:29, where most versions read &quot;irrevocable&quot; for what the Greek says is &quot;unrued&quot;).<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> regretted, change his mind, repented</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — files this verse under regret &quot;in the sense that one wishes it could be undone,&quot; and says 21:29, 32 probably fit better under a change of mind</li>
+            <li>Michel (<i>Theological Dictionary of the New Testament</i>) — &quot;The reference here is to remorse, not repentance&quot;</li>
+            <li>Harrington (Sacra Pagina) — the word is not the usual term for repentance, and it puts Judas in a different category from Peter at 26:75</li>
+            <li>Whelan (&quot;Suicide in the Ancient World: A Re-Examination of Matthew 27:3-10,&quot; <i>Laval théologique et philosophique</i>) — Matthew &quot;uses not the usual word for repentance&quot; here, and Judas and Peter both &quot;feel sorrow or regret&quot; for their actions</li>
+            <li>Morris (Pillar) — the verbs are often hard to tell apart, and the hanging rather than the verb shows Judas &quot;remorseful rather than repentant&quot;</li>
+            <li>Boring (<i>The New Interpreter&#x27;s Bible</i>) — the story echoes Esau, who sold his birthright and &quot;never found the way to true repentance&quot;</li>
+            <li><i>Orthodox Study Bible</i> and <i>MacArthur Study Bible</i> — Judas is remorseful and does not repent</li>
+            <li>NIV — notes that the verb is &quot;not the standard word for repenting&quot; and that Judas cannot undo what he has done</li>
+            <li>NRSVue, <i>Ignatius Bible</i>, <i>The Jewish Annotated New Testament</i>, KJV and Tyndale&#x27;s New Testament — print &quot;repented&quot;</li>
+            <li>Douay-Rheims — prints &quot;repenting himself&quot;</li>
+            <li>Vulgate — prints <i>pœnitentia ductus</i>, &quot;led by repentance&quot;</li>
+            <li>Hart — prints &quot;changed his heart&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="2.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="4.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>

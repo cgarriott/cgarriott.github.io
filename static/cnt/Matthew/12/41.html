@@ -1,0 +1,438 @@
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+Single-verse page template. This is THE format for one verse -- see
+../PLAN.md's "Page architecture" section: the verse is the atomic unit,
+this template is not used for multi-verse (chapter/pericope) pages, which
+get their own template later, assembled from the same per-verse data.
+
+Rendered by ../render.py, which queries build/cnt.sqlite and supplies:
+  verse_ref        -- display string, e.g. "Matthew 1:1"
+  greek_segments    -- list of {type:"text", text} or
+                        {type:"word", class, greek, translit, gloss, note}
+  translation_segments -- same shape as greek_segments, plus note_letter
+                        (the reader-facing letter label, see note_label() --
+                        ids/hrefs stay numeric via note; only the visible
+                        text uses letters, so they never look like verse
+                        numbers)
+  endnotes          -- list of {number, letter, word, class, text, sources:
+                        [{label, position}]} -- "letter" is the display
+                        label (a, b, ..., z, aa, ab, ...); "number" is
+                        still the plain int used for ids/hrefs
+  doubt_legend      -- one sentence explaining the disputed-passage mark,
+                        present ONLY on a verse carrying such a passage and
+                        ONLY on this single-verse template (render.py's
+                        build_page_context, include_doubt_legend) -- a
+                        chapter or pericope page must not repeat it under
+                        every verse
+  nav               -- {prev, next, up}: relative hrefs (same directory)
+                        for the second toggle-dock row below, or None for
+                        prev/next when there's no neighboring drafted verse
+                        to link to (see render.py's build_nav_context)
+  apparatus         -- {books, chapters, verses, verse_range}: the masthead's
+                        Book/Chapter/Verse dropdowns, each a list of {name or
+                        num, current, enabled, href} covering the FULL
+                        canonical NT structure, not just what's drafted.
+                        `verse_range` heads the verse select as "1-25", the
+                        whole chapter -- from here a real destination back out
+                        to the chapter page; from a chapter page it is instead
+                        the current entry (see render.py's build_apparatus)
+
+Do not hand-edit generated output HTML -- edit this template (or
+render.py's query logic) and regenerate instead.
+-->
+<title>CNT — Matthew 12:41</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cardo:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../../static/cnt.css">
+<link rel="stylesheet" href="../../static/reading.css">
+<!-- Runs before first paint, so a reader who chose light does not see a dark
+     flash first. It has to be inline for that reason -- an external file is
+     fetched too late. Everything else lives in static/cnt.js. -->
+<script>
+  (function () {
+    try {
+      var t = localStorage.getItem('cnt-theme');
+      if (t === 'light' || t === 'dark') { document.documentElement.setAttribute('data-theme', t); }
+    } catch (e) {}
+  })();
+</script>
+
+<div class="page">
+
+  <div class="header">
+    <div class="masthead">
+      <span><a class="masthead-home" href="../../index.html"><strong>CNT</strong> — Corey's Non-Translation</a></span>
+      <span class="masthead-tools">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Toggle light/dark theme" title="Toggle light/dark theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4"/>
+            <line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/>
+            <line x1="4" y1="12" x2="2" y2="12"/><line x1="22" y1="12" x2="20" y2="12"/>
+            <line x1="19.07" y1="4.93" x2="17.66" y2="6.34"/><line x1="6.34" y1="17.66" x2="4.93" y2="19.07"/>
+            <line x1="19.07" y1="19.07" x2="17.66" y2="17.66"/><line x1="6.34" y1="6.34" x2="4.93" y2="4.93"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 3a9 9 0 1 0 9 9 7 7 0 0 1-9-9z"/>
+          </svg>
+        </button>
+        <button id="sitemap-toggle" aria-label="Open site map" title="Site map" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </span>
+    </div>
+    <div class="legend">
+      <span class="always"><i></i><span class="legend-label"><b>Theological</b><span class="legend-desc">: always untranslated</span></span></span>
+      <span class="crux"><i></i><span class="legend-label"><b>Crux</b><span class="legend-desc">: untranslated here</span></span></span>
+      <span class="variant"><i></i><span class="legend-label"><b>Variant</b><span class="legend-desc">: editions disagree</span></span></span>
+    </div>
+  </div>
+
+  <div class="verse-block">
+    <p class="ref">
+      <span class="apparatus">
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Book" onchange="if(this.value){location.href=this.value;}">
+            <option value="" selected>Matthew</option>
+            <option value="../../Mark/1/index.html" disabled>Mark</option>
+            <option value="../../Luke/1/index.html" disabled>Luke</option>
+            <option value="../../John/1/index.html" disabled>John</option>
+            <option value="../../Acts/1/index.html" disabled>Acts</option>
+            <option value="../../Romans/1/index.html" disabled>Romans</option>
+            <option value="../../1 Corinthians/1/index.html" disabled>1 Corinthians</option>
+            <option value="../../2 Corinthians/1/index.html" disabled>2 Corinthians</option>
+            <option value="../../Galatians/1/index.html" disabled>Galatians</option>
+            <option value="../../Ephesians/1/index.html" disabled>Ephesians</option>
+            <option value="../../Philippians/1/index.html" disabled>Philippians</option>
+            <option value="../../Colossians/1/index.html" disabled>Colossians</option>
+            <option value="../../1 Thessalonians/1/index.html" disabled>1 Thessalonians</option>
+            <option value="../../2 Thessalonians/1/index.html" disabled>2 Thessalonians</option>
+            <option value="../../1 Timothy/1/index.html" disabled>1 Timothy</option>
+            <option value="../../2 Timothy/1/index.html" disabled>2 Timothy</option>
+            <option value="../../Titus/1/index.html" disabled>Titus</option>
+            <option value="../../Philemon/1/index.html" disabled>Philemon</option>
+            <option value="../../Hebrews/1/index.html" disabled>Hebrews</option>
+            <option value="../../James/1/index.html" disabled>James</option>
+            <option value="../../1 Peter/1/index.html" disabled>1 Peter</option>
+            <option value="../../2 Peter/1/index.html" disabled>2 Peter</option>
+            <option value="../../1 John/1/index.html" disabled>1 John</option>
+            <option value="../../2 John/1/index.html" disabled>2 John</option>
+            <option value="../../3 John/1/index.html" disabled>3 John</option>
+            <option value="../../Jude/1/index.html" disabled>Jude</option>
+            <option value="../../Revelation/1/index.html" disabled>Revelation</option>
+          </select>
+        </span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Chapter" onchange="if(this.value){location.href=this.value;}">
+            <option value="../1/index.html">1</option>
+            <option value="../2/index.html">2</option>
+            <option value="../3/index.html">3</option>
+            <option value="../4/index.html">4</option>
+            <option value="../5/index.html">5</option>
+            <option value="../6/index.html">6</option>
+            <option value="../7/index.html">7</option>
+            <option value="../8/index.html">8</option>
+            <option value="../9/index.html">9</option>
+            <option value="../10/index.html">10</option>
+            <option value="../11/index.html">11</option>
+            <option value="" selected>12</option>
+            <option value="../13/index.html">13</option>
+            <option value="../14/index.html">14</option>
+            <option value="../15/index.html">15</option>
+            <option value="../16/index.html">16</option>
+            <option value="../17/index.html">17</option>
+            <option value="../18/index.html">18</option>
+            <option value="../19/index.html">19</option>
+            <option value="../20/index.html">20</option>
+            <option value="../21/index.html">21</option>
+            <option value="../22/index.html">22</option>
+            <option value="../23/index.html">23</option>
+            <option value="../24/index.html">24</option>
+            <option value="../25/index.html">25</option>
+            <option value="../26/index.html">26</option>
+            <option value="../27/index.html">27</option>
+            <option value="../28/index.html">28</option>
+          </select>
+        </span>
+        <span class="apparatus-colon">:</span>
+        <span class="apparatus-select-wrap">
+          <select class="apparatus-select" aria-label="Verse" onchange="if(this.value){location.href=this.value;}">
+            <option value="index.html">1–50</option>
+            <option value="1.html">1</option>
+            <option value="2.html">2</option>
+            <option value="3.html">3</option>
+            <option value="4.html">4</option>
+            <option value="5.html">5</option>
+            <option value="6.html">6</option>
+            <option value="7.html">7</option>
+            <option value="8.html">8</option>
+            <option value="9.html">9</option>
+            <option value="10.html">10</option>
+            <option value="11.html">11</option>
+            <option value="12.html">12</option>
+            <option value="13.html">13</option>
+            <option value="14.html">14</option>
+            <option value="15.html">15</option>
+            <option value="16.html">16</option>
+            <option value="17.html">17</option>
+            <option value="18.html">18</option>
+            <option value="19.html">19</option>
+            <option value="20.html">20</option>
+            <option value="21.html">21</option>
+            <option value="22.html">22</option>
+            <option value="23.html">23</option>
+            <option value="24.html">24</option>
+            <option value="25.html">25</option>
+            <option value="26.html">26</option>
+            <option value="27.html">27</option>
+            <option value="28.html">28</option>
+            <option value="29.html">29</option>
+            <option value="30.html">30</option>
+            <option value="31.html">31</option>
+            <option value="32.html">32</option>
+            <option value="33.html">33</option>
+            <option value="34.html">34</option>
+            <option value="35.html">35</option>
+            <option value="36.html">36</option>
+            <option value="37.html">37</option>
+            <option value="38.html">38</option>
+            <option value="39.html">39</option>
+            <option value="40.html">40</option>
+            <option value="" selected>41</option>
+            <option value="42.html">42</option>
+            <option value="43.html">43</option>
+            <option value="44.html">44</option>
+            <option value="45.html">45</option>
+            <option value="46.html">46</option>
+            <option value="47.html">47</option>
+            <option value="48.html">48</option>
+            <option value="49.html">49</option>
+            <option value="50.html">50</option>
+          </select>
+        </span>
+      </span>
+    </p>
+    <p class="greek-line">ἄνδρες Νινευῖται <a class="greek-word crux" href="#note-1" data-greek="ἀναστήσονται" data-translit="anastēsontai" data-gloss="rise up" data-senses="risen up, rise, stood up">ἀναστήσονται</a> ἐν τῇ <a class="greek-word always" href="#note-2" data-greek="κρίσει" data-translit="krisei" data-gloss="deeming" data-senses="judgment, justice, condemnation">κρίσει</a> μετὰ τῆς <a class="greek-word crux" href="#note-3" data-greek="γενεᾶς" data-translit="geneas" data-gloss="kinrun" data-senses="generation, time, ages">γενεᾶς</a> ταύτης καὶ <a class="greek-word always" href="#note-4" data-greek="κατακρινοῦσιν" data-translit="katakrinousin" data-gloss="doom" data-senses="condemned, damned">κατακρινοῦσιν</a> αὐτήν· ὅτι <a class="greek-word always" href="#note-5" data-greek="μετενόησαν" data-translit="metenoēsan" data-gloss="mindturned" data-senses="repent, it, because they repented＋, repented not">μετενόησαν</a> <a class="greek-word crux" href="#note-6" data-greek="εἰς" data-translit="eis" data-gloss="into" data-senses="toward, against, among">εἰς</a> τὸ κήρυγμα Ἰωνᾶ, καὶ ἰδοὺ <a class="greek-word crux" href="#note-7" data-greek="πλεῖον" data-translit="pleion" data-gloss="more" data-senses="many, much, great">πλεῖον</a> Ἰωνᾶ ὧδε.</p>
+    <p class="translation">Men Ninevites will <a id="ref-1" class="flagword crux" href="#note-1" data-greek="ἀναστήσονται" data-translit="anastēsontai" data-gloss="rise up" data-senses="risen up, rise, stood up">rise up</a><a class="note-ref" href="#note-1">a</a> in the <a id="ref-2" class="flagword always" href="#note-2" data-greek="κρίσει" data-translit="krisei" data-gloss="deeming" data-senses="judgment, justice, condemnation">deeming</a><a class="note-ref" href="#note-2">b</a> with this <a id="ref-3" class="flagword crux" href="#note-3" data-greek="γενεᾶς" data-translit="geneas" data-gloss="kinrun" data-senses="generation, time, ages">kinrun</a><a class="note-ref" href="#note-3">c</a> and will <a id="ref-4" class="flagword always" href="#note-4" data-greek="κατακρινοῦσιν" data-translit="katakrinousin" data-gloss="doom" data-senses="condemned, damned">doom</a><a class="note-ref" href="#note-4">d</a> it, because they <a id="ref-5" class="flagword always" href="#note-5" data-greek="μετενόησαν" data-translit="metenoēsan" data-gloss="mindturned" data-senses="repent, it, because they repented＋, repented not">mindturned</a><a class="note-ref" href="#note-5">e</a> <a id="ref-6" class="flagword crux" href="#note-6" data-greek="εἰς" data-translit="eis" data-gloss="into" data-senses="toward, against, among">into</a><a class="note-ref" href="#note-6">f</a> the heralding of Jonah, and behold, <a id="ref-7" class="flagword crux" href="#note-7" data-greek="πλεῖον" data-translit="pleion" data-gloss="more" data-senses="many, much, great">more</a><a class="note-ref" href="#note-7">g</a> than Jonah here.</p>
+  </div>
+
+  <div class="endnotes">
+    <p class="endnotes-label">Notes</p>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-1" title="Back to text">a</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-1" href="#ref-1" title="Back to text">anastēsontai</a>
+        The verb can mean to come forward as accuser or witness, or to rise from the dead. Commentators divide. Some find resurrection in the future tense, in the setting of the judgment and in the verb of the parallel in verse 42. Others read an Aramaic idiom of rising up with someone to accuse him.<a class="endnote-back" href="#ref-1" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> risen up, rise, stood up</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — places the verse under coming forward to take a role, with the gloss &quot;Of accusers in court&quot;</li>
+            <li>Luz (Hermeneia) — the matter is &quot;the general resurrection of the dead&quot; and not rising to bring an accusation in court, as the verb of verse 42 shows</li>
+            <li>Davies and Allison (ICC) — the verb &quot;probably refers to the resurrection&quot;, since the tense and the judgment setting both carry eschatological content</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>), Hagner (WBC), Nolland (NIGTC), France (NICNT) and Boring (<i>The New Interpreter&#x27;s Bible</i>) — the Ninevites rise in the resurrection at the final judgment</li>
+            <li>Wright (<i>The Resurrection of the Son of God</i>) — finds &quot;explicit resurrection-language&quot; and notes that Jews who predicted resurrection &quot;normally envisaged Israel judging the Gentiles&quot;</li>
+            <li>Meier (<i>A Marginal Jew</i>) — the natural inference is that the final judgment involves &quot;some sort of resurrection&quot;</li>
+            <li>Black (<i>An Aramaic Approach to the Gospels and Acts</i>) — treats rising up with someone as a Semitic idiom for disputing with him</li>
+            <li>Hill (<i>The Gospel of Matthew</i>) — reports the suggestion of that idiom and says that in this case one should translate &quot;will rise in judgment with&quot;, &quot;there being no reference to the final judgment&quot;</li>
+            <li>Carson (EBC) — &quot;they will rise to bear witness against them&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-2" title="Back to text">b</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-2" href="#ref-2" title="Back to text">krisei</a>
+        <a class="endnote-back" href="#ref-2" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> judgment, justice, condemnation</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Davies and Allison (ICC) — ἡμέρα κρίσεως occurs only four times in the Synoptics, all in Matthew, and refers back to 10:15</li>
+            <li>Hagner (WBC) — the day of judgment glossed as the day of eschatological judgment, with Matthew 12:36 and 2 Peter 3:7 beside it</li>
+            <li>Wallace (<i>Greek Grammar Beyond the Basics</i>) — in &quot;the day of judgment&quot; at 10:15 and 11:22 the genitive gives &quot;the day when judgment occurs&quot;</li>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — Matthew expands Luke&#x27;s &quot;the judgment&quot; to ἡμέρᾳ κρίσεως</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-3" title="Back to text">c</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-3" href="#ref-3" title="Back to text">geneas</a>
+        The noun can mean the people living at one time. Commentators divide on how much of Israel the phrase &quot;this generation&quot; covers. Some take it as the whole contemporary nation, others as one Jewish group within it. The saying sets repentant Gentiles against it, and some read those examples as pointing ahead to the later mission to the nations.<a class="endnote-back" href="#ref-3" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> generation, time, ages</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — Jesus regards the whole contemporary generation of Israel as &quot;a uniform mass confronting him&quot;</li>
+            <li>Frankemölle (<i>Jahwebund und Kirche Christi</i>) — in the evangelist&#x27;s literary conception the phrase means Israel in general</li>
+            <li>Meier (&quot;Nations or Gentiles in Matthew 28:19,&quot; CBQ) — the Ninevites rise at the judgment and condemn &quot;unbelieving Israel&quot;</li>
+            <li>Howes (&quot;Condemning or Liberating the Twelve Tribes of Israel? Judging the Meaning of κρίνοντες in Q 22:28, 30,&quot; <i>Verbum et Ecclesia</i>) — counts this generation among the Jewish groups that the Q material marks out for condemnation</li>
+            <li>Luz (Hermeneia) — the two Gentile examples &quot;look ahead&quot; to the church&#x27;s mission to the nations after Easter</li>
+            <li>Bultmann (<i>Die Geschichte der synoptischen Tradition</i>) — sets the saying beside 11:21-24, where Gentiles are confronted with unrepentant Israel</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-4" title="Back to text">d</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-4" href="#ref-4" title="Back to text">katakrinousin</a>
+        <a class="endnote-back" href="#ref-4" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> condemned, damned</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — one person&#x27;s conduct sets a standard and so can result in the condemnation of another before God, with Matthew 12:41-42 among the examples</li>
+            <li><i>Theological Dictionary of the New Testament</i> — the verb is used &quot;of the divine and human judge&quot; and also of the witness</li>
+            <li>Luz (Hermeneia) — many exegetes read &quot;accuse&quot; for the verb, contrary to its meaning, and he reads the Gentiles as taking the place of the righteous</li>
+            <li>Davies and Allison (ICC) — the verb here &quot;means, in effect&quot; that the Gentiles are the standard by which the generation is condemned</li>
+            <li>France (NICNT) — the Gentiles &quot;can therefore appear for the prosecution&quot;</li>
+            <li>Morris (Pillar) — the conduct of the Ninevites &quot;had set a standard&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-5" title="Back to text">e</a>
+      <div class="endnote-body">
+        <a class="endnote-word always" id="note-5" href="#ref-5" title="Back to text">metenoēsan</a>
+        Metanoia is literally a change of mind. Classical and Septuagint usage runs from changing one&#x27;s opinion to reversing a decision, without necessarily implying sorrow. English &quot;repentance&quot; imports moral remorse, and the Latin paenitentia behind it carried the further sense of doing penance -- which is why the Vulgate reads &quot;do penance&quot; at Matthew 4:17 and the Douay-Rheims follows it into English, against Tyndale&#x27;s &quot;repent.&quot; That disagreement is the Reformation&#x27;s, and it is a disagreement about this word. Whether it demands grief for wrongdoing, or only a turn, is the question the English answers silently.<a class="endnote-back" href="#ref-5" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> repent, it, because they repented＋, repented not</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Meier (<i>A Marginal Jew</i>) — calls the noun the Greek equivalent of the rabbinic Hebrew <i>tesuba</i>, and finds this use of the word group relatively late in the Septuagint</li>
+            <li>Abbott-Smith (<i>A Manual Greek Lexicon of the New Testament</i>) — records the verb in the Septuagint for the Hebrew נָחַם, as at Jeremiah 4:28 where God will not relent</li>
+            <li>Liddell and Scott (<i>A Greek-English Lexicon</i>) — glosses the noun &quot;change of mind or heart, repentance, regret&quot;</li>
+            <li>France (NICNT) and Turner (BECNT) — a comprehensive reorientation of life, continuous with the prophetic call to turn</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-6" title="Back to text">f</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-6" href="#ref-6" title="Back to text">eis</a>
+        After the verb of repenting, εἰς is read as &quot;at&quot;, as &quot;because of&quot; or as &quot;in view of&quot;. One grammar calls a plain &quot;into&quot; absurd. Most versions print &quot;at&quot;. The construction is not found in the Septuagint.<a class="endnote-back" href="#ref-6" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> toward, against, among</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Danker (<i>A Greek-English Lexicon of the New Testament</i>) — glosses the clause &quot;repent at the proclamation&quot; and reports a dispute over a causal sense</li>
+            <li>Blass, Debrunner and Funk (<i>A Greek Grammar of the New Testament</i>) — gives the clause a place with a Herodotus parallel and glosses it &quot;at&quot; or &quot;because of&quot;</li>
+            <li>Robertson (<i>A Grammar of the Greek New Testament in the Light of Historical Research</i>) — calls the renderings &quot;into&quot; and &quot;unto&quot; absurd</li>
+            <li>Turner (<i>A Grammar of New Testament Greek</i>) — reads the sense as causal and judges &quot;at&quot; sufficient</li>
+            <li>Davies and Allison (ICC) — εἰς &quot;might be causal&quot;, though &quot;at&quot; is also possible, and the construction never follows this verb in the Septuagint</li>
+            <li>Carson (EBC) — the preposition &quot;cannot be final but establishes the ground&quot; for the repentance</li>
+            <li>Lagrange (<i>Évangile selon saint Matthieu</i>) — the preposition could be equivalent to a Semitic beth, though it may stand for πρός</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+    <div class="endnote">
+      <a class="endnote-num" href="#ref-7" title="Back to text">g</a>
+      <div class="endnote-body">
+        <a class="endnote-word crux" id="note-7" href="#ref-7" title="Back to text">pleion</a>
+        The comparative is neuter, &quot;more&quot;, where a masculine &quot;someone greater&quot; was available. Commentators divide on what the &quot;more&quot; is. Readings run from Jesus himself, through his whole ministry with the kingdom it brings, to the kingdom alone. Nine versions print &quot;something greater&quot;, four &quot;a greater than&quot;, and one &quot;someone greater&quot;.<a class="endnote-back" href="#ref-7" title="Back to text" aria-label="Back to text">↑</a>
+        <div class="endnote-senses"><b>Usually</b> many, much, great</div>
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>
+            <li>Gundry (<i>Matthew: A Commentary on His Literary and Theological Art</i>) — the neuter &quot;emphasizes quality as distinct from personal identity&quot;, and the greater one is Jesus</li>
+            <li>Carson (EBC) — &quot;the reference is to Jesus, not his deliverance&quot;</li>
+            <li>Stanton (<i>A Gospel for a New People</i>) — for the neuter at 12:6, the personal comparisons of verses 41 and 42 make a reference to Jesus himself seem probable</li>
+            <li>Kister (&quot;Plucking on the Sabbath and Christian-Jewish Polemic,&quot; <i>Immanuel</i>) — the declaration &quot;refers to Jesus himself&quot;</li>
+            <li>Hagner (WBC) and Morris (Pillar) — the neuter takes in Jesus&#x27; whole work, in Morris&#x27;s words &quot;God&#x27;s whole work in Jesus&quot;</li>
+            <li>Davies and Allison (ICC) — Jesus himself, extended to the Christ-event in general</li>
+            <li>Dodd (<i>The Parables of the Kingdom</i>) — the &quot;something greater&quot; is &quot;the coming of the Kingdom of God&quot;</li>
+            <li>Meier (<i>A Marginal Jew</i>) — the &quot;indirect, enigmatic&quot; neuter points to the kingdom present in his words and works</li>
+            <li>Rengstorf (<i>Theological Dictionary of the New Testament</i>) — the neuter comparatives have &quot;something distinctively enigmatic about them&quot;</li>
+          </ul>
+        </details>
+      </div>
+    </div>
+    
+  </div>
+
+  <dialog class="sitemap" id="sitemap" aria-label="Site map">
+    <div class="sitemap-head">
+      <span class="sitemap-title">Site map</span>
+      <button class="sitemap-close masthead-tools" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="width:1.1rem;height:1.1rem;">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="sitemap-body">
+      <h3>Books</h3>
+      <ul class="booklist">
+        <li><a href="../../Matthew/1/index.html">Matthew</a></li>
+        <li><span title="Not yet drafted">Mark</span></li>
+        <li><span title="Not yet drafted">Luke</span></li>
+        <li><span title="Not yet drafted">John</span></li>
+        <li><span title="Not yet drafted">Acts</span></li>
+        <li><span title="Not yet drafted">Romans</span></li>
+        <li><span title="Not yet drafted">1 Corinthians</span></li>
+        <li><span title="Not yet drafted">2 Corinthians</span></li>
+        <li><span title="Not yet drafted">Galatians</span></li>
+        <li><span title="Not yet drafted">Ephesians</span></li>
+        <li><span title="Not yet drafted">Philippians</span></li>
+        <li><span title="Not yet drafted">Colossians</span></li>
+        <li><span title="Not yet drafted">1 Thessalonians</span></li>
+        <li><span title="Not yet drafted">2 Thessalonians</span></li>
+        <li><span title="Not yet drafted">1 Timothy</span></li>
+        <li><span title="Not yet drafted">2 Timothy</span></li>
+        <li><span title="Not yet drafted">Titus</span></li>
+        <li><span title="Not yet drafted">Philemon</span></li>
+        <li><span title="Not yet drafted">Hebrews</span></li>
+        <li><span title="Not yet drafted">James</span></li>
+        <li><span title="Not yet drafted">1 Peter</span></li>
+        <li><span title="Not yet drafted">2 Peter</span></li>
+        <li><span title="Not yet drafted">1 John</span></li>
+        <li><span title="Not yet drafted">2 John</span></li>
+        <li><span title="Not yet drafted">3 John</span></li>
+        <li><span title="Not yet drafted">Jude</span></li>
+        <li><span title="Not yet drafted">Revelation</span></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <div class="toggle-dock-wrap">
+    <div class="nav-dock">
+      <a class="nav-btn" data-nav="prev" href="40.html" aria-label="Previous verse" title="Previous verse (←)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+      </a>
+      <a class="nav-btn" href="index.html" aria-label="Up to chapter" title="Up to chapter">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"/></svg>
+      </a>
+      <a class="nav-btn" data-nav="next" href="42.html" aria-label="Next verse" title="Next verse (→)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+    <div class="toggle-dock">
+      <span role="group" aria-label="Display mode for untranslated words" style="display:flex;">
+        <button data-mode="greek">Greek</button>
+        <button data-mode="translit">Translit</button>
+        <button data-mode="gloss" class="active">Gloss</button>
+      </span>
+    </div>
+  </div>
+
+</div>
+
+<script src="../../static/cnt.js"></script>
+<script src="../../static/reading.js"></script>
